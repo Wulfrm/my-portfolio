@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+export const dynamic = 'force-dynamic'
 import { requireAuth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { clearSettingsCache } from '@/lib/settings'
