@@ -214,7 +214,7 @@ export default function AppearancePage() {
               '--secondary': settings.secondaryColor,
               '--accent': settings.accentColor,
               '--radius': settings.borderRadius,
-            }}
+            } as React.CSSProperties}
           >
             <div className="space-y-4 max-w-md">
               <div className="flex items-center gap-3">
