@@ -55,6 +55,8 @@ export async function POST(request: NextRequest) {
     const item = await prisma.portfolioItem.create({
       data: {
         ...validated,
+        links: validated.links || undefined,
+        metadata: validated.metadata || undefined,
         startDate: validated.startDate ? new Date(validated.startDate) : null,
         endDate: validated.endDate ? new Date(validated.endDate) : null,
       },

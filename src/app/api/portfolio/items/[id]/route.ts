@@ -55,6 +55,8 @@ export async function PATCH(
     const validated = itemSchema.parse(body)
 
     const updateData: Record<string, unknown> = { ...validated }
+    if (validated.links === null) updateData.links = undefined
+    if (validated.metadata === null) updateData.metadata = undefined
     if (validated.startDate) updateData.startDate = new Date(validated.startDate)
     if (validated.endDate) updateData.endDate = new Date(validated.endDate)
 
