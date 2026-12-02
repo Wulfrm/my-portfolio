@@ -159,7 +159,7 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div className="space-y-4">
-              {stats.recentItems.map((item) => (
+              {stats?.recentItems.map((item) => (
                 <div
                   key={item.id}
                   className="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors"
