@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Section {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  displayName String
+  description String?
+  icon        String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  items       PortfolioItem[]
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String?
+  description String   @db.Text
+  shortDesc   String?  @db.Text
+  imageUrl    String?
+  images      String[] @default([])
+  tags        String[] @default([])
+  links       Json?    // { github: "", demo: "", paper: "", etc. }
+  metadata    Json?    // Flexible key-value for section-specific data
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+  isFeatured  Boolean  @default(false)
+  startDate   DateTime?
+  endDate     DateTime?
+  location    String?
+  sectionId   String
+  section     Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sectionId])
+  @@index([isPublished])
+  @@index([isFeatured])
+  @@index([order])
+}
+
+model SiteSettings {
+  id                String   @id @default(cuid())
+  siteTitle         String   @default("Portfolio")
+  siteDescription   String   @default("")
+  heroTitle         String   @default("Mechanical Engineer")
+  heroSubtitle      String   @default("")
+  heroImage         String?
+  primaryColor      String   @default("#0033A0")
+  secondaryColor    String   @default("#FFB81C")
+  accentColor       String   @default("#0056D2")
+  fontPrimary       String   @default("Inter")
+  fontDisplay       String   @default("Inter")
+  fontMono          String   @default("JetBrains Mono")
+  borderRadius      String   @default("0.5rem")
+  spacingScale      String   @default("1")
+  animationEnabled  Boolean  @default(true)
+  darkModeDefault   Boolean  @default(false)
+  showThemeToggle   Boolean  @default(true)
+  customCss         String?  @db.Text
+  socialLinks       Json?    // { linkedin, github, email, researchgate, orcid }
+  seoTitle          String?
+  seoDescription    String?
+  seoImage          String?
+  faviconUrl        String?
+  updatedAt         DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String
+  mimeType  String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String?
+  createdAt DateTime @default(now())
+}
