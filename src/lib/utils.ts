@@ -15,7 +15,7 @@ export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOpt
   })
 }
 
-export function formatDateRange(start: Date | string, end?: Date | string, current = false): string {
+export function formatDateRange(start: Date | string, end?: Date | string | null, current = false): string {
   const startDate = formatDate(start, { month: 'short', year: 'numeric' })
   if (current || !end) return `${startDate} – Present`
   const endDate = formatDate(end, { month: 'short', year: 'numeric' })
