@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { requireAuth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 
+export const dynamic = 'force-dynamic'
+
 const itemSchema = z.object({
   title: z.string().min(1).max(200).optional(),
   subtitle: z.string().max(200).optional().nullable(),

@@ -4,6 +4,8 @@ import { requireAuth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { clearSettingsCache } from '@/lib/settings'
 
+export const dynamic = 'force-dynamic'
+
 const sectionSchema = z.object({
   name: z.string().min(1).max(50).regex(/^[a-z0-9-]+$/).optional(),
   displayName: z.string().min(1).max(100).optional(),
