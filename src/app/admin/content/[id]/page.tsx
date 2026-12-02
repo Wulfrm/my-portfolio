@@ -56,7 +56,7 @@ export default function EditItemPage() {
   const [sections, setSections] = useState<Section[]>([])
   const [item, setItem] = useState<Item | null>(null)
   const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = false
+  const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
