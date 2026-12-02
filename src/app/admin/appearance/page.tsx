@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Palette, FontSize, Layout, Eye, Save, Loader2, RotateCcw } from 'lucide-react'
+import { Palette, Type, Layout, Eye, Save, Loader2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -253,7 +253,7 @@ export default function AppearancePage() {
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="colors"><Palette className="mr-2 h-4 w-4" /> Colors</TabsTrigger>
-          <TabsTrigger value="typography"><FontSize className="mr-2 h-4 w-4" /> Typography</TabsTrigger>
+          <TabsTrigger value="typography"><Type className="mr-2 h-4 w-4" /> Typography</TabsTrigger>
           <TabsTrigger value="layout"><Layout className="mr-2 h-4 w-4" /> Layout</TabsTrigger>
           <TabsTrigger value="content"><PenTool className="mr-2 h-4 w-4" /> Content</TabsTrigger>
         </TabsList>

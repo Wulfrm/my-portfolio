@@ -118,6 +118,7 @@ export {
   type ToastActionElement,
   ToastProvider,
   ToastViewport,
+  ToastViewport as Toaster,
   Toast,
   ToastTitle,
   ToastDescription,
