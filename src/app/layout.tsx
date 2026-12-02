@@ -84,7 +84,7 @@ export default async function RootLayout({
           '--font-primary': 'var(--font-inter)',
           '--font-display': 'var(--font-inter)',
           '--font-mono': 'var(--font-jetbrains)',
-        }}
+        } as React.CSSProperties}
       >
         <Providers>{children}</Providers>
       </body>
