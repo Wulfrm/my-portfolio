@@ -51,14 +51,24 @@ export async function PATCH(request: NextRequest) {
     const existing = await prisma.siteSettings.findFirst()
 
     let settings
+    const data = {
+      ...validated,
+      socialLinks: validated.socialLinks as any,
+      seoTitle: validated.seoTitle as any,
+      seoDescription: validated.seoDescription as any,
+      seoImage: validated.seoImage as any,
+      faviconUrl: validated.faviconUrl as any,
+      heroImage: validated.heroImage as any,
+      customCss: validated.customCss as any,
+    }
     if (existing) {
       settings = await prisma.siteSettings.update({
         where: { id: existing.id },
-        data: validated,
+        data,
       })
     } else {
       settings = await prisma.siteSettings.create({
-        data: validated,
+        data,
       })
     }
 
