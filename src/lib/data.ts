@@ -115,5 +115,6 @@ export async function getSiteSettingsPublic() {
     seoTitle: settings.seoTitle,
     seoDescription: settings.seoDescription,
     seoImage: settings.seoImage,
+    faviconUrl: settings.faviconUrl,
   }
 }
