@@ -272,6 +272,7 @@
     else if (activeSector === 'profile') renderProfileEditor();
     else if (activeSector === 'missions') renderMissionsEditor();
     else if (activeSector === 'envelope') renderEnvelopeEditor();
+    else if (activeSector === 'temp') renderTempEditor();
     else if (activeSector === 'downlink') renderDownlinkEditor();
     else if (activeSector === 'raw') renderRawEditor();
   }
@@ -639,10 +640,87 @@
     editorStage.appendChild(trajCard);
   }
 
-  /* 05 · DOWNLINK */
+  /* 05 · TEMP (ENGINEERING EVENTS BLOG) */
+  function renderTempEditor() {
+    if (!state.temp) {
+      state.temp = {
+        eyebrow: 'ALT 35,786 KM · GEOSYNCHRONOUS ORBIT · FIELD LOG',
+        title: 'Temp — Engineering Events & Notes.',
+        lead: 'Dispatches from aerospace meetups, QUT engineering workshops, launch days, and industry talks.',
+        posts: [],
+      };
+    }
+    const t = state.temp;
+    t.posts = t.posts || [];
+
+    const addPostBtn = el('button', 'btn btn-add', '+ Add Blog Entry');
+    addPostBtn.type = 'button';
+    addPostBtn.addEventListener('click', () => {
+      t.posts.unshift({
+        id: `post-${Date.now().toString(36)}`,
+        date: new Date().toISOString().slice(0, 10),
+        location: 'BRISBANE / QUT',
+        title: 'New Engineering Event',
+        summary: 'Brief summary shown on the Temp blog card.',
+        body: 'Full writeup, technical takeaways, and notes from the event.',
+        tags: 'Engineering · Event',
+      });
+      markDirty();
+      renderSector();
+    });
+
+    editorStage.appendChild(makeStageHead('SECTOR 05 // 35,786 KM · GEO', 'Temp — Engineering Blog', addPostBtn));
+
+    const headCard = el('div', 'editor-card');
+    headCard.appendChild(el('h3', 'card-title', 'Section Header'));
+    const hg = el('div', 'field-grid');
+    hg.appendChild(makeField('Eyebrow', t.eyebrow, (v) => { t.eyebrow = v; }));
+    hg.appendChild(makeField('Title', t.title, (v) => { t.title = v; }));
+    hg.appendChild(makeField('Lead Copy', t.lead, (v) => { t.lead = v; }, { multiline: true, span2: true }));
+    headCard.appendChild(hg);
+    editorStage.appendChild(headCard);
+
+    t.posts.forEach((post, idx) => {
+      const card = el('div', 'editor-card');
+      const head = el('div', 'card-head');
+      head.appendChild(el('h3', 'card-title', post.title || `Entry ${idx + 1}`));
+      const acts = el('div', 'card-actions');
+      const up = el('button', 'btn btn-icon', '↑');
+      up.type = 'button';
+      up.disabled = idx === 0;
+      up.addEventListener('click', () => moveItem(t.posts, idx, -1));
+      const dn = el('button', 'btn btn-icon', '↓');
+      dn.type = 'button';
+      dn.disabled = idx === t.posts.length - 1;
+      dn.addEventListener('click', () => moveItem(t.posts, idx, 1));
+      const rm = el('button', 'btn btn-danger', 'Remove Entry');
+      rm.type = 'button';
+      rm.addEventListener('click', () => {
+        t.posts.splice(idx, 1);
+        markDirty();
+        renderSector();
+      });
+      acts.append(up, dn, rm);
+      head.appendChild(acts);
+      card.appendChild(head);
+
+      const fg = el('div', 'field-grid');
+      fg.appendChild(makeField('Date', post.date, (v) => { post.date = v; }, { placeholder: '2026-12-11 or 2026 · SEM 2' }));
+      fg.appendChild(makeField('Event / Location Badge', post.location, (v) => { post.location = v; }));
+      fg.appendChild(makeField('Entry Title', post.title, (v) => { post.title = v; }, { span2: true }));
+      fg.appendChild(makeField('Card Summary', post.summary, (v) => { post.summary = v; }, { multiline: true, span2: true }));
+      fg.appendChild(makeField('Full Event Writeup', post.body, (v) => { post.body = v; }, { multiline: true, span2: true }));
+      fg.appendChild(makeField('Tags', post.tags, (v) => { post.tags = v; }, { span2: true }));
+      card.appendChild(fg);
+
+      editorStage.appendChild(card);
+    });
+  }
+
+  /* 06 · DOWNLINK */
   function renderDownlinkEditor() {
     const d = state.downlink;
-    editorStage.appendChild(makeStageHead('SECTOR 05 // 35,786 KM · GEO', 'Beyond Downlink'));
+    editorStage.appendChild(makeStageHead('SECTOR 06 // 384,400 KM · LUNAR', 'Beyond Downlink'));
 
     const card = el('div', 'editor-card');
     card.appendChild(el('h3', 'card-title', 'Contact & Orbital Footer'));

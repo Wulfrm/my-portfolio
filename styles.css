@@ -350,14 +350,24 @@ a {
   transform: translate3d(0, 10vh, 0) scale(1.04);
 }
 
-/* Beyond: Earth from Geosynchronous Orbit (35,786 km) */
-.layer-beyond {
+/* Temp: Earth from Geosynchronous Orbit (35,786 km) */
+.layer-geo {
   opacity: 0;
   transform: translate3d(0, 4vh, 0) scale(1.06);
 }
 
-.layer-beyond img {
+.layer-geo img {
   object-position: 68% center;
+}
+
+/* Beyond: Earth from Lunar Orbit / Artemis II (384,400 km) */
+.layer-beyond {
+  opacity: 0;
+  transform: translate3d(0, 4vh, 0) scale(1.05);
+}
+
+.layer-beyond img {
+  object-position: 62% center;
 }
 
 /* Scroll-Driven Solar Lens Glare (Optical Anamorphic Sun Flare) */
@@ -485,71 +495,82 @@ a {
       to { transform: translate3d(0, -400vh, 0); }
     }
 
+    /* 6-Stage Scroll-Driven Atmospheric & Lunar Ascent:
+       0% Launchpad · 20% Profile · 40% Missions · 60% Reports · 80% Temp (GEO) · 100% Beyond (Moon) */
     @keyframes meadow-liftoff {
       0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.02); }
-      10% { opacity: 0.78; transform: translate3d(0, 4vh, 0) scale(1.06); }
-      18% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.1); }
+      8% { opacity: 0.78; transform: translate3d(0, 4vh, 0) scale(1.06); }
+      15% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.1); }
       100% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.1); }
     }
 
     @keyframes clouds-passage {
-      0% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.08); }
-      10% { opacity: 0.18; transform: translate3d(0, 6vh, 0) scale(1.06); }
-      23% { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1.04); }
-      38% { opacity: 0.45; transform: translate3d(0, -5vh, 0) scale(1.02); }
-      50% { opacity: 0; transform: translate3d(0, -12vh, 0) scale(1.0); }
-      100% { opacity: 0; transform: translate3d(0, -12vh, 0) scale(1.0); }
+      0% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.06); }
+      9% { opacity: 0.2; transform: translate3d(0, 6vh, 0) scale(1.05); }
+      20% { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1.03); }
+      31% { opacity: 0.42; transform: translate3d(0, -5vh, 0) scale(1.01); }
+      40% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
+      100% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
     }
 
     @keyframes stratosphere-passage {
-      0% { opacity: 0; transform: translate3d(0, 8vh, 0) scale(1.06); }
-      32% { opacity: 0; transform: translate3d(0, 6vh, 0) scale(1.06); }
-      48% { opacity: 0.88; transform: translate3d(0, 0, 0) scale(1.03); }
-      62% { opacity: 0.42; transform: translate3d(0, -5vh, 0) scale(1.01); }
-      74% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
+      0% { opacity: 0; transform: translate3d(0, 8vh, 0) scale(1.05); }
+      28% { opacity: 0; transform: translate3d(0, 6vh, 0) scale(1.05); }
+      40% { opacity: 0.88; transform: translate3d(0, 0, 0) scale(1.02); }
+      51% { opacity: 0.38; transform: translate3d(0, -5vh, 0) scale(1.01); }
+      60% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
       100% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
     }
 
     @keyframes aurora-orbital {
       0% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.06); }
-      58% { opacity: 0; transform: translate3d(0, 8vh, 0) scale(1.06); }
-      74% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1.02); }
-      88% { opacity: 0.18; transform: translate3d(0, -6vh, 0) scale(1.0); }
-      95% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
-      100% { opacity: 0; transform: translate3d(0, -10vh, 0) scale(1.0); }
+      48% { opacity: 0; transform: translate3d(0, 8vh, 0) scale(1.06); }
+      60% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1.02); }
+      72% { opacity: 0.25; transform: translate3d(0, -5vh, 0) scale(1.0); }
+      79% { opacity: 0; transform: translate3d(0, -9vh, 0) scale(1.0); }
+      100% { opacity: 0; transform: translate3d(0, -9vh, 0) scale(1.0); }
+    }
+
+    @keyframes geo-earth {
+      0% { opacity: 0; transform: translate3d(0, 6vh, 0) scale(1.07); }
+      68% { opacity: 0; transform: translate3d(0, 5vh, 0) scale(1.06); }
+      80% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1.01); }
+      90% { opacity: 0.24; transform: translate3d(0, -4vh, 0) scale(1.0); }
+      96% { opacity: 0; transform: translate3d(0, -7vh, 0) scale(1.0); }
+      100% { opacity: 0; transform: translate3d(0, -7vh, 0) scale(1.0); }
     }
 
     @keyframes beyond-earth {
-      0% { opacity: 0; transform: translate3d(0, 6vh, 0) scale(1.08); }
-      78% { opacity: 0; transform: translate3d(0, 5vh, 0) scale(1.07); }
-      93% { opacity: 0.94; transform: translate3d(0, 0, 0) scale(1.01); }
+      0% { opacity: 0; transform: translate3d(0, 6vh, 0) scale(1.07); }
+      84% { opacity: 0; transform: translate3d(0, 5vh, 0) scale(1.06); }
+      95% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1.01); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
     }
 
-    /* Solar glare sweeps across viewport, peaks in Stratosphere, fades completely out before Thermosphere night */
+    /* Solar glare sweeps across viewport, peaks in Missions (40%), fades completely out before Thermosphere night (54%) */
     @keyframes solar-glare-sweep {
       0% { opacity: 0; transform: translate3d(-10vw, -8vh, 0) scale(0.75); }
-      14% { opacity: 0; transform: translate3d(-4vw, -4vh, 0) scale(0.8); }
-      26% { opacity: 0.44; transform: translate3d(10vw, 2vh, 0) scale(0.95); }
-      48% { opacity: 0.92; transform: translate3d(34vw, 8vh, 0) scale(1.16); }
-      58% { opacity: 0.48; transform: translate3d(44vw, 11vh, 0) scale(1.04); }
-      66% { opacity: 0; transform: translate3d(52vw, 14vh, 0) scale(0.88); }
+      11% { opacity: 0; transform: translate3d(-4vw, -4vh, 0) scale(0.8); }
+      21% { opacity: 0.44; transform: translate3d(10vw, 2vh, 0) scale(0.95); }
+      40% { opacity: 0.92; transform: translate3d(34vw, 8vh, 0) scale(1.16); }
+      48% { opacity: 0.45; transform: translate3d(44vw, 11vh, 0) scale(1.02); }
+      54% { opacity: 0; transform: translate3d(52vw, 14vh, 0) scale(0.86); }
       100% { opacity: 0; transform: translate3d(68vw, 20vh, 0) scale(0.74); }
     }
 
-    /* Bokeh dots start at the original diagonal angle in Profile (-42deg) and rotate to straight down (0deg) at Missions */
+    /* Bokeh dots start at original diagonal angle in Profile (-42deg) and rotate to straight down (0deg) at Missions (40%) */
     @keyframes glare-ghost-rotate {
       0% { transform: rotate(-52deg); }
-      26% { transform: rotate(-42deg); }
-      48% { transform: rotate(0deg); }
-      66% { transform: rotate(18deg); }
+      20% { transform: rotate(-42deg); }
+      40% { transform: rotate(0deg); }
+      54% { transform: rotate(18deg); }
       100% { transform: rotate(28deg); }
     }
 
     @keyframes stars-emerge {
       0% { opacity: 0; }
-      48% { opacity: 0; }
-      72% { opacity: 0.8; }
+      40% { opacity: 0; }
+      58% { opacity: 0.8; }
       100% { opacity: 1; }
     }
 
@@ -579,6 +600,12 @@ a {
 
     .layer-aurora {
       animation: aurora-orbital linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .layer-geo {
+      animation: geo-earth linear both;
       animation-timeline: scroll(root block);
       animation-range: 0% 100%;
     }
@@ -1389,7 +1416,38 @@ main {
 }
 
 /* ==========================================================================
-   05 · LOW EARTH ORBIT / DOWNLINK
+   05 · TEMP / ENGINEERING EVENTS BLOG (Geosynchronous Orbit)
+   ========================================================================== */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.blog-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-hover);
+  background: rgba(8, 20, 40, 0.72);
+}
+
+.blog-empty {
+  grid-column: 1 / -1;
+  padding: 32px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   06 · BEYOND / LUNAR ORBIT DOWNLINK
    ========================================================================== */
 .section-downlink {
   justify-content: flex-end;
@@ -1636,6 +1694,7 @@ main {
   .layer-stratosphere,
   .strato-pass,
   .layer-aurora,
+  .layer-geo,
   .layer-beyond,
   .solar-glare-rig,
   .glare-ghost-arm,
@@ -1657,6 +1716,7 @@ main {
 @media (max-width: 960px) {
   .profile-grid,
   .missions-grid,
+  .blog-grid,
   .envelope-grid,
   .trajectory-strip {
     grid-template-columns: 1fr;

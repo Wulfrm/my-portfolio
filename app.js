@@ -20,6 +20,7 @@
   const layerClouds = document.getElementById('layer-clouds');
   const layerStratosphere = document.getElementById('layer-stratosphere');
   const layerAurora = document.getElementById('layer-aurora');
+  const layerGeo = document.getElementById('layer-geo');
   const layerBeyond = document.getElementById('layer-beyond');
   const solarGlare = document.getElementById('solar-glare');
   const glareGhostArm = document.getElementById('glare-ghost-arm');
@@ -30,17 +31,18 @@
   const sections = Array.from(document.querySelectorAll('.altitude-section'));
 
   /* ------------------------------------------------------------------------
-     1. Non-linear Atmospheric Altitude Curve (0 km → 35,786 km Geosynchronous Orbit)
+     1. Non-linear Atmospheric & Lunar Altitude Curve (0 km → 384,400 km Moon)
      ------------------------------------------------------------------------ */
   function computeAltitudeKm(progress) {
-    // 0% -> 0 km, 25% -> 12.4 km (Troposphere), 50% -> 48 km (Stratosphere),
-    // 75% -> 100 km (Thermosphere), 100% -> 35,786 km (Beyond / Geosynchronous Orbit)
+    // 0% -> 0 km (Launchpad), 20% -> 12.4 km (Troposphere), 40% -> 48 km (Stratosphere),
+    // 60% -> 100 km (Thermosphere), 80% -> 35,786 km (Temp / GEO), 100% -> 384,400 km (Beyond / Moon)
     const stops = [
       [0.0, 0.0],
-      [0.25, 12.4],
-      [0.5, 48.0],
-      [0.75, 100.0],
-      [1.0, 35786.0],
+      [0.2, 12.4],
+      [0.4, 48.0],
+      [0.6, 100.0],
+      [0.8, 35786.0],
+      [1.0, 384400.0],
     ];
     const p = Math.max(0, Math.min(1, progress));
     for (let i = 0; i < stops.length - 1; i++) {
@@ -48,12 +50,11 @@
       const [p1, a1] = stops[i + 1];
       if (p >= p0 && p <= p1) {
         const t = (p - p0) / (p1 - p0);
-        // Smooth ease-in curve on the final leg to GEO so 100 km -> 35,786 km feels orbital
-        const eased = i === 3 ? t * t : t;
+        const eased = i >= 3 ? t * t : t;
         return a0 + (a1 - a0) * eased;
       }
     }
-    return 35786.0;
+    return 384400.0;
   }
 
   function formatAltitude(km) {
@@ -94,54 +95,65 @@
     if (!supportsScrollTimeline && !prefersReducedMotion) {
       document.documentElement.style.setProperty('--scroll-p', progress.toFixed(4));
 
-      // Meadow fades out completely by 18% (well before Profile at 25%)
-      const meadowOp = Math.max(0, Math.min(1, 1 - progress / 0.18));
+      // Meadow fades out completely by 15% (well before Profile at 20%)
+      const meadowOp = Math.max(0, Math.min(1, 1 - progress / 0.15));
       layerMeadow.style.opacity = meadowOp.toFixed(3);
       layerMeadow.style.transform = `translate3d(0, ${(progress * 45).toFixed(2)}vh, 0) scale(${(1.02 + progress * 0.2).toFixed(3)})`;
 
-      // Troposphere clouds peak 23%, fade out by 50%
+      // Troposphere clouds peak 20%, fade out by 40%
       let cloudsOp = 0;
-      if (progress > 0.1 && progress < 0.5) {
-        if (progress < 0.23) cloudsOp = ((progress - 0.1) / 0.13) * 0.94;
-        else cloudsOp = Math.max(0, 0.94 * (1 - (progress - 0.23) / 0.27));
+      if (progress > 0.09 && progress < 0.4) {
+        if (progress < 0.2) cloudsOp = ((progress - 0.09) / 0.11) * 0.94;
+        else cloudsOp = Math.max(0, 0.94 * (1 - (progress - 0.2) / 0.2));
       }
       layerClouds.style.opacity = cloudsOp.toFixed(3);
-      layerClouds.style.transform = `translate3d(0, ${(8 - progress * 24).toFixed(2)}vh, 0) scale(1.04)`;
+      layerClouds.style.transform = `translate3d(0, ${(8 - progress * 24).toFixed(2)}vh, 0) scale(1.03)`;
 
-      // Stratosphere thinner clouds peak 48%, fade out by 74%
+      // Stratosphere thinner clouds peak 40%, fade out by 60%
       if (layerStratosphere) {
         let stratoOp = 0;
-        if (progress > 0.32 && progress < 0.74) {
-          if (progress < 0.48) stratoOp = ((progress - 0.32) / 0.16) * 0.88;
-          else stratoOp = Math.max(0, 0.88 * (1 - (progress - 0.48) / 0.26));
+        if (progress > 0.28 && progress < 0.6) {
+          if (progress < 0.4) stratoOp = ((progress - 0.28) / 0.12) * 0.88;
+          else stratoOp = Math.max(0, 0.88 * (1 - (progress - 0.4) / 0.2));
         }
         layerStratosphere.style.opacity = stratoOp.toFixed(3);
-        layerStratosphere.style.transform = `translate3d(0, ${(6 - progress * 16).toFixed(2)}vh, 0) scale(1.03)`;
+        layerStratosphere.style.transform = `translate3d(0, ${(6 - progress * 16).toFixed(2)}vh, 0) scale(1.02)`;
       }
 
-      // Thermosphere aurora peaks around 74%, fades out for Beyond GEO Earth
+      // Thermosphere aurora peaks around 60%, fades out by 79%
       let auroraOp = 0;
-      if (progress > 0.58 && progress < 0.95) {
-        if (progress < 0.74) auroraOp = ((progress - 0.58) / 0.16) * 0.96;
-        else auroraOp = Math.max(0, 0.96 * (1 - (progress - 0.74) / 0.21));
+      if (progress > 0.48 && progress < 0.79) {
+        if (progress < 0.6) auroraOp = ((progress - 0.48) / 0.12) * 0.96;
+        else auroraOp = Math.max(0, 0.96 * (1 - (progress - 0.6) / 0.19));
       }
       layerAurora.style.opacity = auroraOp.toFixed(3);
       layerAurora.style.transform = `translate3d(0, ${(10 - progress * 18).toFixed(2)}vh, 0) scale(1.02)`;
 
-      // Beyond: Geosynchronous Earth fades in 78% -> 95%
-      if (layerBeyond) {
-        const beyondOp = progress < 0.78 ? 0 : Math.min(1, (progress - 0.78) / 0.17);
-        layerBeyond.style.opacity = beyondOp.toFixed(3);
-        layerBeyond.style.transform = `translate3d(0, ${(5 * (1 - beyondOp)).toFixed(2)}vh, 0) scale(${(1.07 - 0.07 * beyondOp).toFixed(3)})`;
+      // Temp: Geosynchronous Earth peaks at 80%, fades out by 96%
+      if (layerGeo) {
+        let geoOp = 0;
+        if (progress > 0.68 && progress < 0.96) {
+          if (progress < 0.8) geoOp = ((progress - 0.68) / 0.12) * 0.96;
+          else geoOp = Math.max(0, 0.96 * (1 - (progress - 0.8) / 0.16));
+        }
+        layerGeo.style.opacity = geoOp.toFixed(3);
+        layerGeo.style.transform = `translate3d(0, ${(5 * (1 - geoOp)).toFixed(2)}vh, 0) scale(1.01)`;
       }
 
-      // Solar Lens Glare sweep (peaks in Stratosphere, fades completely out before Thermosphere night)
+      // Beyond: Artemis II Lunar Earthrise fades in 84% -> 95%
+      if (layerBeyond) {
+        const beyondOp = progress < 0.84 ? 0 : Math.min(1, (progress - 0.84) / 0.11);
+        layerBeyond.style.opacity = beyondOp.toFixed(3);
+        layerBeyond.style.transform = `translate3d(0, ${(5 * (1 - beyondOp)).toFixed(2)}vh, 0) scale(${(1.06 - 0.06 * beyondOp).toFixed(3)})`;
+      }
+
+      // Solar Lens Glare sweep (peaks at Missions 40%, fades out before Thermosphere 54%)
       if (solarGlare) {
         let glareOp = 0;
-        if (progress > 0.14 && progress <= 0.48) {
-          glareOp = ((progress - 0.14) / 0.34) * 0.92;
-        } else if (progress > 0.48 && progress <= 0.66) {
-          glareOp = Math.max(0, 0.92 * (1 - (progress - 0.48) / 0.18));
+        if (progress > 0.11 && progress <= 0.4) {
+          glareOp = ((progress - 0.11) / 0.29) * 0.92;
+        } else if (progress > 0.4 && progress <= 0.54) {
+          glareOp = Math.max(0, 0.92 * (1 - (progress - 0.4) / 0.14));
         }
         const gx = -10 + progress * 78;
         const gy = -8 + progress * 28;
@@ -150,16 +162,16 @@
 
         if (glareGhostArm) {
           let deg = -42;
-          if (progress <= 0.26) deg = -52 + (progress / 0.26) * 10;
-          else if (progress <= 0.48) deg = -42 + ((progress - 0.26) / 0.22) * 42;
-          else if (progress <= 0.66) deg = ((progress - 0.48) / 0.18) * 18;
-          else deg = 18 + ((progress - 0.66) / 0.34) * 10;
+          if (progress <= 0.2) deg = -52 + (progress / 0.2) * 10;
+          else if (progress <= 0.4) deg = -42 + ((progress - 0.2) / 0.2) * 42;
+          else if (progress <= 0.54) deg = ((progress - 0.4) / 0.14) * 18;
+          else deg = 18 + ((progress - 0.54) / 0.46) * 10;
           glareGhostArm.style.transform = `rotate(${deg.toFixed(1)}deg)`;
         }
       }
 
-      // Stars emerge above 48%
-      const starOp = progress < 0.48 ? 0 : Math.min(1, (progress - 0.48) / 0.26);
+      // Stars emerge above 40%
+      const starOp = progress < 0.4 ? 0 : Math.min(1, (progress - 0.4) / 0.18);
       starfieldWrap.style.opacity = starOp.toFixed(3);
     }
   }
@@ -717,7 +729,56 @@
       }
     }
 
-    // 05 · Downlink
+    // 05 · Temp (Engineering Events Blog)
+    if (data.temp) {
+      const t = data.temp;
+      const sec = document.getElementById('temp');
+      if (sec) {
+        const eyebrow = sec.querySelector('.eyebrow');
+        const title = sec.querySelector('.section-title');
+        const lead = sec.querySelector('.section-lead');
+        if (eyebrow && t.eyebrow) eyebrow.textContent = t.eyebrow;
+        if (title && t.title) title.textContent = t.title;
+        if (lead && t.lead) lead.textContent = t.lead;
+
+        const grid = document.getElementById('temp-posts-grid');
+        if (grid && Array.isArray(t.posts)) {
+          if (t.posts.length === 0) {
+            const empty = el('div', 'glass-panel blog-empty', 'No engineering event dispatches logged yet. Add entries from Ground Control.');
+            grid.replaceChildren(empty);
+          } else {
+            const nextPosts = {};
+            const cards = t.posts.map((post, idx) => {
+              const id = post.id || `post-${idx + 1}`;
+              nextPosts[id] = post;
+
+              const card = el('article', 'blog-card glass-panel');
+              const top = el('div', 'mission-top');
+              top.appendChild(el('span', 'mission-id', post.date || 'FIELD LOG'));
+              top.appendChild(el('span', 'mission-metric', post.location || 'EVENT'));
+              card.appendChild(top);
+
+              card.appendChild(el('h3', 'mission-title', post.title || ''));
+              card.appendChild(el('p', 'mission-desc', post.summary || ''));
+
+              const foot = el('div', 'mission-footer');
+              foot.appendChild(el('span', 'mission-tags', post.tags || ''));
+              const btn = el('button', 'mission-btn', 'Read Entry →');
+              btn.type = 'button';
+              btn.addEventListener('click', () => openBlogDialog(id));
+              foot.appendChild(btn);
+              card.appendChild(foot);
+
+              return card;
+            });
+            blogPostsMap = nextPosts;
+            grid.replaceChildren(...cards);
+          }
+        }
+      }
+    }
+
+    // 06 · Beyond (Downlink)
     if (data.downlink) {
       const d = data.downlink;
       const sec = document.getElementById('downlink');
@@ -837,6 +898,35 @@
     dialogDone?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
+    });
+  }
+
+  let blogPostsMap = {};
+  const blogDialog = document.getElementById('blog-dialog');
+  const blogDialogMeta = document.getElementById('blog-dialog-meta');
+  const blogDialogTitle = document.getElementById('blog-dialog-title');
+  const blogDialogSummary = document.getElementById('blog-dialog-summary');
+  const blogDialogBody = document.getElementById('blog-dialog-body');
+  const blogDialogTags = document.getElementById('blog-dialog-tags');
+  const blogDialogClose = document.getElementById('blog-dialog-close');
+  const blogDialogDone = document.getElementById('blog-dialog-done');
+
+  function openBlogDialog(id) {
+    const post = blogPostsMap[id];
+    if (!post || !blogDialog) return;
+    blogDialogMeta.textContent = [post.date, post.location].filter(Boolean).join(' · ') || 'FIELD LOG';
+    blogDialogTitle.textContent = post.title || '';
+    blogDialogSummary.textContent = post.summary || '';
+    blogDialogBody.textContent = post.body || post.summary || '';
+    blogDialogTags.textContent = post.tags || '';
+    blogDialog.showModal();
+  }
+
+  if (blogDialog) {
+    blogDialogClose?.addEventListener('click', () => blogDialog.close());
+    blogDialogDone?.addEventListener('click', () => blogDialog.close());
+    blogDialog.addEventListener('click', (event) => {
+      if (event.target === blogDialog) blogDialog.close();
     });
   }
 

@@ -122,8 +122,24 @@
       }
     ]
   },
+  "temp": {
+    "eyebrow": "ALT 35,786 KM · GEOSYNCHRONOUS ORBIT · FIELD LOG",
+    "title": "Temp — Engineering Events & Notes.",
+    "lead": "Dispatches from aerospace meetups, QUT engineering workshops, launch days, and industry talks.",
+    "posts": [
+      {
+        "id": "qut-aerospace-kickoff",
+        "date": "2026 · SEM 2",
+        "location": "QUT GARDENS POINT",
+        "title": "QUT Aerospace Society — Project Ninox Payload Kickoff",
+        "summary": "Initial design review for the Project Ninox payload housing: mass budgets, vibration isolation, and rapid CAD iteration in Onshape.",
+        "body": "Joined the Project Ninox payload sub-team to scope out mechanical interfaces, mounting tolerances, and ejection clearances for our next test vehicle. Key takeaway: designing for quick field assembly under launch-day time pressure matters just as much as peak structural margin.",
+        "tags": "QUTAS · Payload Housing · Onshape"
+      }
+    ]
+  },
   "downlink": {
-    "eyebrow": "ALT 35,786 KM · BEYOND · GEOSYNCHRONOUS ORBIT",
+    "eyebrow": "ALT 384,400 KM · BEYOND · LUNAR ORBIT",
     "title": "Establish Downlink.",
     "sub": "Open to aerospace engineering internships, QUT student rocketry teams, and mechanical prototyping collaborations in Brisbane and internationally.",
     "email": "oscar.beckett@qut.edu.au",

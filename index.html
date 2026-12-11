@@ -86,10 +86,21 @@
       >
     </div>
 
-    <!-- Layer 04: Beyond — Earth from Geosynchronous Orbit (35,786 km) -->
-    <div class="atmo-photo-layer layer-beyond" id="layer-beyond">
+    <!-- Layer 04: Temp — Earth from Geosynchronous Orbit (35,786 km) -->
+    <div class="atmo-photo-layer layer-geo" id="layer-geo">
       <img
         src="assets/images/earth-geo.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Layer 05: Beyond — Earth from Lunar Orbit / Artemis II (384,400 km) -->
+    <div class="atmo-photo-layer layer-beyond" id="layer-beyond">
+      <img
+        src="assets/images/earth-moon.jpg"
         alt=""
         width="1920"
         height="1080"
@@ -131,6 +142,7 @@
         <a href="#profile" class="nav-link" data-nav="profile">Profile</a>
         <a href="#missions" class="nav-link" data-nav="missions">Missions</a>
         <a href="#envelope" class="nav-link" data-nav="envelope">Reports</a>
+        <a href="#temp" class="nav-link" data-nav="temp">Temp</a>
         <a href="#downlink" class="nav-link" data-nav="downlink">Beyond</a>
       </nav>
 
@@ -151,7 +163,8 @@
       <li><a href="#profile" class="waypoint" data-wp="profile"><span class="wp-dot"></span><span class="wp-text">12 km · Troposphere</span></a></li>
       <li><a href="#missions" class="waypoint" data-wp="missions"><span class="wp-dot"></span><span class="wp-text">48 km · Stratosphere</span></a></li>
       <li><a href="#envelope" class="waypoint" data-wp="envelope"><span class="wp-dot"></span><span class="wp-text">100 km · Thermosphere</span></a></li>
-      <li><a href="#downlink" class="waypoint" data-wp="downlink"><span class="wp-dot"></span><span class="wp-text">35,786 km · Beyond</span></a></li>
+      <li><a href="#temp" class="waypoint" data-wp="temp"><span class="wp-dot"></span><span class="wp-text">35,786 km · Temp</span></a></li>
+      <li><a href="#downlink" class="waypoint" data-wp="downlink"><span class="wp-dot"></span><span class="wp-text">384,400 km · Beyond</span></a></li>
     </ul>
   </aside>
 
@@ -371,11 +384,28 @@
     </section>
 
     <!-- ================================================================
-         05 · 35,786 KM — BEYOND / GEOSYNCHRONOUS ORBIT DOWNLINK
+         05 · 35,786 KM — TEMP / ENGINEERING EVENTS BLOG (Geosynchronous Orbit)
          ================================================================ -->
-    <section class="altitude-section section-downlink" id="downlink" data-altitude="35786" data-layer="BEYOND · GEOSYNCHRONOUS ORBIT">
+    <section class="altitude-section section-temp" id="temp" data-altitude="35786" data-layer="TEMP · GEOSYNCHRONOUS ORBIT">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-aurora">ALT 35,786 KM · GEOSYNCHRONOUS ORBIT · FIELD LOG</p>
+          <h2 class="section-title">Temp — Engineering Events &amp; Notes.</h2>
+          <p class="section-lead">
+            Dispatches from aerospace meetups, QUT engineering workshops, launch days, and industry talks.
+          </p>
+        </div>
+
+        <div class="blog-grid" id="temp-posts-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 · 384,400 KM — BEYOND / LUNAR ORBIT DOWNLINK (Artemis II View)
+         ================================================================ -->
+    <section class="altitude-section section-downlink" id="downlink" data-altitude="384400" data-layer="BEYOND · LUNAR ORBIT">
       <div class="section-inner downlink-inner">
-        <p class="eyebrow eyebrow-aurora">ALT 35,786 KM · BEYOND · GEOSYNCHRONOUS ORBIT</p>
+        <p class="eyebrow eyebrow-aurora">ALT 384,400 KM · BEYOND · LUNAR ORBIT</p>
         <h2 class="downlink-title">Establish Downlink.</h2>
         <p class="downlink-sub">
           Open to aerospace engineering internships, QUT student rocketry teams,
@@ -428,6 +458,26 @@
       <div class="dialog-footer">
         <span class="dialog-stack" id="dialog-stack"></span>
         <button type="button" class="btn btn-primary" id="dialog-done">Close Dossier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native HTML Dialog for Temp Blog Entries -->
+  <dialog class="mission-dialog" id="blog-dialog" aria-labelledby="blog-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <span class="dialog-kicker" id="blog-dialog-meta">FIELD LOG</span>
+        <button type="button" class="dialog-close" id="blog-dialog-close" aria-label="Close entry">✕</button>
+      </div>
+      <h3 class="dialog-title" id="blog-dialog-title"></h3>
+      <p class="dialog-summary" id="blog-dialog-summary"></p>
+      <div class="dialog-section">
+        <h4 class="dialog-subhead">Event Notes</h4>
+        <p class="dialog-body" id="blog-dialog-body"></p>
+      </div>
+      <div class="dialog-footer">
+        <span class="dialog-stack" id="blog-dialog-tags"></span>
+        <button type="button" class="btn btn-primary" id="blog-dialog-done">Close Entry</button>
       </div>
     </div>
   </dialog>
