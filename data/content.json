@@ -48,8 +48,12 @@
         "value": "Queensland University of Technology (QUT)"
       },
       {
-        "label": "Program",
-        "value": "BEng (Hons) — Mechanical & Aerospace"
+        "label": "Major",
+        "value": "BEng (Hons) — Mechanical Engineering"
+      },
+      {
+        "label": "Minor",
+        "value": "Astrophysics"
       },
       {
         "label": "Base",
