@@ -36,36 +36,32 @@
       <div class="meadow-wind-sheen meadow-wind-sheen-2"></div>
     </div>
 
-    <!-- Layer 02: Photorealistic Morphing Troposphere Clouds -->
+    <!-- Layer 02: Photorealistic Troposphere Clouds (WebGL In-Place Morph Shader + Static Fallback) -->
     <div class="atmo-photo-layer layer-clouds" id="layer-clouds">
       <img
-        class="cloud-pass cloud-pass-a"
+        id="img-troposphere"
+        class="cloud-fallback-img"
         src="assets/images/clouds-troposphere.jpg"
         alt=""
         width="1920"
         height="1080"
         decoding="async"
       >
-      <img
-        class="cloud-pass cloud-pass-b"
-        src="assets/images/clouds-troposphere.jpg"
-        alt=""
-        width="1920"
-        height="1080"
-        decoding="async"
-      >
+      <canvas class="cloud-shader-canvas" id="shader-troposphere"></canvas>
     </div>
 
-    <!-- Layer 02b: Thinner High-Altitude Stratosphere Cirrus Clouds -->
+    <!-- Layer 02b: Thinner High-Altitude Stratosphere Cirrus Clouds (WebGL Shader + Static Fallback) -->
     <div class="atmo-photo-layer layer-stratosphere" id="layer-stratosphere">
       <img
-        class="strato-pass"
+        id="img-stratosphere"
+        class="cloud-fallback-img"
         src="assets/images/clouds-stratosphere.jpg"
         alt=""
         width="1920"
         height="1080"
         decoding="async"
       >
+      <canvas class="cloud-shader-canvas" id="shader-stratosphere"></canvas>
     </div>
 
     <!-- Layer 03: Thermosphere Orbital Aurora Australis & Earth Limb -->

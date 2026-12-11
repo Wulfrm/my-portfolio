@@ -231,89 +231,40 @@ a {
   }
 }
 
-/* Troposphere Morphing Cumulus Clouds (dual counter-drifting passes + feathered edges) */
+/* Troposphere & Stratosphere WebGL In-Place Morphing Clouds (zero edge movement or borders) */
 .layer-clouds {
   opacity: 0;
-  transform: translate3d(0, 8vh, 0) scale(1.06);
+  transform: translate3d(0, 8vh, 0) scale(1.04);
   mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
-.cloud-pass {
-  position: absolute;
-  inset: -4% -6%;
-  width: 112%;
-  height: 108%;
-  object-fit: cover;
-  will-change: transform, opacity;
-}
-
-.cloud-pass-a {
-  opacity: 0.92;
-  animation: cloud-morph-a 32s ease-in-out infinite alternate;
-}
-
-.cloud-pass-b {
-  opacity: 0.44;
-  mix-blend-mode: screen;
-  filter: blur(5px);
-  animation: cloud-morph-b 23s ease-in-out infinite alternate;
-}
-
-@keyframes cloud-morph-a {
-  0% {
-    transform: translate3d(-2.2%, 0.6%, 0) scale(1.02);
-  }
-  50% {
-    transform: translate3d(1.4%, -1.1%, 0) scale(1.07);
-  }
-  100% {
-    transform: translate3d(2.8%, 0.4%, 0) scale(1.03);
-  }
-}
-
-@keyframes cloud-morph-b {
-  0% {
-    transform: scaleX(-1) translate3d(2.4%, -0.8%, 0) scale(1.06);
-    opacity: 0.34;
-  }
-  50% {
-    transform: scaleX(-1) translate3d(-1.2%, 1.2%, 0) scale(1.12);
-    opacity: 0.56;
-  }
-  100% {
-    transform: scaleX(-1) translate3d(-2.8%, -0.4%, 0) scale(1.05);
-    opacity: 0.38;
-  }
-}
-
-/* Stratosphere Thinner High-Altitude Cirrus Clouds (feathered edges, zero hard seam) */
 .layer-stratosphere {
   opacity: 0;
-  transform: translate3d(0, 6vh, 0) scale(1.04);
+  transform: translate3d(0, 6vh, 0) scale(1.03);
   mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
-.strato-pass {
+.cloud-fallback-img,
+.cloud-shader-canvas {
   position: absolute;
-  inset: -3% -5%;
-  width: 110%;
-  height: 106%;
-  object-fit: cover;
-  will-change: transform;
-  animation: strato-drift 42s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
 }
 
-@keyframes strato-drift {
-  0% {
-    transform: translate3d(-2.5%, 0, 0) scale(1.02);
-  }
-  100% {
-    transform: translate3d(2.5%, -0.8%, 0) scale(1.06);
-  }
+.cloud-fallback-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.has-cloud-shader .cloud-fallback-img {
+  opacity: 0;
 }
 
 /* Thermosphere Aurora Australis */

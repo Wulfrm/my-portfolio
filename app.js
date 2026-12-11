@@ -278,6 +278,198 @@
   }
 
   /* ------------------------------------------------------------------------
+     4b. WebGL In-Place Cloud Morphing Wave Shader (Troposphere & Stratosphere)
+         Distorts cloud UVs smoothly in place with zero image-edge translation,
+         eliminating any possible border seams on any viewport aspect ratio.
+     ------------------------------------------------------------------------ */
+  function mountCloudShader(canvasId, imgId, { amp = 0.011, speed = 0.32, freq = 3.2 } = {}) {
+    const glCanvas = document.getElementById(canvasId);
+    const imgEl = document.getElementById(imgId);
+    if (!glCanvas || !imgEl || prefersReducedMotion) return;
+
+    const gl = glCanvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+
+    const vertSrc = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        v_uv.y = 1.0 - v_uv.y;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const fragSrc = `
+      precision mediump float;
+      uniform sampler2D u_tex;
+      uniform vec2 u_res;
+      uniform vec2 u_imgRes;
+      uniform float u_time;
+      uniform float u_amp;
+      uniform float u_freq;
+      varying vec2 v_uv;
+
+      // Smooth 2D value noise for organic billowing cloud morph
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 3; i++) {
+          v += a * noise(p);
+          p = p * 2.02 + vec2(17.1, 31.7);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      vec2 coverUv(vec2 uv, vec2 res, vec2 imgRes) {
+        float canvasAspect = res.x / max(res.y, 1.0);
+        float imgAspect = imgRes.x / max(imgRes.y, 1.0);
+        vec2 scale = canvasAspect > imgAspect
+          ? vec2(1.0, imgAspect / canvasAspect)
+          : vec2(canvasAspect / imgAspect, 1.0);
+        return (uv - 0.5) * scale + 0.5;
+      }
+
+      void main() {
+        vec2 uv = coverUv(v_uv, u_res, u_imgRes);
+
+        // Damp displacement smoothly to 0 at all 4 viewport edges -> zero edge seams ever
+        float edgeMask = smoothstep(0.0, 0.14, v_uv.x) * smoothstep(1.0, 0.86, v_uv.x)
+                       * smoothstep(0.0, 0.14, v_uv.y) * smoothstep(1.0, 0.86, v_uv.y);
+
+        // Organic dual-wave + FBM turbulence flow
+        vec2 p = uv * u_freq;
+        float n1 = fbm(p + vec2(u_time * 0.22, -u_time * 0.08)) - 0.5;
+        float n2 = fbm(p * 1.45 - vec2(u_time * 0.14, u_time * 0.11)) - 0.5;
+        float waveX = sin(uv.y * 5.0 + u_time * 0.65) * 0.35 + n1;
+        float waveY = cos(uv.x * 4.2 - u_time * 0.48) * 0.25 + n2;
+
+        vec2 offset = vec2(waveX, waveY) * u_amp * edgeMask;
+        vec2 warped = clamp(uv + offset, vec2(0.002), vec2(0.998));
+
+        vec4 baseCol = texture2D(u_tex, warped);
+        // Subtle second phase-shifted sample blended softly for true cloud billowing
+        vec2 warped2 = clamp(uv + offset * 0.45 + vec2(n2, -n1) * u_amp * 0.6 * edgeMask, vec2(0.002), vec2(0.998));
+        vec4 morphCol = texture2D(u_tex, warped2);
+
+        gl_FragColor = mix(baseCol, morphCol, 0.32);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) return;
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uImgRes = gl.getUniformLocation(prog, 'u_imgRes');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uAmp = gl.getUniformLocation(prog, 'u_amp');
+    const uFreq = gl.getUniformLocation(prog, 'u_freq');
+
+    const tex = gl.createTexture();
+    let ready = false;
+    let rafId = null;
+    const startMs = performance.now();
+
+    function uploadTexture() {
+      if (!imgEl.complete || imgEl.naturalWidth === 0) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgEl);
+      gl.uniform2f(uImgRes, imgEl.naturalWidth, imgEl.naturalHeight);
+      gl.uniform1f(uAmp, amp);
+      gl.uniform1f(uFreq, freq);
+      ready = true;
+      glCanvas.parentElement?.classList.add('has-cloud-shader');
+      resize();
+      start();
+    }
+
+    function resize() {
+      const rect = glCanvas.parentElement?.getBoundingClientRect();
+      if (!rect || rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      glCanvas.width = Math.floor(rect.width * dpr);
+      glCanvas.height = Math.floor(rect.height * dpr);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
+    }
+
+    function tick(now) {
+      if (!ready || document.hidden) {
+        rafId = null;
+        return;
+      }
+      const parentOp = parseFloat(getComputedStyle(glCanvas.parentElement).opacity || '0');
+      if (parentOp > 0.01) {
+        gl.uniform1f(uTime, ((now - startMs) * 0.001) * speed);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (!rafId && ready && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else {
+        start();
+      }
+    });
+
+    if (imgEl.complete && imgEl.naturalWidth > 0) uploadTexture();
+    else imgEl.addEventListener('load', uploadTexture, { once: true });
+  }
+
+  mountCloudShader('shader-troposphere', 'img-troposphere', { amp: 0.014, speed: 0.34, freq: 3.4 });
+  mountCloudShader('shader-stratosphere', 'img-stratosphere', { amp: 0.009, speed: 0.24, freq: 2.6 });
+
+  /* ------------------------------------------------------------------------
      5. Dynamic Content Hydration from /api/content (or data/content.json)
         Enables instant updates from Ground Control without touching HTML.
      ------------------------------------------------------------------------ */
