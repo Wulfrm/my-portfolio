@@ -91,12 +91,14 @@
       <canvas id="starfield-canvas" width="1920" height="1080"></canvas>
     </div>
 
-    <!-- Scroll-Driven Solar Lens Glare (Intensifies Troposphere -> Stratosphere, dims in Thermosphere) -->
+    <!-- Scroll-Driven Solar Lens Glare (Horizontal streak + rotating bokeh ghosts, fades out before Thermosphere) -->
     <div class="solar-glare-rig" id="solar-glare">
       <div class="glare-core"></div>
       <div class="glare-anamorphic"></div>
-      <div class="glare-ghost glare-ghost-1"></div>
-      <div class="glare-ghost glare-ghost-2"></div>
+      <div class="glare-ghost-arm" id="glare-ghost-arm">
+        <div class="glare-ghost glare-ghost-1"></div>
+        <div class="glare-ghost glare-ghost-2"></div>
+      </div>
     </div>
 
     <!-- Subtle Atmospheric Vignette for Text Legibility -->

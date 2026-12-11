@@ -331,6 +331,14 @@ a {
   filter: blur(4px);
 }
 
+.glare-ghost-arm {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transform: rotate(-42deg);
+  will-change: transform;
+}
+
 .glare-ghost {
   position: absolute;
   left: 50%;
@@ -452,6 +460,15 @@ a {
       100% { opacity: 0; transform: translate3d(68vw, 20vh, 0) scale(0.74); }
     }
 
+    /* Bokeh dots start at the original diagonal angle in Profile (-42deg) and rotate to straight down (0deg) at Missions */
+    @keyframes glare-ghost-rotate {
+      0% { transform: rotate(-52deg); }
+      26% { transform: rotate(-42deg); }
+      48% { transform: rotate(0deg); }
+      66% { transform: rotate(18deg); }
+      100% { transform: rotate(28deg); }
+    }
+
     @keyframes stars-emerge {
       0% { opacity: 0; }
       48% { opacity: 0; }
@@ -497,6 +514,12 @@ a {
 
     .solar-glare-rig {
       animation: solar-glare-sweep linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .glare-ghost-arm {
+      animation: glare-ghost-rotate linear both;
       animation-timeline: scroll(root block);
       animation-range: 0% 100%;
     }
@@ -1537,6 +1560,7 @@ main {
   .layer-aurora,
   .layer-beyond,
   .solar-glare-rig,
+  .glare-ghost-arm,
   .starfield-wrap {
     animation: none !important;
     transition: none !important;

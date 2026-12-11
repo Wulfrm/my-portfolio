@@ -22,6 +22,7 @@
   const layerAurora = document.getElementById('layer-aurora');
   const layerBeyond = document.getElementById('layer-beyond');
   const solarGlare = document.getElementById('solar-glare');
+  const glareGhostArm = document.getElementById('glare-ghost-arm');
   const starfieldWrap = document.getElementById('starfield-wrap');
 
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
@@ -146,6 +147,15 @@
         const gy = -8 + progress * 28;
         solarGlare.style.opacity = glareOp.toFixed(3);
         solarGlare.style.transform = `translate3d(${gx.toFixed(1)}vw, ${gy.toFixed(1)}vh, 0)`;
+
+        if (glareGhostArm) {
+          let deg = -42;
+          if (progress <= 0.26) deg = -52 + (progress / 0.26) * 10;
+          else if (progress <= 0.48) deg = -42 + ((progress - 0.26) / 0.22) * 42;
+          else if (progress <= 0.66) deg = ((progress - 0.48) / 0.18) * 18;
+          else deg = 18 + ((progress - 0.66) / 0.34) * 10;
+          glareGhostArm.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+        }
       }
 
       // Stars emerge above 48%
