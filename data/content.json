@@ -1,112 +1,79 @@
 {
   "hero": {
     "kicker": "T-00:00:00 · QUT BRISBANE · YEAR 1 MECHANICAL & AEROSPACE",
-    "titleLines": ["OSCAR", "BECKETT"],
-    "subtitle": "First-year Mechanical & Aerospace Engineering student at Queensland University of Technology. Designing flight structures, aerodynamic test rigs, and telemetry systems—engineered from sea level to orbit.",
+    "titleLines": [
+      "OSCAR",
+      "BECKETT"
+    ],
+    "subtitle": "First-year Mechanical Engineering student at Queensland University of Technology. Designing flight structures, aerodynamic test rigs, and Payload Housing.",
     "primaryCta": "Initiate Ascent",
     "secondaryCta": "Mission Manifest",
     "telemetry": [
-      { "label": "ALTITUDE", "value": "0.00 km", "isLiveAltitude": true },
-      { "label": "ATMOSPHERE", "value": "101.3 kPa · ISA" },
-      { "label": "COORDINATES", "value": "27.477° S · 153.028° E" },
-      { "label": "SCROLL TO CLIMB", "value": "READY FOR LIFTOFF", "accent": true }
+      {
+        "label": "ALTITUDE",
+        "value": "0.00 km",
+        "isLiveAltitude": true
+      },
+      {
+        "label": "ATMOSPHERE",
+        "value": "101.3 kPa · ISA"
+      },
+      {
+        "label": "COORDINATES",
+        "value": "27.477° S · 153.028° E"
+      },
+      {
+        "label": "SCROLL TO CLIMB",
+        "value": "READY FOR LIFTOFF",
+        "accent": true
+      }
     ]
   },
   "profile": {
     "eyebrow": "ALT 12.4 KM · TROPOSPHERE · BREAKING THE CLOUD DECK",
-    "title": "Engineering from first principles.",
-    "leadCopy": "Every orbital trajectory starts with fundamentals: free-body diagrams, material limits, control volumes, and clean mechanical tolerances.",
-    "bodyCopy": "As a first-year Bachelor of Engineering (Honours) student in Mechanical & Aerospace at QUT, I bridge classroom physics with real hardware—modeling airframes in SolidWorks, running aerodynamic simulations in OpenRocket and MATLAB, and building low-cost flight instrumentation.",
+    "title": "Engineering from first principles",
+    "leadCopy": "Every problem starts with fundamentals: free-body diagrams, material limits, control volumes, and clean mechanical tolerances.",
+    "bodyCopy": "As a first-year Bachelor of Engineering (Honours) student with a major in Mechanical engineering at QUT, I bridge classroom physics with real hardware, modeling airframes in Onshape and Inventor, running aerodynamic simulations in OpenRocket, and building low-cost flight structures.",
     "highlights": [
-      { "num": "01", "label": "Year 1 Honours · QUT" },
-      { "num": "04", "label": "Active Engineering Builds" },
-      { "num": "100 Hz", "label": "Avionics Sampling Target" }
+      {
+        "num": "01",
+        "label": "QUTAS Project Ninox - Payload Housing Specialist"
+      }
     ],
     "dossierCode": "FLIGHT PROFILE // OB-2026",
     "statusChip": "ACTIVE",
     "specs": [
-      { "label": "Institution", "value": "Queensland University of Technology (QUT)" },
-      { "label": "Program", "value": "BEng (Hons) — Mechanical & Aerospace" },
-      { "label": "Base", "value": "Gardens Point, Brisbane, Australia" },
-      { "label": "Primary Focus", "value": "Propulsion · Aerodynamics · Flight Structures" },
-      { "label": "Core Foundations", "value": "Statics, Dynamics, Materials, Engineering Computing" },
-      { "label": "Objective", "value": "Aerospace R&D, Rocketry & Vacation Internships" }
+      {
+        "label": "Institution",
+        "value": "Queensland University of Technology (QUT)"
+      },
+      {
+        "label": "Program",
+        "value": "BEng (Hons) — Mechanical & Aerospace"
+      },
+      {
+        "label": "Base",
+        "value": "Gardens Point, Brisbane, Australia"
+      },
+      {
+        "label": "Primary Focus",
+        "value": "Aerodynamics | Flight Structures | Payload Housing"
+      },
+      {
+        "label": "Core Foundations",
+        "value": "Statics | Dynamics | Materials | Engineering Computing"
+      },
+      {
+        "label": "Objective",
+        "value": "Aerospace R&D, Rocketry & Vacation Internships"
+      }
     ]
   },
   "missions": {
     "eyebrow": "ALT 48.0 KM · STRATOSPHERE · MAX-Q",
     "title": "Mission Manifest.",
-    "lead": "Selected mechanical builds, aerodynamic studies, and flight-instrumentation prototypes. Select any mission to inspect its technical brief.",
-    "items": [
-      {
-        "id": "openrocket",
-        "code": "MISSION 01 · PROPULSION",
-        "kicker": "MISSION 01 · PROPULSION & AIRFRAME",
-        "metric": "1,420 m APOGEE",
-        "title": "OpenRocket Dual-Deploy Airframe",
-        "desc": "Designed and simulated a Class-1 high-power rocket airframe with a 1.82-caliber static stability margin, custom fiberglass coupler bay, and dual-event parachute recovery sequence.",
-        "tags": "OpenRocket · SolidWorks · Composites",
-        "summary": "High-power model rocket airframe study engineered for predictable transonic drag behavior and reliable dual-event parachute recovery.",
-        "metrics": [
-          { "label": "SIMULATED APOGEE", "value": "1,420 m" },
-          { "label": "STABILITY MARGIN", "value": "1.82 cal" },
-          { "label": "MAX VELOCITY", "value": "Mach 0.78" }
-        ],
-        "approach": "Modeled nose-cone fineness ratio, fin flutter bounds, and avionics bay coupler tolerances in SolidWorks, then iterated motor thrust curves and wind-drift envelopes in OpenRocket to keep landing dispersion tight.",
-        "stack": "OpenRocket · SolidWorks · Fiberglass Composites · Recovery Systems"
-      },
-      {
-        "id": "windtunnel",
-        "code": "MISSION 02 · AERODYNAMICS",
-        "kicker": "MISSION 02 · SUBSONIC AERODYNAMICS",
-        "metric": "25 m/s TEST RIG",
-        "title": "Subsonic NACA 2412 Wind-Tunnel Rig",
-        "desc": "Parametric CAD sting mount and 3D-printed NACA 2412 wing section paired with dual strain-gauge load cells to plot lift-to-drag polars across −4° to +16° angle of attack.",
-        "tags": "SolidWorks · MATLAB · PETG",
-        "summary": "Modular airfoil test mount engineered to capture clean lift and drag polars in a desktop/university subsonic wind tunnel.",
-        "metrics": [
-          { "label": "TEST AIRSPEED", "value": "25 m/s" },
-          { "label": "AOA SWEEP", "value": "−4° to +16°" },
-          { "label": "AIRFOIL PROFILE", "value": "NACA 2412" }
-        ],
-        "approach": "Designed a low-interference sting mount in SolidWorks and fabricated the wing section in matte PETG with internal carbon-rod stiffening. Logged dual load-cell channels into MATLAB to compare experimental Cl/Cd curves against XFLR5 predictions.",
-        "stack": "SolidWorks · XFLR5 · MATLAB · Strain-Gauge DAQ"
-      },
-      {
-        "id": "avionics",
-        "code": "MISSION 03 · AVIONICS",
-        "kicker": "MISSION 03 · EMBEDDED AVIONICS",
-        "metric": "100 Hz LOGGING",
-        "title": "Barometric Flight Data Recorder",
-        "desc": "Compact STM32 + BMP390 altimeter and IMU node logging high-rate vertical velocity, 1D Kalman-filtered altitude, and apogee detection to onboard flash memory.",
-        "tags": "C++ · STM32 · Kalman Filter",
-        "summary": "Lightweight flight telemetry logger built to record launch acceleration, barometric altitude, and apogee events at 100 Hz.",
-        "metrics": [
-          { "label": "SAMPLE RATE", "value": "100 Hz" },
-          { "label": "ALT RESOLUTION", "value": "±0.15 m" },
-          { "label": "MCU PLATFORM", "value": "STM32F4" }
-        ],
-        "approach": "Interfaced a BMP390 pressure sensor and 6-axis IMU over SPI with a 1D Kalman filter in C++ to reject transonic pressure spikes near apogee, writing flight logs to onboard flash for post-flight Python visualization.",
-        "stack": "C++ · STM32 · BMP390 · Python Telemetry"
-      },
-      {
-        "id": "nozzle",
-        "code": "MISSION 04 · STRUCTURES",
-        "kicker": "MISSION 04 · PROPULSION STRUCTURES",
-        "metric": "MACH 2.4 EXIT",
-        "title": "De Laval Convergent-Divergent Nozzle Study",
-        "desc": "Isentropic flow MATLAB solver coupled with parametric SolidWorks bell-nozzle geometry to evaluate expansion ratios, throat heat flux, and structural safety factors.",
-        "tags": "MATLAB · ANSYS FEA · CAD",
-        "summary": "Parametric bell-nozzle geometry and 1D isentropic expansion analysis exploring supersonic exhaust efficiency and throat thermal margins.",
-        "metrics": [
-          { "label": "TARGET EXIT", "value": "Mach 2.4" },
-          { "label": "AREA RATIO", "value": "2.40 : 1" },
-          { "label": "CHAMBER PRESS", "value": "3.2 MPa" }
-        ],
-        "approach": "Authored a MATLAB isentropic area-Mach solver to generate contour coordinates, imported the spline profile into SolidWorks, and ran baseline static structural and thermal boundary studies in ANSYS.",
-        "stack": "MATLAB · SolidWorks · ANSYS FEA · Compressible Flow"
-      }
-    ]
+    "lead": "Selected mechanical builds and aerodynamic studies. Select any mission to inspect its technical brief.",
+    "items": []
   },
   "envelope": {
     "eyebrow": "ALT 100.0 KM · KÁRMÁN LINE · AURORA AUSTRALIS",
@@ -117,39 +84,28 @@
         "index": "01 // MECHANICAL & CAD",
         "title": "Structures & Fabrication",
         "items": [
-          { "name": "SolidWorks Parametric Assemblies", "level": "Core" },
-          { "name": "GD&T & Engineering Drawings", "level": "Core" },
-          { "name": "ANSYS Static Structural FEA", "level": "Active" },
-          { "name": "FDM / SLA Prototyping & Bench Machining", "level": "Hands-on" }
+          {
+            "name": "Onshape Parts, Assemblies and Sketches",
+            "level": "Core"
+          },
+          {
+            "name": "Autodesk Inventor",
+            "level": "Intermediate"
+          }
         ]
       },
       {
         "index": "02 // AEROSPACE & SIMULATION",
         "title": "Flight & Propulsion",
         "items": [
-          { "name": "OpenRocket 6-DOF Flight Sim", "level": "Core" },
-          { "name": "XFLR5 Airfoil & Stability Analysis", "level": "Active" },
-          { "name": "Isentropic & Compressible Flow Basics", "level": "Study" },
-          { "name": "Statics, Dynamics & Vibrations", "level": "QUT Y1" }
-        ]
-      },
-      {
-        "index": "03 // COMPUTING & AVIONICS",
-        "title": "Telemetry & Control",
-        "items": [
-          { "name": "MATLAB & Simulink Modeling", "level": "Core" },
-          { "name": "Python (NumPy, SciPy, Telemetry Plots)", "level": "Core" },
-          { "name": "Embedded C++ (STM32 / ESP32)", "level": "Active" },
-          { "name": "Sensor Fusion & Data Acquisition", "level": "Active" }
+          {
+            "name": "OpenRocket 6-DOF Flight Sim",
+            "level": "Advanced"
+          }
         ]
       }
     ],
     "trajectory": [
-      {
-        "year": "2026 · SEM 1",
-        "title": "QUT BEng (Hons) Launch",
-        "sub": "Engineering Mechanics, CAD & Computing"
-      },
       {
         "year": "2026 · SEM 2",
         "title": "QUT Aerospace & Rocketry",
@@ -157,7 +113,7 @@
       },
       {
         "year": "2027 · TARGET",
-        "title": "L1 Certification & Internships",
+        "title": "L1 Certification & starting Internships",
         "sub": "Flight Qualification & Industry Placement"
       }
     ]
@@ -166,13 +122,15 @@
     "eyebrow": "ALT 408.0 KM · LOW EARTH ORBIT · TELEMETRY LOCKED",
     "title": "Establish Downlink.",
     "sub": "Open to aerospace engineering internships, QUT student rocketry teams, and mechanical prototyping collaborations in Brisbane and internationally.",
-    "email": "oscar.beckett@qut.example",
+    "email": "oscar.beckett@qut.edu.au",
     "links": [
-      { "label": "GitHub", "url": "https://github.com/Wulfrm" },
-      { "label": "LinkedIn", "url": "https://linkedin.com" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Wulfrm"
+      }
     ],
     "footerMeta": [
-      "OSCAR BECKETT · MECHANICAL & AEROSPACE ENGINEERING · QUT BRISBANE",
+      "OSCAR BECKETT · MECHANICAL ENGINEERING · QUT BRISBANE",
       "ORBITAL INCLINATION 27.47° S · DESIGNED FOR TAKEOFF"
     ]
   }
