@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscar Beckett — Takeoff | Mechanical &amp; Aerospace Engineering (QUT)</title>
+  <meta name="description" content="Portfolio of Oscar Beckett, first-year Mechanical and Aerospace Engineering student at QUT. Scroll from sea level to Low Earth Orbit.">
+  <meta name="theme-color" content="#03060c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to mission content</a>
+
+  <!-- Scroll Progress Bar (CSS Scroll-Driven Animation + JS fallback) -->
+  <div class="ascent-progress" id="ascent-progress" aria-hidden="true"></div>
+
+  <!-- Fixed Atmospheric Ascent Stage (Continuous Parallax Gradient + Photorealistic Layers) -->
+  <div class="atmosphere-stage" aria-hidden="true">
+    <div class="sky-gradient-layer" id="sky-gradient"></div>
+
+    <!-- Layer 01: Uncanny Sunlit Grassy Meadow (LCP Candidate: fetchpriority="high", no lazy) -->
+    <div class="atmo-photo-layer layer-meadow" id="layer-meadow">
+      <img
+        src="assets/images/hero-meadow.jpg"
+        alt=""
+        fetchpriority="high"
+        width="1920"
+        height="1080"
+        decoding="sync"
+      >
+    </div>
+
+    <!-- Layer 02: Photorealistic Troposphere / Stratosphere Clouds -->
+    <div class="atmo-photo-layer layer-clouds" id="layer-clouds">
+      <img
+        src="assets/images/clouds-troposphere.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Layer 03: Orbital Aurora Australis & Earth Limb -->
+    <div class="atmo-photo-layer layer-aurora" id="layer-aurora">
+      <img
+        src="assets/images/aurora-karman.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Layer 04: Deep Space Procedural Starfield Canvas (paused off-screen / reduced-motion) -->
+    <div class="starfield-wrap" id="starfield-wrap">
+      <canvas id="starfield-canvas" width="1920" height="1080"></canvas>
+    </div>
+
+    <!-- Subtle Atmospheric Vignette for Text Legibility -->
+    <div class="atmo-scrim" id="atmo-scrim"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#launchpad" class="brand-mark" aria-label="Oscar Beckett — Return to Launchpad">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">OSCAR BECKETT</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-sub">QUT AERO</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Atmospheric altitude sections">
+        <a href="#launchpad" class="nav-link is-active" data-nav="launchpad">Launchpad</a>
+        <a href="#profile" class="nav-link" data-nav="profile">Profile</a>
+        <a href="#missions" class="nav-link" data-nav="missions">Missions</a>
+        <a href="#envelope" class="nav-link" data-nav="envelope">Stack</a>
+        <a href="#downlink" class="nav-link" data-nav="downlink">Downlink</a>
+      </nav>
+
+      <div class="hud-pill" id="hud-pill" aria-live="off">
+        <span class="hud-label">ALT</span>
+        <span class="hud-value" id="hud-altitude">0.00 km</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical SpaceX-Style Altimeter Rail -->
+  <aside class="altimeter-rail" aria-label="Altitude navigation">
+    <div class="rail-track" aria-hidden="true">
+      <div class="rail-fill" id="rail-fill"></div>
+    </div>
+    <ul class="rail-waypoints">
+      <li><a href="#launchpad" class="waypoint is-active" data-wp="launchpad"><span class="wp-dot"></span><span class="wp-text">00 km · Ground</span></a></li>
+      <li><a href="#profile" class="waypoint" data-wp="profile"><span class="wp-dot"></span><span class="wp-text">12 km · Clouds</span></a></li>
+      <li><a href="#missions" class="waypoint" data-wp="missions"><span class="wp-dot"></span><span class="wp-text">48 km · Stratosphere</span></a></li>
+      <li><a href="#envelope" class="waypoint" data-wp="envelope"><span class="wp-dot"></span><span class="wp-text">100 km · Aurora</span></a></li>
+      <li><a href="#downlink" class="waypoint" data-wp="downlink"><span class="wp-dot"></span><span class="wp-text">408 km · Orbit</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Vertical Ascent Content -->
+  <main id="main-content">
+
+    <!-- ================================================================
+         01 · 0.00 KM — LAUNCHPAD HERO (Uncanny Grassy Field)
+         ================================================================ -->
+    <section class="altitude-section section-hero" id="launchpad" data-altitude="0" data-layer="SEA LEVEL · LAUNCHPAD">
+      <div class="section-inner hero-inner">
+        <div class="hero-kicker">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>T-00:00:00 · QUT BRISBANE · YEAR 1 MECHANICAL &amp; AEROSPACE</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line">OSCAR</span>
+          <span class="title-line">BECKETT</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          First-year Mechanical &amp; Aerospace Engineering student at Queensland University of Technology.
+          Designing flight structures, aerodynamic test rigs, and telemetry systems—engineered from sea level to orbit.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#profile" class="btn btn-primary">
+            <span>Initiate Ascent</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#missions" class="btn btn-glass">
+            <span>Mission Manifest</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-telemetry-bar">
+        <div class="telemetry-item">
+          <span class="t-label">ALTITUDE</span>
+          <span class="t-val" id="hero-alt-readout">0.00 km</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">ATMOSPHERE</span>
+          <span class="t-val">101.3 kPa · ISA</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">COORDINATES</span>
+          <span class="t-val">27.477° S · 153.028° E</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">SCROLL TO CLIMB</span>
+          <span class="t-val t-accent">READY FOR LIFTOFF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 · 12.4 KM — TROPOSPHERE / FLIGHT PROFILE
+         ================================================================ -->
+    <section class="altitude-section section-profile" id="profile" data-altitude="12.4" data-layer="TROPOSPHERE · CLOUD DECK">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow">ALT 12.4 KM · TROPOSPHERE · BREAKING THE CLOUD DECK</p>
+          <h2 class="section-title">Engineering from first principles.</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="glass-panel profile-narrative">
+            <p class="lead-copy">
+              Every orbital trajectory starts with fundamentals: free-body diagrams, material limits,
+              control volumes, and clean mechanical tolerances.
+            </p>
+            <p class="body-copy">
+              As a first-year Bachelor of Engineering (Honours) student in Mechanical &amp; Aerospace at QUT,
+              I bridge classroom physics with real hardware—modeling airframes in SolidWorks, running aerodynamic
+              simulations in OpenRocket and MATLAB, and building low-cost flight instrumentation.
+            </p>
+            <div class="profile-highlights">
+              <div class="highlight-stat">
+                <span class="stat-num">01</span>
+                <span class="stat-label">Year 1 Honours · QUT</span>
+              </div>
+              <div class="highlight-stat">
+                <span class="stat-num">04</span>
+                <span class="stat-label">Active Engineering Builds</span>
+              </div>
+              <div class="highlight-stat">
+                <span class="stat-num">100 Hz</span>
+                <span class="stat-label">Avionics Sampling Target</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel telemetry-dossier">
+            <div class="dossier-head">
+              <span class="dossier-code">FLIGHT PROFILE // OB-2026</span>
+              <span class="status-chip">ACTIVE</span>
+            </div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Institution</dt>
+                <dd>Queensland University of Technology (QUT)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Program</dt>
+                <dd>BEng (Hons) — Mechanical &amp; Aerospace</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Base</dt>
+                <dd>Gardens Point, Brisbane, Australia</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Primary Focus</dt>
+                <dd>Propulsion · Aerodynamics · Flight Structures</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Core Foundations</dt>
+                <dd>Statics, Dynamics, Materials, Engineering Computing</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Objective</dt>
+                <dd>Aerospace R&amp;D, Rocketry &amp; Vacation Internships</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 · 48.0 KM — STRATOSPHERE / MISSION MANIFEST
+         ================================================================ -->
+    <section class="altitude-section section-missions" id="missions" data-altitude="48.0" data-layer="STRATOSPHERE · MAX-Q">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow">ALT 48.0 KM · STRATOSPHERE · MAX-Q</p>
+          <h2 class="section-title">Mission Manifest.</h2>
+          <p class="section-lead">
+            Selected mechanical builds, aerodynamic studies, and flight-instrumentation prototypes.
+            Select any mission to inspect its technical brief.
+          </p>
+        </div>
+
+        <div class="missions-grid">
+          <article class="mission-card glass-panel" data-mission="openrocket">
+            <div class="mission-top">
+              <span class="mission-id">MISSION 01 · PROPULSION</span>
+              <span class="mission-metric">1,420 m APOGEE</span>
+            </div>
+            <h3 class="mission-title">OpenRocket Dual-Deploy Airframe</h3>
+            <p class="mission-desc">
+              Designed and simulated a Class-1 high-power rocket airframe with a 1.82-caliber static stability
+              margin, custom fiberglass coupler bay, and dual-event parachute recovery sequence.
+            </p>
+            <div class="mission-footer">
+              <span class="mission-tags">OpenRocket · SolidWorks · Composites</span>
+              <button type="button" class="mission-btn" data-open-mission="openrocket">Inspect Brief →</button>
+            </div>
+          </article>
+
+          <article class="mission-card glass-panel" data-mission="windtunnel">
+            <div class="mission-top">
+              <span class="mission-id">MISSION 02 · AERODYNAMICS</span>
+              <span class="mission-metric">25 m/s TEST RIG</span>
+            </div>
+            <h3 class="mission-title">Subsonic NACA 2412 Wind-Tunnel Rig</h3>
+            <p class="mission-desc">
+              Parametric CAD sting mount and 3D-printed NACA 2412 wing section paired with dual strain-gauge
+              load cells to plot lift-to-drag polars across −4° to +16° angle of attack.
+            </p>
+            <div class="mission-footer">
+              <span class="mission-tags">SolidWorks · MATLAB · PETG</span>
+              <button type="button" class="mission-btn" data-open-mission="windtunnel">Inspect Brief →</button>
+            </div>
+          </article>
+
+          <article class="mission-card glass-panel" data-mission="avionics">
+            <div class="mission-top">
+              <span class="mission-id">MISSION 03 · AVIONICS</span>
+              <span class="mission-metric">100 Hz LOGGING</span>
+            </div>
+            <h3 class="mission-title">Barometric Flight Data Recorder</h3>
+            <p class="mission-desc">
+              Compact STM32 + BMP390 altimeter and IMU node logging high-rate vertical velocity,
+              1D Kalman-filtered altitude, and apogee detection to onboard flash memory.
+            </p>
+            <div class="mission-footer">
+              <span class="mission-tags">C++ · STM32 · Kalman Filter</span>
+              <button type="button" class="mission-btn" data-open-mission="avionics">Inspect Brief →</button>
+            </div>
+          </article>
+
+          <article class="mission-card glass-panel" data-mission="nozzle">
+            <div class="mission-top">
+              <span class="mission-id">MISSION 04 · STRUCTURES</span>
+              <span class="mission-metric">MACH 2.4 EXIT</span>
+            </div>
+            <h3 class="mission-title">De Laval Convergent-Divergent Nozzle Study</h3>
+            <p class="mission-desc">
+              Isentropic flow MATLAB solver coupled with parametric SolidWorks bell-nozzle geometry
+              to evaluate expansion ratios, throat heat flux, and structural safety factors.
+            </p>
+            <div class="mission-footer">
+              <span class="mission-tags">MATLAB · ANSYS FEA · CAD</span>
+              <button type="button" class="mission-btn" data-open-mission="nozzle">Inspect Brief →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 · 100.0 KM — KÁRMÁN LINE / AURORA & FLIGHT ENVELOPE
+         ================================================================ -->
+    <section class="altitude-section section-envelope" id="envelope" data-altitude="100.0" data-layer="KÁRMÁN LINE · AURORA AUSTRALIS">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-aurora">ALT 100.0 KM · KÁRMÁN LINE · AURORA AUSTRALIS</p>
+          <h2 class="section-title">Flight Envelope &amp; Engineering Stack.</h2>
+          <p class="section-lead">
+            Tools, analytical workflows, and workshop capabilities built across QUT engineering labs and independent rocketry projects.
+          </p>
+        </div>
+
+        <div class="envelope-grid">
+          <div class="glass-panel stack-card">
+            <span class="stack-index">01 // MECHANICAL &amp; CAD</span>
+            <h3 class="stack-title">Structures &amp; Fabrication</h3>
+            <ul class="stack-list">
+              <li><span>SolidWorks Parametric Assemblies</span><span class="lvl">Core</span></li>
+              <li><span>GD&amp;T &amp; Engineering Drawings</span><span class="lvl">Core</span></li>
+              <li><span>ANSYS Static Structural FEA</span><span class="lvl">Active</span></li>
+              <li><span>FDM / SLA Prototyping &amp; Bench Machining</span><span class="lvl">Hands-on</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-panel stack-card">
+            <span class="stack-index">02 // AEROSPACE &amp; SIMULATION</span>
+            <h3 class="stack-title">Flight &amp; Propulsion</h3>
+            <ul class="stack-list">
+              <li><span>OpenRocket 6-DOF Flight Sim</span><span class="lvl">Core</span></li>
+              <li><span>XFLR5 Airfoil &amp; Stability Analysis</span><span class="lvl">Active</span></li>
+              <li><span>Isentropic &amp; Compressible Flow Basics</span><span class="lvl">Study</span></li>
+              <li><span>Statics, Dynamics &amp; Vibrations</span><span class="lvl">QUT Y1</span></li>
+            </ul>
+          </div>
+
+          <div class="glass-panel stack-card">
+            <span class="stack-index">03 // COMPUTING &amp; AVIONICS</span>
+            <h3 class="stack-title">Telemetry &amp; Control</h3>
+            <ul class="stack-list">
+              <li><span>MATLAB &amp; Simulink Modeling</span><span class="lvl">Core</span></li>
+              <li><span>Python (NumPy, SciPy, Telemetry Plots)</span><span class="lvl">Core</span></li>
+              <li><span>Embedded C++ (STM32 / ESP32)</span><span class="lvl">Active</span></li>
+              <li><span>Sensor Fusion &amp; Data Acquisition</span><span class="lvl">Active</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trajectory-strip glass-panel">
+          <div class="traj-node">
+            <span class="traj-year">2026 · SEM 1</span>
+            <span class="traj-title">QUT BEng (Hons) Launch</span>
+            <span class="traj-sub">Engineering Mechanics, CAD &amp; Computing</span>
+          </div>
+          <div class="traj-node">
+            <span class="traj-year">2026 · SEM 2</span>
+            <span class="traj-title">QUT Aerospace &amp; Rocketry</span>
+            <span class="traj-sub">Airframe Design &amp; Avionics Test Bench</span>
+          </div>
+          <div class="traj-node">
+            <span class="traj-year">2027 · TARGET</span>
+            <span class="traj-title">L1 Certification &amp; Internships</span>
+            <span class="traj-sub">Flight Qualification &amp; Industry Placement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 · 408.0 KM — LOW EARTH ORBIT / DOWNLINK
+         ================================================================ -->
+    <section class="altitude-section section-downlink" id="downlink" data-altitude="408.0" data-layer="LOW EARTH ORBIT · DEEP SPACE">
+      <div class="section-inner downlink-inner">
+        <p class="eyebrow eyebrow-aurora">ALT 408.0 KM · LOW EARTH ORBIT · TELEMETRY LOCKED</p>
+        <h2 class="downlink-title">Establish Downlink.</h2>
+        <p class="downlink-sub">
+          Open to aerospace engineering internships, QUT student rocketry teams,
+          and mechanical prototyping collaborations in Brisbane and internationally.
+        </p>
+
+        <div class="downlink-actions">
+          <a href="mailto:oscar.beckett@qut.example" class="btn btn-primary">
+            <span>Transmit Email</span>
+          </a>
+          <button type="button" class="btn btn-glass" id="copy-email-btn" data-email="oscar.beckett@qut.example">
+            <span id="copy-email-label">Copy Address</span>
+          </button>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+            <span>LinkedIn</span>
+          </a>
+        </div>
+
+        <footer class="orbital-footer">
+          <div class="footer-meta">
+            <span>OSCAR BECKETT · MECHANICAL &amp; AEROSPACE ENGINEERING · QUT BRISBANE</span>
+            <span>ORBITAL INCLINATION 27.47° S · DESIGNED FOR TAKEOFF</span>
+          </div>
+          <a href="#launchpad" class="return-btn">Return to Launchpad ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native HTML Dialog for Mission Dossiers (Light-dismiss & Keyboard Accessible) -->
+  <dialog class="mission-dialog" id="mission-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <span class="dialog-kicker" id="dialog-kicker">MISSION BRIEF</span>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Close mission brief">✕</button>
+      </div>
+      <h3 class="dialog-title" id="dialog-title"></h3>
+      <p class="dialog-summary" id="dialog-summary"></p>
+      <div class="dialog-metrics" id="dialog-metrics"></div>
+      <div class="dialog-section">
+        <h4 class="dialog-subhead">Engineering Approach</h4>
+        <p class="dialog-body" id="dialog-approach"></p>
+      </div>
+      <div class="dialog-footer">
+        <span class="dialog-stack" id="dialog-stack"></span>
+        <button type="button" class="btn btn-primary" id="dialog-done">Close Dossier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
