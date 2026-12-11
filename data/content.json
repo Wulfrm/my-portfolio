@@ -5,8 +5,8 @@
     "launchpad": "Launchpad",
     "profile": "Profile",
     "missions": "Missions",
-    "envelope": "Reports",
-    "temp": "Temp",
+    "envelope": "Parameters",
+    "temp": "Logs",
     "downlink": "Beyond"
   },
   "hero": {
