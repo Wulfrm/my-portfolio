@@ -26,12 +26,21 @@ export function isGitHubConfigured() {
   );
 }
 
+function cleanEnv(val) {
+  if (typeof val !== 'string') return '';
+  let s = val.trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    s = s.slice(1, -1).trim();
+  }
+  return s;
+}
+
 export function verifyCredentials(username, password) {
   if (!isAuthConfigured()) return false;
   if (typeof username !== 'string' || typeof password !== 'string') return false;
 
-  const expectedUser = process.env.ADMIN_USERNAME.trim();
-  const storedHash = process.env.ADMIN_PASSWORD_HASH.trim();
+  const expectedUser = cleanEnv(process.env.ADMIN_USERNAME);
+  const storedHash = cleanEnv(process.env.ADMIN_PASSWORD_HASH);
   const parts = storedHash.split(':');
   if (parts.length !== 3 || parts[0] !== 'scrypt') {
     console.error('[ground-control] ADMIN_PASSWORD_HASH must be in scrypt:<salt>:<hex> format');
@@ -39,7 +48,7 @@ export function verifyCredentials(username, password) {
   }
 
   const [, salt, expectedKeyHex] = parts;
-  const userMatch = timingSafeEqualString(username.trim(), expectedUser);
+  const userMatch = timingSafeEqualString(username.trim().toLowerCase(), expectedUser.toLowerCase());
 
   let derivedHex = '';
   try {
@@ -49,7 +58,15 @@ export function verifyCredentials(username, password) {
     return false;
   }
 
-  const passMatch = timingSafeEqualString(derivedHex, expectedKeyHex);
+  const passMatch = timingSafeEqualString(derivedHex, expectedKeyHex.toLowerCase());
+  if (!userMatch || !passMatch) {
+    console.error('[ground-control] credential mismatch:', {
+      userMatch,
+      passMatch,
+      saltLen: salt.length,
+      hashLen: expectedKeyHex.length,
+    });
+  }
   return userMatch && passMatch;
 }
 
