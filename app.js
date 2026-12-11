@@ -554,6 +554,32 @@
   function hydratePortfolio(data) {
     if (!data || typeof data !== 'object') return;
 
+    // 00 · Navigation Tab Names & Brand Header
+    if (data.nav) {
+      const n = data.nav;
+      const brandNameEl = document.querySelector('.brand-name');
+      const brandSubEl = document.querySelector('.brand-sub');
+      if (brandNameEl && n.brandName) brandNameEl.textContent = n.brandName;
+      if (brandSubEl && n.brandSub) brandSubEl.textContent = n.brandSub;
+
+      const altPrefixes = {
+        launchpad: '00 km',
+        profile: '12 km',
+        missions: '48 km',
+        envelope: '100 km',
+        temp: '35,786 km',
+        downlink: '384,400 km',
+      };
+
+      Object.keys(altPrefixes).forEach((key) => {
+        if (!n[key]) return;
+        const link = document.querySelector(`.nav-link[data-nav="${key}"]`);
+        if (link) link.textContent = n[key];
+        const wpText = document.querySelector(`.waypoint[data-wp="${key}"] .wp-text`);
+        if (wpText) wpText.textContent = `${altPrefixes[key]} · ${n[key]}`;
+      });
+    }
+
     // 01 · Hero
     if (data.hero) {
       const h = data.hero;

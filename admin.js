@@ -268,7 +268,8 @@
     if (!state) return;
     editorStage.replaceChildren();
 
-    if (activeSector === 'hero') renderHeroEditor();
+    if (activeSector === 'nav') renderNavEditor();
+    else if (activeSector === 'hero') renderHeroEditor();
     else if (activeSector === 'profile') renderProfileEditor();
     else if (activeSector === 'missions') renderMissionsEditor();
     else if (activeSector === 'envelope') renderEnvelopeEditor();
@@ -285,6 +286,44 @@
     head.appendChild(left);
     if (actionBtn) head.appendChild(actionBtn);
     return head;
+  }
+
+  /* 00 · NAVIGATION & TAB NAMES */
+  function renderNavEditor() {
+    if (!state.nav) {
+      state.nav = {
+        brandName: 'OSCAR BECKETT',
+        brandSub: 'QUT AERO',
+        launchpad: 'Launchpad',
+        profile: 'Profile',
+        missions: 'Missions',
+        envelope: 'Reports',
+        temp: 'Temp',
+        downlink: 'Beyond',
+      };
+    }
+    const n = state.nav;
+    editorStage.appendChild(makeStageHead('SECTOR 00 // NAVIGATION', 'Tab Names & Brand Header'));
+
+    const brandCard = el('div', 'editor-card');
+    brandCard.appendChild(el('h3', 'card-title', 'Top-Left Brand Mark'));
+    const bg = el('div', 'field-grid');
+    bg.appendChild(makeField('Brand Name', n.brandName, (v) => { n.brandName = v; }));
+    bg.appendChild(makeField('Subtitle Tag', n.brandSub, (v) => { n.brandSub = v; }));
+    brandCard.appendChild(bg);
+    editorStage.appendChild(brandCard);
+
+    const tabsCard = el('div', 'editor-card');
+    tabsCard.appendChild(el('h3', 'card-title', 'Top Navigation & Altimeter Tab Labels'));
+    const tg = el('div', 'field-grid');
+    tg.appendChild(makeField('00 km · Tab 1 (Launchpad)', n.launchpad, (v) => { n.launchpad = v; }));
+    tg.appendChild(makeField('12 km · Tab 2 (Troposphere)', n.profile, (v) => { n.profile = v; }));
+    tg.appendChild(makeField('48 km · Tab 3 (Stratosphere)', n.missions, (v) => { n.missions = v; }));
+    tg.appendChild(makeField('100 km · Tab 4 (Thermosphere)', n.envelope, (v) => { n.envelope = v; }));
+    tg.appendChild(makeField('35,786 km · Tab 5 (GEO Blog)', n.temp, (v) => { n.temp = v; }));
+    tg.appendChild(makeField('384,400 km · Tab 6 (Lunar Downlink)', n.downlink, (v) => { n.downlink = v; }));
+    tabsCard.appendChild(tg);
+    editorStage.appendChild(tabsCard);
   }
 
   /* 01 · HERO */

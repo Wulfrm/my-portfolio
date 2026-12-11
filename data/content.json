@@ -1,4 +1,14 @@
 {
+  "nav": {
+    "brandName": "OSCAR BECKETT",
+    "brandSub": "QUT AERO",
+    "launchpad": "Launchpad",
+    "profile": "Profile",
+    "missions": "Missions",
+    "envelope": "Reports",
+    "temp": "Temp",
+    "downlink": "Beyond"
+  },
   "hero": {
     "kicker": "T-00:00:00 · QUT BRISBANE · YEAR 1 MECHANICAL & AEROSPACE",
     "titleLines": [
