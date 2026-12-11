@@ -189,6 +189,40 @@
     await loadContent();
   }
 
+  const DEFAULT_ADMIN_TABS = {
+    hero: { alt: '00 km', name: 'Launchpad Hero' },
+    profile: { alt: '12 km', name: 'Troposphere Profile' },
+    missions: { alt: '48 km', name: 'Mission Manifest' },
+    envelope: { alt: '100 km', name: 'Thermosphere' },
+    temp: { alt: 'GEO', name: 'Temp (Blog)' },
+    downlink: { alt: '384k', name: 'Beyond Downlink' },
+  };
+
+  function ensureAdminTabs() {
+    if (!state.adminTabs || typeof state.adminTabs !== 'object') {
+      state.adminTabs = {};
+    }
+    Object.entries(DEFAULT_ADMIN_TABS).forEach(([key, def]) => {
+      if (!state.adminTabs[key]) {
+        state.adminTabs[key] = { ...def };
+      }
+    });
+    return state.adminTabs;
+  }
+
+  function syncSidebarLabels() {
+    if (!state || !sectorNav) return;
+    const tabs = ensureAdminTabs();
+    Object.entries(tabs).forEach(([key, cfg]) => {
+      const btn = sectorNav.querySelector(`.sector-btn[data-sector="${key}"]`);
+      if (!btn) return;
+      const altEl = btn.querySelector('.sec-alt');
+      const nameEl = btn.querySelector('.sec-name');
+      if (altEl) altEl.textContent = cfg.alt ?? '';
+      if (nameEl) nameEl.textContent = cfg.name ?? '';
+    });
+  }
+
   async function loadContent() {
     try {
       const res = await fetch('/api/content', { cache: 'no-store' });
@@ -196,6 +230,7 @@
       if (!res.ok || !data.content) throw new Error(data.error || 'Failed to load content');
       state = data.content;
       dataSourceEl.textContent = (data.source || 'bundled').toUpperCase();
+      syncSidebarLabels();
       markSynced();
       renderSector();
     } catch (err) {
@@ -324,6 +359,42 @@
     tg.appendChild(makeField('384,400 km · Tab 6 (Lunar Downlink)', n.downlink, (v) => { n.downlink = v; }));
     tabsCard.appendChild(tg);
     editorStage.appendChild(tabsCard);
+
+    // Ground Control Sidebar Nicknames (both height badge and tab name)
+    const adminTabs = ensureAdminTabs();
+    const gcCard = el('div', 'editor-card');
+    gcCard.appendChild(el('h3', 'card-title', 'Ground Control Sidebar Tabs (Height & Nickname)'));
+    const gcList = el('div', 'item-list');
+    const sectorOrder = [
+      ['hero', 'SECTOR 01'],
+      ['profile', 'SECTOR 02'],
+      ['missions', 'SECTOR 03'],
+      ['envelope', 'SECTOR 04'],
+      ['temp', 'SECTOR 05'],
+      ['downlink', 'SECTOR 06'],
+    ];
+    sectorOrder.forEach(([key, tag]) => {
+      const cfg = adminTabs[key];
+      const row = el('div', 'item-row');
+      row.appendChild(el('span', 'item-tag', tag));
+      const fg = el('div', 'field-grid');
+      fg.appendChild(
+        makeField('Height / Altitude Badge', cfg.alt, (v) => {
+          cfg.alt = v;
+          syncSidebarLabels();
+        })
+      );
+      fg.appendChild(
+        makeField('Sidebar Tab Name', cfg.name, (v) => {
+          cfg.name = v;
+          syncSidebarLabels();
+        })
+      );
+      row.appendChild(fg);
+      gcList.appendChild(row);
+    });
+    gcCard.appendChild(gcList);
+    editorStage.appendChild(gcCard);
   }
 
   /* 01 · HERO */
