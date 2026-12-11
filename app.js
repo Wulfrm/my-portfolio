@@ -93,8 +93,8 @@
     if (!supportsScrollTimeline && !prefersReducedMotion) {
       document.documentElement.style.setProperty('--scroll-p', progress.toFixed(4));
 
-      // Meadow fades out 0% -> 28%
-      const meadowOp = Math.max(0, Math.min(1, 1 - progress / 0.28));
+      // Meadow fades out completely by 18% (well before Profile at 25%)
+      const meadowOp = Math.max(0, Math.min(1, 1 - progress / 0.18));
       layerMeadow.style.opacity = meadowOp.toFixed(3);
       layerMeadow.style.transform = `translate3d(0, ${(progress * 45).toFixed(2)}vh, 0) scale(${(1.02 + progress * 0.2).toFixed(3)})`;
 

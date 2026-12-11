@@ -156,7 +156,7 @@ a {
 
 .atmo-photo-layer {
   position: absolute;
-  inset: -8% 0;
+  inset: -16% 0;
   will-change: transform, opacity;
 }
 
@@ -177,74 +177,67 @@ a {
   object-position: center 72%;
 }
 
-/* Subtle Launchpad Grass Waving Effect (masked strictly below the horizon) */
-.meadow-grass-sway {
-  position: absolute;
-  inset: 0;
+/* Subtle Launchpad Grass Breeze (single sharp image + sunlit wind-gust ripples, zero double-vision) */
+.meadow-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 72%;
-  opacity: 0.72;
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 61%, rgba(0, 0, 0, 0.9) 72%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 61%, rgba(0, 0, 0, 0.9) 72%, #000 100%);
-  will-change: transform;
-  animation: grass-breeze 9s ease-in-out infinite;
 }
 
 .meadow-wind-sheen {
   position: absolute;
-  left: -20%;
-  right: -20%;
+  left: -30%;
+  right: -30%;
   bottom: 0;
-  height: 39%;
+  height: 44%;
   background: linear-gradient(
-    102deg,
-    transparent 24%,
-    rgba(220, 255, 195, 0.1) 46%,
+    100deg,
+    transparent 18%,
+    rgba(186, 232, 130, 0.09) 42%,
     rgba(255, 252, 224, 0.14) 50%,
-    rgba(220, 255, 195, 0.08) 54%,
-    transparent 74%
+    rgba(186, 232, 130, 0.08) 58%,
+    transparent 80%
   );
   mix-blend-mode: soft-light;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 100%);
   will-change: transform, opacity;
-  animation: wind-ripple 11s ease-in-out infinite;
+  animation: wind-ripple 10s ease-in-out infinite;
 }
 
-@keyframes grass-breeze {
-  0%, 100% {
-    transform: translate3d(-0.6%, 0, 0) skewX(-1.1deg) scaleX(1.03);
-  }
-  38% {
-    transform: translate3d(0.75%, 0.2%, 0) skewX(1.35deg) scaleX(1.035);
-  }
-  70% {
-    transform: translate3d(-0.25%, -0.1%, 0) skewX(-0.65deg) scaleX(1.028);
-  }
+.meadow-wind-sheen-2 {
+  background: linear-gradient(
+    96deg,
+    transparent 26%,
+    rgba(18, 52, 22, 0.14) 48%,
+    rgba(220, 250, 180, 0.1) 56%,
+    transparent 76%
+  );
+  animation: wind-ripple 14.5s ease-in-out -5s infinite;
 }
 
 @keyframes wind-ripple {
   0% {
-    transform: translate3d(-18%, 0, 0);
-    opacity: 0.25;
+    transform: translate3d(-22%, 0, 0);
+    opacity: 0.2;
   }
-  45% {
-    opacity: 0.72;
+  50% {
+    opacity: 0.85;
   }
   100% {
-    transform: translate3d(22%, 0, 0);
-    opacity: 0.22;
+    transform: translate3d(24%, 0, 0);
+    opacity: 0.2;
   }
 }
 
-/* Troposphere Morphing Cumulus Clouds (dual counter-drifting passes) */
+/* Troposphere Morphing Cumulus Clouds (dual counter-drifting passes + feathered edges) */
 .layer-clouds {
   opacity: 0;
   transform: translate3d(0, 8vh, 0) scale(1.06);
   mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .cloud-pass {
@@ -295,11 +288,13 @@ a {
   }
 }
 
-/* Stratosphere Thinner High-Altitude Cirrus Clouds */
+/* Stratosphere Thinner High-Altitude Cirrus Clouds (feathered edges, zero hard seam) */
 .layer-stratosphere {
   opacity: 0;
   transform: translate3d(0, 6vh, 0) scale(1.04);
   mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .strato-pass {
@@ -457,9 +452,9 @@ a {
 
     @keyframes meadow-liftoff {
       0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.02); }
-      18% { opacity: 0.92; transform: translate3d(0, 6vh, 0) scale(1.08); }
-      28% { opacity: 0; transform: translate3d(0, 14vh, 0) scale(1.14); }
-      100% { opacity: 0; transform: translate3d(0, 14vh, 0) scale(1.14); }
+      10% { opacity: 0.78; transform: translate3d(0, 4vh, 0) scale(1.06); }
+      18% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.1); }
+      100% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(1.1); }
     }
 
     @keyframes clouds-passage {
