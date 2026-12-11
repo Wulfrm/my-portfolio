@@ -18,7 +18,10 @@
   const skyGradient = document.getElementById('sky-gradient');
   const layerMeadow = document.getElementById('layer-meadow');
   const layerClouds = document.getElementById('layer-clouds');
+  const layerStratosphere = document.getElementById('layer-stratosphere');
   const layerAurora = document.getElementById('layer-aurora');
+  const layerBeyond = document.getElementById('layer-beyond');
+  const solarGlare = document.getElementById('solar-glare');
   const starfieldWrap = document.getElementById('starfield-wrap');
 
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
@@ -26,17 +29,17 @@
   const sections = Array.from(document.querySelectorAll('.altitude-section'));
 
   /* ------------------------------------------------------------------------
-     1. Non-linear Atmospheric Altitude Curve (0 km → 408 km LEO)
+     1. Non-linear Atmospheric Altitude Curve (0 km → 35,786 km Geosynchronous Orbit)
      ------------------------------------------------------------------------ */
   function computeAltitudeKm(progress) {
-    // Smooth exponential-feeling ascent matching real atmospheric layers:
-    // 0% -> 0 km, 25% -> 12.4 km, 50% -> 48 km, 75% -> 100 km, 100% -> 408 km
+    // 0% -> 0 km, 25% -> 12.4 km (Troposphere), 50% -> 48 km (Stratosphere),
+    // 75% -> 100 km (Thermosphere), 100% -> 35,786 km (Beyond / Geosynchronous Orbit)
     const stops = [
       [0.0, 0.0],
       [0.25, 12.4],
       [0.5, 48.0],
       [0.75, 100.0],
-      [1.0, 408.0],
+      [1.0, 35786.0],
     ];
     const p = Math.max(0, Math.min(1, progress));
     for (let i = 0; i < stops.length - 1; i++) {
@@ -44,16 +47,18 @@
       const [p1, a1] = stops[i + 1];
       if (p >= p0 && p <= p1) {
         const t = (p - p0) / (p1 - p0);
-        return a0 + (a1 - a0) * t;
+        // Smooth ease-in curve on the final leg to GEO so 100 km -> 35,786 km feels orbital
+        const eased = i === 3 ? t * t : t;
+        return a0 + (a1 - a0) * eased;
       }
     }
-    return 408.0;
+    return 35786.0;
   }
 
   function formatAltitude(km) {
     if (km < 10) return `${km.toFixed(2)} km`;
     if (km < 100) return `${km.toFixed(1)} km`;
-    return `${Math.round(km)} km`;
+    return `${Math.round(km).toLocaleString('en-US')} km`;
   }
 
   /* ------------------------------------------------------------------------
@@ -93,24 +98,57 @@
       layerMeadow.style.opacity = meadowOp.toFixed(3);
       layerMeadow.style.transform = `translate3d(0, ${(progress * 45).toFixed(2)}vh, 0) scale(${(1.02 + progress * 0.2).toFixed(3)})`;
 
-      // Clouds peak 28% -> 46%, fade out by 62%
+      // Troposphere clouds peak 23%, fade out by 50%
       let cloudsOp = 0;
-      if (progress > 0.16 && progress < 0.62) {
-        if (progress < 0.28) cloudsOp = ((progress - 0.16) / 0.12) * 0.9;
-        else if (progress < 0.46) cloudsOp = 0.9 - ((progress - 0.28) / 0.18) * 0.18;
-        else cloudsOp = Math.max(0, 0.72 * (1 - (progress - 0.46) / 0.16));
+      if (progress > 0.1 && progress < 0.5) {
+        if (progress < 0.23) cloudsOp = ((progress - 0.1) / 0.13) * 0.94;
+        else cloudsOp = Math.max(0, 0.94 * (1 - (progress - 0.23) / 0.27));
       }
       layerClouds.style.opacity = cloudsOp.toFixed(3);
       layerClouds.style.transform = `translate3d(0, ${(8 - progress * 24).toFixed(2)}vh, 0) scale(1.04)`;
 
-      // Aurora peaks around 74% (Kármán line)
+      // Stratosphere thinner clouds peak 48%, fade out by 74%
+      if (layerStratosphere) {
+        let stratoOp = 0;
+        if (progress > 0.32 && progress < 0.74) {
+          if (progress < 0.48) stratoOp = ((progress - 0.32) / 0.16) * 0.88;
+          else stratoOp = Math.max(0, 0.88 * (1 - (progress - 0.48) / 0.26));
+        }
+        layerStratosphere.style.opacity = stratoOp.toFixed(3);
+        layerStratosphere.style.transform = `translate3d(0, ${(6 - progress * 16).toFixed(2)}vh, 0) scale(1.03)`;
+      }
+
+      // Thermosphere aurora peaks around 74%, fades out for Beyond GEO Earth
       let auroraOp = 0;
-      if (progress > 0.56) {
-        if (progress < 0.74) auroraOp = ((progress - 0.56) / 0.18) * 0.96;
-        else auroraOp = Math.max(0.28, 0.96 - ((progress - 0.74) / 0.26) * 0.68);
+      if (progress > 0.58 && progress < 0.95) {
+        if (progress < 0.74) auroraOp = ((progress - 0.58) / 0.16) * 0.96;
+        else auroraOp = Math.max(0, 0.96 * (1 - (progress - 0.74) / 0.21));
       }
       layerAurora.style.opacity = auroraOp.toFixed(3);
       layerAurora.style.transform = `translate3d(0, ${(10 - progress * 18).toFixed(2)}vh, 0) scale(1.02)`;
+
+      // Beyond: Geosynchronous Earth fades in 78% -> 95%
+      if (layerBeyond) {
+        const beyondOp = progress < 0.78 ? 0 : Math.min(1, (progress - 0.78) / 0.17);
+        layerBeyond.style.opacity = beyondOp.toFixed(3);
+        layerBeyond.style.transform = `translate3d(0, ${(5 * (1 - beyondOp)).toFixed(2)}vh, 0) scale(${(1.07 - 0.07 * beyondOp).toFixed(3)})`;
+      }
+
+      // Solar Lens Glare sweep (intensifies Troposphere -> Stratosphere, dims in Thermosphere)
+      if (solarGlare) {
+        let glareOp = 0;
+        if (progress > 0.14 && progress <= 0.48) {
+          glareOp = ((progress - 0.14) / 0.34) * 0.92;
+        } else if (progress > 0.48 && progress <= 0.76) {
+          glareOp = 0.92 - ((progress - 0.48) / 0.28) * 0.68;
+        } else if (progress > 0.76) {
+          glareOp = Math.max(0.14, 0.24 - ((progress - 0.76) / 0.24) * 0.1);
+        }
+        const gx = -10 + progress * 78;
+        const gy = -8 + progress * 28;
+        solarGlare.style.opacity = glareOp.toFixed(3);
+        solarGlare.style.transform = `translate3d(${gx.toFixed(1)}vw, ${gy.toFixed(1)}vh, 0)`;
+      }
 
       // Stars emerge above 48%
       const starOp = progress < 0.48 ? 0 : Math.min(1, (progress - 0.48) / 0.26);

@@ -80,7 +80,7 @@
     "items": []
   },
   "envelope": {
-    "eyebrow": "ALT 100.0 KM · KÁRMÁN LINE · AURORA AUSTRALIS",
+    "eyebrow": "ALT 100.0 KM · THERMOSPHERE · AURORA AUSTRALIS",
     "title": "Flight Envelope & Engineering Stack.",
     "lead": "Tools, analytical workflows, and workshop capabilities built across QUT engineering labs and independent rocketry projects.",
     "stacks": [
@@ -123,7 +123,7 @@
     ]
   },
   "downlink": {
-    "eyebrow": "ALT 408.0 KM · LOW EARTH ORBIT · TELEMETRY LOCKED",
+    "eyebrow": "ALT 35,786 KM · BEYOND · GEOSYNCHRONOUS ORBIT",
     "title": "Establish Downlink.",
     "sub": "Open to aerospace engineering internships, QUT student rocketry teams, and mechanical prototyping collaborations in Brisbane and internationally.",
     "email": "oscar.beckett@qut.edu.au",

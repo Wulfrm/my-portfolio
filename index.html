@@ -21,7 +21,7 @@
   <div class="atmosphere-stage" aria-hidden="true">
     <div class="sky-gradient-layer" id="sky-gradient"></div>
 
-    <!-- Layer 01: Uncanny Sunlit Grassy Meadow (LCP Candidate: fetchpriority="high", no lazy) -->
+    <!-- Layer 01: Uncanny Sunlit Grassy Meadow + Subtle Grass Wave Overlay (LCP Candidate) -->
     <div class="atmo-photo-layer layer-meadow" id="layer-meadow">
       <img
         src="assets/images/hero-meadow.jpg"
@@ -31,11 +31,29 @@
         height="1080"
         decoding="sync"
       >
+      <img
+        class="meadow-grass-sway"
+        src="assets/images/hero-meadow.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+      <div class="meadow-wind-sheen"></div>
     </div>
 
-    <!-- Layer 02: Photorealistic Troposphere / Stratosphere Clouds -->
+    <!-- Layer 02: Photorealistic Morphing Troposphere Clouds -->
     <div class="atmo-photo-layer layer-clouds" id="layer-clouds">
       <img
+        class="cloud-pass cloud-pass-a"
+        src="assets/images/clouds-troposphere.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+      <img
+        class="cloud-pass cloud-pass-b"
         src="assets/images/clouds-troposphere.jpg"
         alt=""
         width="1920"
@@ -44,7 +62,19 @@
       >
     </div>
 
-    <!-- Layer 03: Orbital Aurora Australis & Earth Limb -->
+    <!-- Layer 02b: Thinner High-Altitude Stratosphere Cirrus Clouds -->
+    <div class="atmo-photo-layer layer-stratosphere" id="layer-stratosphere">
+      <img
+        class="strato-pass"
+        src="assets/images/clouds-stratosphere.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Layer 03: Thermosphere Orbital Aurora Australis & Earth Limb -->
     <div class="atmo-photo-layer layer-aurora" id="layer-aurora">
       <img
         src="assets/images/aurora-karman.jpg"
@@ -55,9 +85,28 @@
       >
     </div>
 
-    <!-- Layer 04: Deep Space Procedural Starfield Canvas (paused off-screen / reduced-motion) -->
+    <!-- Layer 04: Beyond — Earth from Geosynchronous Orbit (35,786 km) -->
+    <div class="atmo-photo-layer layer-beyond" id="layer-beyond">
+      <img
+        src="assets/images/earth-geo.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Layer 05: Deep Space Procedural Starfield Canvas -->
     <div class="starfield-wrap" id="starfield-wrap">
       <canvas id="starfield-canvas" width="1920" height="1080"></canvas>
+    </div>
+
+    <!-- Scroll-Driven Solar Lens Glare (Intensifies Troposphere -> Stratosphere, dims in Thermosphere) -->
+    <div class="solar-glare-rig" id="solar-glare">
+      <div class="glare-core"></div>
+      <div class="glare-anamorphic"></div>
+      <div class="glare-ghost glare-ghost-1"></div>
+      <div class="glare-ghost glare-ghost-2"></div>
     </div>
 
     <!-- Subtle Atmospheric Vignette for Text Legibility -->
@@ -78,8 +127,8 @@
         <a href="#launchpad" class="nav-link is-active" data-nav="launchpad">Launchpad</a>
         <a href="#profile" class="nav-link" data-nav="profile">Profile</a>
         <a href="#missions" class="nav-link" data-nav="missions">Missions</a>
-        <a href="#envelope" class="nav-link" data-nav="envelope">Stack</a>
-        <a href="#downlink" class="nav-link" data-nav="downlink">Downlink</a>
+        <a href="#envelope" class="nav-link" data-nav="envelope">Thermosphere</a>
+        <a href="#downlink" class="nav-link" data-nav="downlink">Beyond</a>
       </nav>
 
       <div class="hud-pill" id="hud-pill" aria-live="off">
@@ -95,11 +144,11 @@
       <div class="rail-fill" id="rail-fill"></div>
     </div>
     <ul class="rail-waypoints">
-      <li><a href="#launchpad" class="waypoint is-active" data-wp="launchpad"><span class="wp-dot"></span><span class="wp-text">00 km · Ground</span></a></li>
-      <li><a href="#profile" class="waypoint" data-wp="profile"><span class="wp-dot"></span><span class="wp-text">12 km · Clouds</span></a></li>
+      <li><a href="#launchpad" class="waypoint is-active" data-wp="launchpad"><span class="wp-dot"></span><span class="wp-text">00 km · Launchpad</span></a></li>
+      <li><a href="#profile" class="waypoint" data-wp="profile"><span class="wp-dot"></span><span class="wp-text">12 km · Troposphere</span></a></li>
       <li><a href="#missions" class="waypoint" data-wp="missions"><span class="wp-dot"></span><span class="wp-text">48 km · Stratosphere</span></a></li>
-      <li><a href="#envelope" class="waypoint" data-wp="envelope"><span class="wp-dot"></span><span class="wp-text">100 km · Aurora</span></a></li>
-      <li><a href="#downlink" class="waypoint" data-wp="downlink"><span class="wp-dot"></span><span class="wp-text">408 km · Orbit</span></a></li>
+      <li><a href="#envelope" class="waypoint" data-wp="envelope"><span class="wp-dot"></span><span class="wp-text">100 km · Thermosphere</span></a></li>
+      <li><a href="#downlink" class="waypoint" data-wp="downlink"><span class="wp-dot"></span><span class="wp-text">35,786 km · Beyond</span></a></li>
     </ul>
   </aside>
 
@@ -315,12 +364,12 @@
     </section>
 
     <!-- ================================================================
-         04 · 100.0 KM — KÁRMÁN LINE / AURORA & FLIGHT ENVELOPE
+         04 · 100.0 KM — THERMOSPHERE / AURORA & FLIGHT ENVELOPE
          ================================================================ -->
-    <section class="altitude-section section-envelope" id="envelope" data-altitude="100.0" data-layer="KÁRMÁN LINE · AURORA AUSTRALIS">
+    <section class="altitude-section section-envelope" id="envelope" data-altitude="100.0" data-layer="THERMOSPHERE · AURORA AUSTRALIS">
       <div class="section-inner">
         <div class="section-header">
-          <p class="eyebrow eyebrow-aurora">ALT 100.0 KM · KÁRMÁN LINE · AURORA AUSTRALIS</p>
+          <p class="eyebrow eyebrow-aurora">ALT 100.0 KM · THERMOSPHERE · AURORA AUSTRALIS</p>
           <h2 class="section-title">Flight Envelope &amp; Engineering Stack.</h2>
           <p class="section-lead">
             Tools, analytical workflows, and workshop capabilities built across QUT engineering labs and independent rocketry projects.
@@ -383,11 +432,11 @@
     </section>
 
     <!-- ================================================================
-         05 · 408.0 KM — LOW EARTH ORBIT / DOWNLINK
+         05 · 35,786 KM — BEYOND / GEOSYNCHRONOUS ORBIT DOWNLINK
          ================================================================ -->
-    <section class="altitude-section section-downlink" id="downlink" data-altitude="408.0" data-layer="LOW EARTH ORBIT · DEEP SPACE">
+    <section class="altitude-section section-downlink" id="downlink" data-altitude="35786" data-layer="BEYOND · GEOSYNCHRONOUS ORBIT">
       <div class="section-inner downlink-inner">
-        <p class="eyebrow eyebrow-aurora">ALT 408.0 KM · LOW EARTH ORBIT · TELEMETRY LOCKED</p>
+        <p class="eyebrow eyebrow-aurora">ALT 35,786 KM · BEYOND · GEOSYNCHRONOUS ORBIT</p>
         <h2 class="downlink-title">Establish Downlink.</h2>
         <p class="downlink-sub">
           Open to aerospace engineering internships, QUT student rocketry teams,

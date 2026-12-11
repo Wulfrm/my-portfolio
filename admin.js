@@ -547,7 +547,7 @@
       renderSector();
     });
 
-    editorStage.appendChild(makeStageHead('SECTOR 04 // 100.0 KM', 'Kármán Stack & Trajectory', addStackBtn));
+    editorStage.appendChild(makeStageHead('SECTOR 04 // 100.0 KM', 'Thermosphere Stack & Trajectory', addStackBtn));
 
     const headCard = el('div', 'editor-card');
     headCard.appendChild(el('h3', 'card-title', 'Section Header'));
@@ -642,7 +642,7 @@
   /* 05 · DOWNLINK */
   function renderDownlinkEditor() {
     const d = state.downlink;
-    editorStage.appendChild(makeStageHead('SECTOR 05 // 408.0 KM', 'Low Earth Orbit Downlink'));
+    editorStage.appendChild(makeStageHead('SECTOR 05 // 35,786 KM · GEO', 'Beyond Downlink'));
 
     const card = el('div', 'editor-card');
     card.appendChild(el('h3', 'card-title', 'Contact & Orbital Footer'));
