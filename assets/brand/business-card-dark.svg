@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" width="1050" height="600" fill="none">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1050" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071224"/>
+      <stop offset="100%" stop-color="#03060c"/>
+    </linearGradient>
+    <linearGradient id="trajCard" x1="0" y1="160" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#56ccf2"/>
+      <stop offset="55%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#2ce6a5"/>
+    </linearGradient>
+    <radialGradient id="cardGlow" cx="900" cy="110" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ce6a5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2ce6a5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 3.5 x 2 inch Business Card (300 DPI: 1050 x 600) -->
+  <rect width="1050" height="600" rx="28" fill="url(#cardBg)"/>
+  <rect width="1050" height="600" rx="28" fill="url(#cardGlow)"/>
+  <rect x="2" y="2" width="1046" height="596" rx="26" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Subtle Orbital Arc Watermark (Right Edge) -->
+  <circle cx="980" cy="540" r="320" stroke="#56ccf2" stroke-opacity="0.08" stroke-width="2"/>
+  <circle cx="980" cy="540" r="240" stroke="#2ce6a5" stroke-opacity="0.06" stroke-width="1.5"/>
+
+  <!-- Takeoff Logo Mark (Top-Left) -->
+  <g transform="translate(82, 76) scale(0.32)">
+    <path d="M 412 210 A 164 164 0 1 1 302 100" stroke="#f4f7fb" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 154 348 A 132 132 0 0 0 348 348" stroke="#56ccf2" stroke-opacity="0.5" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 98 412 C 184 364 276 268 380 132" stroke="url(#trajCard)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 326 122 L 398 112 L 384 184" stroke="#2ce6a5" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Top-Right Telemetry Tag -->
+  <text x="964" y="114" text-anchor="end" fill="#2ce6a5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" letter-spacing="4">QUT BRISBANE · 27.47°S</text>
+
+  <!-- Name & Title -->
+  <text x="88" y="330" fill="#f4f7fb" font-family="Space Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">OSCAR BECKETT</text>
+  <text x="88" y="376" fill="#9eb3cc" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="400">Mechanical Engineering · Astrophysics Minor (QUT)</text>
+
+  <!-- Divider -->
+  <line x1="88" y1="432" x2="964" y2="432" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Contact Strip -->
+  <text x="88" y="486" fill="#56ccf2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20">oscar.beckett@qut.edu.au</text>
+  <text x="88" y="524" fill="#b7c8dc" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18">takeoff-portfolio-nine.vercel.app</text>
+  <text x="964" y="524" text-anchor="end" fill="#7e95b0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18">github.com/Wulfrm</text>
+</svg>

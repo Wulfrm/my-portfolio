@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="trajDark" x1="96" y1="416" x2="416" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#56ccf2"/>
+      <stop offset="55%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#2ce6a5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Planetary Orbital Ring -->
+  <path
+    d="M 412 210 A 164 164 0 1 1 302 100"
+    stroke="#f4f7fb"
+    stroke-width="28"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner Atmospheric Limb -->
+  <path
+    d="M 154 348 A 132 132 0 0 0 348 348"
+    stroke="#56ccf2"
+    stroke-opacity="0.5"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+
+  <!-- Takeoff Trajectory Vector -->
+  <path
+    d="M 98 412 C 184 364 276 268 380 132"
+    stroke="url(#trajDark)"
+    stroke-width="30"
+    stroke-linecap="round"
+  />
+
+  <!-- Delta Escape Tip -->
+  <path
+    d="M 326 122 L 398 112 L 384 184"
+    stroke="#2ce6a5"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#03060c"/>
+    </linearGradient>
+    <linearGradient id="traj" x1="116" y1="396" x2="396" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#56ccf2"/>
+      <stop offset="55%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#2ce6a5"/>
+    </linearGradient>
+    <radialGradient id="apogeeGlow" cx="386" cy="126" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ce6a5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2ce6a5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Squircle Ground -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="106" stroke="#ffffff" stroke-opacity="0.1" stroke-width="4"/>
+
+  <!-- Subtle Apogee Ambient Glow -->
+  <circle cx="386" cy="126" r="56" fill="url(#apogeeGlow)"/>
+
+  <!-- Planetary Orbital Ring (Open at Upper-Right Escape Window) -->
+  <path
+    d="M 398 214 A 148 148 0 1 1 298 114"
+    stroke="#f4f7fb"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+
+  <!-- Inner Subtle Horizon Horizon Arc -->
+  <path
+    d="M 164 338 A 118 118 0 0 0 338 338"
+    stroke="#56ccf2"
+    stroke-opacity="0.45"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+
+  <!-- Ascending Takeoff Trajectory Curve (Escaping Orbit) -->
+  <path
+    d="M 118 394 C 194 352 276 266 368 144"
+    stroke="url(#traj)"
+    stroke-width="28"
+    stroke-linecap="round"
+  />
+
+  <!-- Aerodynamic Delta Chevron at Trajectory Tip -->
+  <path
+    d="M 318 136 L 384 126 L 372 192"
+    stroke="#2ce6a5"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

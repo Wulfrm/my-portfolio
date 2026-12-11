@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" width="1050" height="600" fill="none">
+  <!-- 3.5 x 2 inch Minimalist Light / Apple-Style Business Card (300 DPI: 1050 x 600) -->
+  <rect width="1050" height="600" rx="28" fill="#f7f9fc"/>
+  <rect x="2" y="2" width="1046" height="596" rx="26" stroke="#061121" stroke-opacity="0.1" stroke-width="2"/>
+
+  <!-- Subtle Orbital Arc Watermark -->
+  <circle cx="980" cy="540" r="320" stroke="#061121" stroke-opacity="0.05" stroke-width="2"/>
+  <circle cx="980" cy="540" r="240" stroke="#0e2a5c" stroke-opacity="0.05" stroke-width="1.5"/>
+
+  <!-- Takeoff Logo Mark (Obsidian Ink) -->
+  <g transform="translate(82, 76) scale(0.32)">
+    <path d="M 412 210 A 164 164 0 1 1 302 100" stroke="#061121" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 154 348 A 132 132 0 0 0 348 348" stroke="#0e2a5c" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 98 412 C 184 364 276 268 380 132" stroke="#061121" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 326 122 L 398 112 L 384 184" stroke="#0f9f74" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Top-Right Telemetry Tag -->
+  <text x="964" y="114" text-anchor="end" fill="#0f9f74" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="600" letter-spacing="4">QUT BRISBANE · 27.47°S</text>
+
+  <!-- Name & Title -->
+  <text x="88" y="330" fill="#061121" font-family="Space Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">OSCAR BECKETT</text>
+  <text x="88" y="376" fill="#465972" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="400">Mechanical Engineering · Astrophysics Minor (QUT)</text>
+
+  <!-- Divider -->
+  <line x1="88" y1="432" x2="964" y2="432" stroke="#061121" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Contact Strip -->
+  <text x="88" y="486" fill="#0e2a5c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="600">oscar.beckett@qut.edu.au</text>
+  <text x="88" y="524" fill="#465972" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18">takeoff-portfolio-nine.vercel.app</text>
+  <text x="964" y="524" text-anchor="end" fill="#5e728c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18">github.com/Wulfrm</text>
+</svg>
