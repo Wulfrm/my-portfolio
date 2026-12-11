@@ -134,15 +134,13 @@
         layerBeyond.style.transform = `translate3d(0, ${(5 * (1 - beyondOp)).toFixed(2)}vh, 0) scale(${(1.07 - 0.07 * beyondOp).toFixed(3)})`;
       }
 
-      // Solar Lens Glare sweep (intensifies Troposphere -> Stratosphere, dims in Thermosphere)
+      // Solar Lens Glare sweep (peaks in Stratosphere, fades completely out before Thermosphere night)
       if (solarGlare) {
         let glareOp = 0;
         if (progress > 0.14 && progress <= 0.48) {
           glareOp = ((progress - 0.14) / 0.34) * 0.92;
-        } else if (progress > 0.48 && progress <= 0.76) {
-          glareOp = 0.92 - ((progress - 0.48) / 0.28) * 0.68;
-        } else if (progress > 0.76) {
-          glareOp = Math.max(0.14, 0.24 - ((progress - 0.76) / 0.24) * 0.1);
+        } else if (progress > 0.48 && progress <= 0.66) {
+          glareOp = Math.max(0, 0.92 * (1 - (progress - 0.48) / 0.18));
         }
         const gx = -10 + progress * 78;
         const gy = -8 + progress * 28;

@@ -329,11 +329,12 @@ a {
     transparent 100%
   );
   filter: blur(4px);
-  transform: rotate(-11deg);
 }
 
 .glare-ghost {
   position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   border-radius: 50%;
   filter: blur(2px);
 }
@@ -341,8 +342,7 @@ a {
 .glare-ghost-1 {
   width: 14%;
   height: 14%;
-  top: 63%;
-  left: 62%;
+  top: 64%;
   background: radial-gradient(
     circle,
     rgba(160, 235, 255, 0.22) 0%,
@@ -354,8 +354,7 @@ a {
 .glare-ghost-2 {
   width: 8%;
   height: 8%;
-  top: 76%;
-  left: 74%;
+  top: 80%;
   background: radial-gradient(
     circle,
     rgba(255, 232, 185, 0.24) 0%,
@@ -442,15 +441,15 @@ a {
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
     }
 
-    /* Solar glare sweeps across viewport, intensifies Troposphere -> Stratosphere, dims in Thermosphere */
+    /* Solar glare sweeps across viewport, peaks in Stratosphere, fades completely out before Thermosphere night */
     @keyframes solar-glare-sweep {
       0% { opacity: 0; transform: translate3d(-10vw, -8vh, 0) scale(0.75); }
       14% { opacity: 0; transform: translate3d(-4vw, -4vh, 0) scale(0.8); }
       26% { opacity: 0.44; transform: translate3d(10vw, 2vh, 0) scale(0.95); }
       48% { opacity: 0.92; transform: translate3d(34vw, 8vh, 0) scale(1.16); }
-      62% { opacity: 0.72; transform: translate3d(46vw, 12vh, 0) scale(1.08); }
-      76% { opacity: 0.24; transform: translate3d(56vw, 16vh, 0) scale(0.86); }
-      100% { opacity: 0.14; transform: translate3d(68vw, 20vh, 0) scale(0.74); }
+      58% { opacity: 0.48; transform: translate3d(44vw, 11vh, 0) scale(1.04); }
+      66% { opacity: 0; transform: translate3d(52vw, 14vh, 0) scale(0.88); }
+      100% { opacity: 0; transform: translate3d(68vw, 20vh, 0) scale(0.74); }
     }
 
     @keyframes stars-emerge {
