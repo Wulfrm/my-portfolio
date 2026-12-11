@@ -1126,6 +1126,32 @@ main {
   color: var(--ink-dim);
 }
 
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gc-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gc-link:hover,
+.gc-link:focus-visible {
+  color: var(--aurora-emerald);
+  border-color: rgba(44, 230, 165, 0.45);
+  background: rgba(44, 230, 165, 0.08);
+  outline: none;
+}
+
 .return-btn {
   font-family: var(--font-mono);
   font-size: 0.78rem;

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ground Control — Takeoff Mission CMS</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#03060c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="gc-backdrop" aria-hidden="true">
+    <div class="gc-grid"></div>
+    <div class="gc-glow"></div>
+  </div>
+
+  <!-- ==================================================================
+       AUTHENTICATION GATE (Server-Side scrypt + HttpOnly Cookie)
+       ================================================================== -->
+  <main class="auth-gate" id="auth-gate">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>GROUND CONTROL // SECURE UPLINK</span>
+      </div>
+
+      <h1 class="auth-title" id="auth-title">Mission Authentication</h1>
+      <p class="auth-sub">
+        Sign in to modify live altitude telemetry, projects, engineering stack, and downlink records for
+        <strong>Takeoff</strong>.
+      </p>
+
+      <div class="auth-notice" id="auth-config-notice" hidden></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field">
+          <label for="gc-username">Operator Callsign (Username)</label>
+          <input
+            id="gc-username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="oscar"
+          >
+        </div>
+
+        <div class="field">
+          <label for="gc-password">Access Key (Password)</label>
+          <div class="password-wrap">
+            <input
+              id="gc-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter password"
+            >
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <p class="auth-error" id="auth-error" role="alert" aria-live="polite" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit">
+          <span>Authorize Ground Control</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/" class="back-link">← Return to Public Portfolio</a>
+        <span class="mono-dim">HTTPONLY · SCRYPT · GITHUB SYNC</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       GROUND CONTROL WORKSPACE (Shown after verified session)
+       ================================================================== -->
+  <div class="console-shell" id="console-app" hidden>
+    <header class="console-header">
+      <div class="header-left">
+        <div class="gc-brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="gc-brand-name">GROUND CONTROL</span>
+          <span class="gc-divider" aria-hidden="true">/</span>
+          <span class="gc-brand-sub" id="gc-repo-label">WULFRM/MY-PORTFOLIO</span>
+        </div>
+        <span class="sync-pill" id="sync-pill">TELEMETRY SYNCED</span>
+      </div>
+
+      <div class="header-right">
+        <input
+          type="text"
+          id="commit-message"
+          class="commit-input"
+          placeholder="Commit note (optional)..."
+          aria-label="Git commit message"
+        >
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">View Live Site ↗</a>
+        <button type="button" class="btn btn-primary" id="save-btn">
+          <span>Transmit to GitHub</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="logout-btn">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="console-body">
+      <aside class="console-sidebar" aria-label="Portfolio sections">
+        <div class="sidebar-kicker">ALTITUDE SECTORS</div>
+        <nav class="sector-nav" id="sector-nav">
+          <button type="button" class="sector-btn is-active" data-sector="hero">
+            <span class="sec-alt">00 km</span>
+            <span class="sec-name">Launchpad Hero</span>
+          </button>
+          <button type="button" class="sector-btn" data-sector="profile">
+            <span class="sec-alt">12 km</span>
+            <span class="sec-name">Troposphere Profile</span>
+          </button>
+          <button type="button" class="sector-btn" data-sector="missions">
+            <span class="sec-alt">48 km</span>
+            <span class="sec-name">Mission Manifest</span>
+          </button>
+          <button type="button" class="sector-btn" data-sector="envelope">
+            <span class="sec-alt">100 km</span>
+            <span class="sec-name">Stack &amp; Trajectory</span>
+          </button>
+          <button type="button" class="sector-btn" data-sector="downlink">
+            <span class="sec-alt">408 km</span>
+            <span class="sec-name">Orbit Downlink</span>
+          </button>
+          <div class="sidebar-divider"></div>
+          <button type="button" class="sector-btn" data-sector="raw">
+            <span class="sec-alt">JSON</span>
+            <span class="sec-name">Payload &amp; Export</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-meta">
+          <div class="meta-row">
+            <span>OPERATOR</span>
+            <strong id="operator-name">—</strong>
+          </div>
+          <div class="meta-row">
+            <span>DATA SOURCE</span>
+            <strong id="data-source">—</strong>
+          </div>
+          <div class="meta-row">
+            <span>GITHUB UPLINK</span>
+            <strong id="github-status">—</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="editor-stage" id="editor-stage" aria-live="polite"></section>
+    </div>
+
+    <div class="toast" id="gc-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

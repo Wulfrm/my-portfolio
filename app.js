@@ -240,17 +240,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Mission Dossier Modal (<dialog> with light-dismiss)
+     5. Dynamic Content Hydration from /api/content (or data/content.json)
+        Enables instant updates from Ground Control without touching HTML.
      ------------------------------------------------------------------------ */
-  const missionData = {
+  let missionData = {
     openrocket: {
       kicker: 'MISSION 01 · PROPULSION & AIRFRAME',
       title: 'OpenRocket Dual-Deploy Airframe',
       summary: 'High-power model rocket airframe study engineered for predictable transonic drag behavior and reliable dual-event parachute recovery.',
       metrics: [
-        ['SIMULATED APOGEE', '1,420 m'],
-        ['STABILITY MARGIN', '1.82 cal'],
-        ['MAX VELOCITY', 'Mach 0.78'],
+        { label: 'SIMULATED APOGEE', value: '1,420 m' },
+        { label: 'STABILITY MARGIN', value: '1.82 cal' },
+        { label: 'MAX VELOCITY', value: 'Mach 0.78' },
       ],
       approach: 'Modeled nose-cone fineness ratio, fin flutter bounds, and avionics bay coupler tolerances in SolidWorks, then iterated motor thrust curves and wind-drift envelopes in OpenRocket to keep landing dispersion tight.',
       stack: 'OpenRocket · SolidWorks · Fiberglass Composites · Recovery Systems',
@@ -260,9 +261,9 @@
       title: 'Subsonic NACA 2412 Wind-Tunnel Rig',
       summary: 'Modular airfoil test mount engineered to capture clean lift and drag polars in a desktop/university subsonic wind tunnel.',
       metrics: [
-        ['TEST AIRSPEED', '25 m/s'],
-        ['AOA SWEEP', '−4° to +16°'],
-        ['AIRFOIL PROFILE', 'NACA 2412'],
+        { label: 'TEST AIRSPEED', value: '25 m/s' },
+        { label: 'AOA SWEEP', value: '−4° to +16°' },
+        { label: 'AIRFOIL PROFILE', value: 'NACA 2412' },
       ],
       approach: 'Designed a low-interference sting mount in SolidWorks and fabricated the wing section in matte PETG with internal carbon-rod stiffening. Logged dual load-cell channels into MATLAB to compare experimental Cl/Cd curves against XFLR5 predictions.',
       stack: 'SolidWorks · XFLR5 · MATLAB · Strain-Gauge DAQ',
@@ -272,9 +273,9 @@
       title: 'Barometric Flight Data Recorder',
       summary: 'Lightweight flight telemetry logger built to record launch acceleration, barometric altitude, and apogee events at 100 Hz.',
       metrics: [
-        ['SAMPLE RATE', '100 Hz'],
-        ['ALT RESOLUTION', '±0.15 m'],
-        ['MCU PLATFORM', 'STM32F4'],
+        { label: 'SAMPLE RATE', value: '100 Hz' },
+        { label: 'ALT RESOLUTION', value: '±0.15 m' },
+        { label: 'MCU PLATFORM', value: 'STM32F4' },
       ],
       approach: 'Interfaced a BMP390 pressure sensor and 6-axis IMU over SPI with a 1D Kalman filter in C++ to reject transonic pressure spikes near apogee, writing flight logs to onboard flash for post-flight Python visualization.',
       stack: 'C++ · STM32 · BMP390 · Python Telemetry',
@@ -284,15 +285,276 @@
       title: 'De Laval Convergent-Divergent Nozzle Study',
       summary: 'Parametric bell-nozzle geometry and 1D isentropic expansion analysis exploring supersonic exhaust efficiency and throat thermal margins.',
       metrics: [
-        ['TARGET EXIT', 'Mach 2.4'],
-        ['AREA RATIO', '2.40 : 1'],
-        ['CHAMBER PRESS', '3.2 MPa'],
+        { label: 'TARGET EXIT', value: 'Mach 2.4' },
+        { label: 'AREA RATIO', value: '2.40 : 1' },
+        { label: 'CHAMBER PRESS', value: '3.2 MPa' },
       ],
       approach: 'Authored a MATLAB isentropic area-Mach solver to generate contour coordinates, imported the spline profile into SolidWorks, and ran baseline static structural and thermal boundary studies in ANSYS.',
       stack: 'MATLAB · SolidWorks · ANSYS FEA · Compressible Flow',
     },
   };
 
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function hydratePortfolio(data) {
+    if (!data || typeof data !== 'object') return;
+
+    // 01 · Hero
+    if (data.hero) {
+      const h = data.hero;
+      const kickerSpan = document.querySelector('.hero-kicker span:last-child');
+      if (kickerSpan && h.kicker) kickerSpan.textContent = h.kicker;
+
+      const titleEl = document.querySelector('.hero-title');
+      if (titleEl && Array.isArray(h.titleLines) && h.titleLines.length) {
+        titleEl.replaceChildren(...h.titleLines.map((line) => el('span', 'title-line', line)));
+      }
+
+      const subEl = document.querySelector('.hero-subtitle');
+      if (subEl && h.subtitle) subEl.textContent = h.subtitle;
+
+      const primaryBtnText = document.querySelector('.hero-actions .btn-primary span');
+      if (primaryBtnText && h.primaryCta) primaryBtnText.textContent = h.primaryCta;
+
+      const secondaryBtnText = document.querySelector('.hero-actions .btn-glass span');
+      if (secondaryBtnText && h.secondaryCta) secondaryBtnText.textContent = h.secondaryCta;
+
+      const bar = document.querySelector('.hero-telemetry-bar');
+      if (bar && Array.isArray(h.telemetry) && h.telemetry.length) {
+        bar.style.gridTemplateColumns = `repeat(${Math.min(4, Math.max(1, h.telemetry.length))}, 1fr)`;
+        bar.replaceChildren(
+          ...h.telemetry.map((item) => {
+            const wrap = el('div', 'telemetry-item');
+            wrap.appendChild(el('span', 't-label', item.label || ''));
+            const valEl = el('span', item.accent ? 't-val t-accent' : 't-val', item.value || '');
+            if (item.isLiveAltitude) valEl.id = 'hero-alt-readout';
+            wrap.appendChild(valEl);
+            return wrap;
+          })
+        );
+      }
+    }
+
+    // 02 · Profile
+    if (data.profile) {
+      const p = data.profile;
+      const sec = document.getElementById('profile');
+      if (sec) {
+        const eyebrow = sec.querySelector('.eyebrow');
+        const title = sec.querySelector('.section-title');
+        const lead = sec.querySelector('.lead-copy');
+        const body = sec.querySelector('.body-copy');
+        if (eyebrow && p.eyebrow) eyebrow.textContent = p.eyebrow;
+        if (title && p.title) title.textContent = p.title;
+        if (lead && p.leadCopy) lead.textContent = p.leadCopy;
+        if (body && p.bodyCopy) body.textContent = p.bodyCopy;
+
+        const hlWrap = sec.querySelector('.profile-highlights');
+        if (hlWrap && Array.isArray(p.highlights)) {
+          hlWrap.replaceChildren(
+            ...p.highlights.map((item) => {
+              const box = el('div', 'highlight-stat');
+              box.appendChild(el('span', 'stat-num', item.num || ''));
+              box.appendChild(el('span', 'stat-label', item.label || ''));
+              return box;
+            })
+          );
+        }
+
+        const code = sec.querySelector('.dossier-code');
+        const chip = sec.querySelector('.status-chip');
+        if (code && p.dossierCode) code.textContent = p.dossierCode;
+        if (chip && p.statusChip) chip.textContent = p.statusChip;
+
+        const specList = sec.querySelector('.spec-list');
+        if (specList && Array.isArray(p.specs)) {
+          specList.replaceChildren(
+            ...p.specs.map((row) => {
+              const r = el('div', 'spec-row');
+              r.appendChild(el('dt', '', row.label || ''));
+              r.appendChild(el('dd', '', row.value || ''));
+              return r;
+            })
+          );
+        }
+      }
+    }
+
+    // 03 · Missions
+    if (data.missions) {
+      const m = data.missions;
+      const sec = document.getElementById('missions');
+      if (sec) {
+        const eyebrow = sec.querySelector('.eyebrow');
+        const title = sec.querySelector('.section-title');
+        const lead = sec.querySelector('.section-lead');
+        if (eyebrow && m.eyebrow) eyebrow.textContent = m.eyebrow;
+        if (title && m.title) title.textContent = m.title;
+        if (lead && m.lead) lead.textContent = m.lead;
+
+        const grid = sec.querySelector('.missions-grid');
+        if (grid && Array.isArray(m.items)) {
+          const nextMap = {};
+          const cards = m.items.map((item, idx) => {
+            const id = item.id || `mission-${idx + 1}`;
+            nextMap[id] = item;
+
+            const card = el('article', 'mission-card glass-panel');
+            card.dataset.mission = id;
+
+            const top = el('div', 'mission-top');
+            top.appendChild(el('span', 'mission-id', item.code || item.kicker || `MISSION 0${idx + 1}`));
+            top.appendChild(el('span', 'mission-metric', item.metric || ''));
+            card.appendChild(top);
+
+            card.appendChild(el('h3', 'mission-title', item.title || ''));
+            card.appendChild(el('p', 'mission-desc', item.desc || ''));
+
+            const foot = el('div', 'mission-footer');
+            foot.appendChild(el('span', 'mission-tags', item.tags || ''));
+            const btn = el('button', 'mission-btn', 'Inspect Brief →');
+            btn.type = 'button';
+            btn.dataset.openMission = id;
+            btn.addEventListener('click', () => openMissionDialog(id));
+            foot.appendChild(btn);
+            card.appendChild(foot);
+
+            return card;
+          });
+          missionData = nextMap;
+          grid.replaceChildren(...cards);
+        }
+      }
+    }
+
+    // 04 · Flight Envelope & Stack
+    if (data.envelope) {
+      const e = data.envelope;
+      const sec = document.getElementById('envelope');
+      if (sec) {
+        const eyebrow = sec.querySelector('.eyebrow');
+        const title = sec.querySelector('.section-title');
+        const lead = sec.querySelector('.section-lead');
+        if (eyebrow && e.eyebrow) eyebrow.textContent = e.eyebrow;
+        if (title && e.title) title.textContent = e.title;
+        if (lead && e.lead) lead.textContent = e.lead;
+
+        const grid = sec.querySelector('.envelope-grid');
+        if (grid && Array.isArray(e.stacks)) {
+          grid.replaceChildren(
+            ...e.stacks.map((group) => {
+              const card = el('div', 'glass-panel stack-card');
+              card.appendChild(el('span', 'stack-index', group.index || ''));
+              card.appendChild(el('h3', 'stack-title', group.title || ''));
+              const ul = el('ul', 'stack-list');
+              (group.items || []).forEach((sk) => {
+                const li = el('li');
+                li.appendChild(el('span', '', sk.name || ''));
+                li.appendChild(el('span', 'lvl', sk.level || ''));
+                ul.appendChild(li);
+              });
+              card.appendChild(ul);
+              return card;
+            })
+          );
+        }
+
+        const traj = sec.querySelector('.trajectory-strip');
+        if (traj && Array.isArray(e.trajectory)) {
+          traj.replaceChildren(
+            ...e.trajectory.map((node) => {
+              const wrap = el('div', 'traj-node');
+              wrap.appendChild(el('span', 'traj-year', node.year || ''));
+              wrap.appendChild(el('span', 'traj-title', node.title || ''));
+              wrap.appendChild(el('span', 'traj-sub', node.sub || ''));
+              return wrap;
+            })
+          );
+        }
+      }
+    }
+
+    // 05 · Downlink
+    if (data.downlink) {
+      const d = data.downlink;
+      const sec = document.getElementById('downlink');
+      if (sec) {
+        const eyebrow = sec.querySelector('.eyebrow');
+        const title = sec.querySelector('.downlink-title');
+        const sub = sec.querySelector('.downlink-sub');
+        if (eyebrow && d.eyebrow) eyebrow.textContent = d.eyebrow;
+        if (title && d.title) title.textContent = d.title;
+        if (sub && d.sub) sub.textContent = d.sub;
+
+        const actions = sec.querySelector('.downlink-actions');
+        if (actions) {
+          const email = d.email || 'oscar.beckett@qut.example';
+          const mailLink = el('a', 'btn btn-primary');
+          mailLink.href = `mailto:${email}`;
+          mailLink.appendChild(el('span', '', 'Transmit Email'));
+
+          const copyBtnNew = el('button', 'btn btn-glass');
+          copyBtnNew.type = 'button';
+          copyBtnNew.id = 'copy-email-btn';
+          copyBtnNew.dataset.email = email;
+          const copyLabelNew = el('span', '', 'Copy Address');
+          copyLabelNew.id = 'copy-email-label';
+          copyBtnNew.appendChild(copyLabelNew);
+          copyBtnNew.addEventListener('click', () => handleCopyEmail(copyBtnNew, copyLabelNew));
+
+          const extLinks = (d.links || []).map((lnk) => {
+            const a = el('a', 'btn btn-glass');
+            a.href = lnk.url || '#';
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.appendChild(el('span', '', lnk.label || 'Link'));
+            return a;
+          });
+
+          actions.replaceChildren(mailLink, copyBtnNew, ...extLinks);
+        }
+
+        const footerMeta = document.getElementById('footer-meta');
+        if (footerMeta && Array.isArray(d.footerMeta)) {
+          footerMeta.replaceChildren(...d.footerMeta.map((line) => el('span', '', line)));
+        }
+      }
+    }
+  }
+
+  async function loadDynamicContent() {
+    try {
+      const apiRes = await fetch('/api/content', { cache: 'no-store' });
+      if (apiRes.ok) {
+        const payload = await apiRes.json();
+        if (payload?.content) {
+          hydratePortfolio(payload.content);
+          return;
+        }
+      }
+    } catch {
+      // Static local preview fallback
+    }
+
+    try {
+      const localRes = await fetch('data/content.json', { cache: 'no-store' });
+      if (localRes.ok) {
+        const content = await localRes.json();
+        hydratePortfolio(content);
+      }
+    } catch {
+      // Keep built-in HTML fallback
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Interactive Mission Dossier Modal (<dialog> with light-dismiss)
+     ------------------------------------------------------------------------ */
   const dialog = document.getElementById('mission-dialog');
   const dialogKicker = document.getElementById('dialog-kicker');
   const dialogTitle = document.getElementById('dialog-title');
@@ -307,18 +569,23 @@
     const data = missionData[key];
     if (!data || !dialog) return;
 
-    dialogKicker.textContent = data.kicker;
-    dialogTitle.textContent = data.title;
-    dialogSummary.textContent = data.summary;
-    dialogApproach.textContent = data.approach;
-    dialogStack.textContent = data.stack;
+    dialogKicker.textContent = data.kicker || data.code || 'MISSION BRIEF';
+    dialogTitle.textContent = data.title || '';
+    dialogSummary.textContent = data.summary || data.desc || '';
+    dialogApproach.textContent = data.approach || '';
+    dialogStack.textContent = data.stack || data.tags || '';
 
-    dialogMetrics.innerHTML = data.metrics
-      .map(
-        ([label, val]) =>
-          `<div class="d-metric"><span class="d-metric-label">${label}</span><span class="d-metric-val">${val}</span></div>`
-      )
-      .join('');
+    const metricsArr = Array.isArray(data.metrics) ? data.metrics : [];
+    dialogMetrics.replaceChildren(
+      ...metricsArr.map((item) => {
+        const label = Array.isArray(item) ? item[0] : item.label;
+        const val = Array.isArray(item) ? item[1] : item.value;
+        const box = el('div', 'd-metric');
+        box.appendChild(el('span', 'd-metric-label', label || ''));
+        box.appendChild(el('span', 'd-metric-val', val || ''));
+        return box;
+      })
+    );
 
     dialog.showModal();
   }
@@ -330,29 +597,32 @@
   if (dialog) {
     dialogClose?.addEventListener('click', () => dialog.close());
     dialogDone?.addEventListener('click', () => dialog.close());
-    // Light-dismiss when clicking backdrop outside dialog shell
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
   }
 
   /* ------------------------------------------------------------------------
-     6. Copy Email Interaction
+     7. Copy Email Interaction
      ------------------------------------------------------------------------ */
+  async function handleCopyEmail(btn, labelEl) {
+    const email = btn.dataset.email || '';
+    try {
+      await navigator.clipboard.writeText(email);
+      labelEl.textContent = 'Copied to Clipboard';
+      setTimeout(() => {
+        labelEl.textContent = 'Copy Address';
+      }, 2200);
+    } catch {
+      labelEl.textContent = email;
+    }
+  }
+
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   if (copyBtn && copyLabel) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || '';
-      try {
-        await navigator.clipboard.writeText(email);
-        copyLabel.textContent = 'Copied to Clipboard';
-        setTimeout(() => {
-          copyLabel.textContent = 'Copy Address';
-        }, 2200);
-      } catch {
-        copyLabel.textContent = email;
-      }
-    });
+    copyBtn.addEventListener('click', () => handleCopyEmail(copyBtn, copyLabel));
   }
+
+  loadDynamicContent();
 })();

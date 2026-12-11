@@ -1,0 +1,12 @@
+{
+  "name": "takeoff-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
