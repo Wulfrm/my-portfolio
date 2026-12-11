@@ -70,6 +70,83 @@ a {
   text-decoration: none;
 }
 
+/* ==========================================================================
+   Minimalist Orbital Telemetry Preloader (Planet Orbiting a Star)
+   ========================================================================== */
+.orbital-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--orbit-obsidian);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+}
+
+.orbital-loader.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-system {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.loader-star {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 14px rgba(255, 255, 255, 0.9),
+    0 0 34px rgba(86, 204, 242, 0.48),
+    0 0 60px rgba(44, 230, 165, 0.22);
+}
+
+.loader-orbit {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  animation: loader-orbit-spin 2.2s linear infinite;
+}
+
+.loader-planet {
+  position: absolute;
+  top: -4.5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--telemetry-cyan);
+  box-shadow:
+    0 0 10px rgba(86, 204, 242, 0.9),
+    0 0 20px rgba(44, 230, 165, 0.45);
+}
+
+.loader-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: rgba(183, 200, 220, 0.72);
+}
+
+@keyframes loader-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* Skip Link for Keyboard Accessibility */
 .skip-link {
   position: fixed;
@@ -1548,6 +1625,7 @@ main {
     scroll-behavior: auto;
   }
 
+  .loader-orbit,
   .ascent-progress,
   .sky-gradient-layer,
   .layer-meadow,

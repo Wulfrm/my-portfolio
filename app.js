@@ -862,5 +862,24 @@
     copyBtn.addEventListener('click', () => handleCopyEmail(copyBtn, copyLabel));
   }
 
-  loadDynamicContent();
+  const orbitalLoader = document.getElementById('orbital-loader');
+  const loaderStart = performance.now();
+  let loaderDismissed = false;
+
+  function dismissLoader() {
+    if (loaderDismissed || !orbitalLoader) return;
+    loaderDismissed = true;
+    const elapsed = performance.now() - loaderStart;
+    const minVisibleMs = prefersReducedMotion ? 0 : 280;
+    const delay = Math.max(0, minVisibleMs - elapsed);
+    setTimeout(() => {
+      orbitalLoader.classList.add('is-ready');
+      setTimeout(() => orbitalLoader.remove(), 480);
+    }, delay);
+  }
+
+  // Safety ceiling so the loader can never stall even on slow/offline connections
+  setTimeout(dismissLoader, 1800);
+
+  loadDynamicContent().finally(dismissLoader);
 })();
