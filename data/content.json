@@ -86,8 +86,35 @@
   "missions": {
     "eyebrow": "ALT 48.0 KM · STRATOSPHERE · MAX-Q",
     "title": "Mission Manifest.",
-    "lead": "Selected mechanical builds and aerodynamic studies. Select any mission to inspect its technical brief.\n(Nothing here... yet)",
-    "items": []
+    "lead": "Selected mechanical builds and aerodynamic studies. Select any mission to inspect its technical brief.\n",
+    "items": [
+      {
+        "id": "mission-mxkdk91i",
+        "code": "",
+        "kicker": "",
+        "metric": "",
+        "title": "Nothing here yet...",
+        "desc": "",
+        "tags": "",
+        "summary": "",
+        "metrics": [
+          {
+            "label": "",
+            "value": "—"
+          },
+          {
+            "label": "",
+            "value": "—"
+          },
+          {
+            "label": "",
+            "value": "—"
+          }
+        ],
+        "approach": "",
+        "stack": ""
+      }
+    ]
   },
   "envelope": {
     "eyebrow": "ALT 100.0 KM · THERMOSPHERE · AURORA AUSTRALIS",
@@ -163,5 +190,31 @@
       "OSCAR BECKETT · MECHANICAL ENGINEERING · QUT BRISBANE",
       "ORBITAL INCLINATION 27.47° S · DESIGNED FOR TAKEOFF"
     ]
+  },
+  "adminTabs": {
+    "hero": {
+      "alt": "00 km",
+      "name": "Launchpad Hero"
+    },
+    "profile": {
+      "alt": "12 km",
+      "name": "Troposphere Profile"
+    },
+    "missions": {
+      "alt": "48 km",
+      "name": "Mission Manifest"
+    },
+    "envelope": {
+      "alt": "100 km",
+      "name": "Thermosphere"
+    },
+    "temp": {
+      "alt": "GEO",
+      "name": "Temp (Blog)"
+    },
+    "downlink": {
+      "alt": "384k",
+      "name": "Beyond Downlink"
+    }
   }
 }
