@@ -13,7 +13,6 @@
   const progressBar = document.getElementById('ascent-progress');
   const hudAltitude = document.getElementById('hud-altitude');
   const heroAltReadout = document.getElementById('hero-alt-readout');
-  const railFill = document.getElementById('rail-fill');
 
   const skyGradient = document.getElementById('sky-gradient');
   const layerMeadow = document.getElementById('layer-meadow');
@@ -27,7 +26,6 @@
   const starfieldWrap = document.getElementById('starfield-wrap');
 
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const waypoints = Array.from(document.querySelectorAll('.waypoint'));
   const sections = Array.from(document.querySelectorAll('.altitude-section'));
 
   /* ------------------------------------------------------------------------
@@ -77,10 +75,6 @@
     const formattedAlt = formatAltitude(altKm);
     if (hudAltitude) hudAltitude.textContent = formattedAlt;
     if (heroAltReadout) heroAltReadout.textContent = formattedAlt;
-
-    if (railFill) {
-      railFill.style.transform = `scaleY(${progress})`;
-    }
 
     if (header) {
       header.classList.toggle('is-orbital', progress > 0.55);
@@ -194,9 +188,6 @@
       const id = entry.target.id;
       navLinks.forEach((link) => {
         link.classList.toggle('is-active', link.dataset.nav === id);
-      });
-      waypoints.forEach((wp) => {
-        wp.classList.toggle('is-active', wp.dataset.wp === id);
       });
     });
   }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
