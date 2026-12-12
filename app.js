@@ -675,35 +675,41 @@
 
         const grid = sec.querySelector('.missions-grid');
         if (grid && Array.isArray(m.items)) {
-          const nextMap = {};
-          const cards = m.items.map((item, idx) => {
-            const id = item.id || `mission-${idx + 1}`;
-            nextMap[id] = item;
+          if (m.items.length === 0) {
+            grid.replaceChildren(
+              el('div', 'feed-empty', 'No missions published yet. Add projects from Ground Control.')
+            );
+          } else {
+            const nextMap = {};
+            const rows = m.items.map((item, idx) => {
+              const id = item.id || `mission-${idx + 1}`;
+              nextMap[id] = item;
 
-            const card = el('article', 'mission-card glass-panel');
-            card.dataset.mission = id;
+              const row = el('article', 'feed-row');
+              row.dataset.mission = id;
 
-            const top = el('div', 'mission-top');
-            top.appendChild(el('span', 'mission-id', item.code || item.kicker || `MISSION 0${idx + 1}`));
-            top.appendChild(el('span', 'mission-metric', item.metric || ''));
-            card.appendChild(top);
+              const meta = el('div', 'feed-meta');
+              meta.appendChild(el('span', 'feed-kicker', item.code || item.kicker || `MISSION 0${idx + 1}`));
+              if (item.metric) meta.appendChild(el('span', 'feed-submeta', item.metric));
+              row.appendChild(meta);
 
-            card.appendChild(el('h3', 'mission-title', item.title || ''));
-            card.appendChild(el('p', 'mission-desc', item.desc || ''));
+              const body = el('div', 'feed-body');
+              body.appendChild(el('h3', 'feed-title', item.title || ''));
+              body.appendChild(el('p', 'feed-desc', item.desc || ''));
+              if (item.tags) body.appendChild(el('span', 'feed-tags', item.tags));
+              row.appendChild(body);
 
-            const foot = el('div', 'mission-footer');
-            foot.appendChild(el('span', 'mission-tags', item.tags || ''));
-            const btn = el('button', 'mission-btn', 'Inspect Brief →');
-            btn.type = 'button';
-            btn.dataset.openMission = id;
-            btn.addEventListener('click', () => openMissionDialog(id));
-            foot.appendChild(btn);
-            card.appendChild(foot);
+              const btn = el('button', 'feed-action', 'Inspect Brief →');
+              btn.type = 'button';
+              btn.dataset.openMission = id;
+              btn.addEventListener('click', () => openMissionDialog(id));
+              row.appendChild(btn);
 
-            return card;
-          });
-          missionData = nextMap;
-          grid.replaceChildren(...cards);
+              return row;
+            });
+            missionData = nextMap;
+            grid.replaceChildren(...rows);
+          }
         }
       }
     }
@@ -724,7 +730,7 @@
         if (grid && Array.isArray(e.stacks)) {
           grid.replaceChildren(
             ...e.stacks.map((group) => {
-              const card = el('div', 'glass-panel stack-card');
+              const card = el('div', 'stack-card');
               card.appendChild(el('span', 'stack-index', group.index || ''));
               card.appendChild(el('h3', 'stack-title', group.title || ''));
               const ul = el('ul', 'stack-list');
@@ -770,35 +776,37 @@
         const grid = document.getElementById('temp-posts-grid');
         if (grid && Array.isArray(t.posts)) {
           if (t.posts.length === 0) {
-            const empty = el('div', 'glass-panel blog-empty', 'No engineering event dispatches logged yet. Add entries from Ground Control.');
-            grid.replaceChildren(empty);
+            grid.replaceChildren(
+              el('div', 'feed-empty', 'No engineering event dispatches logged yet. Add entries from Ground Control.')
+            );
           } else {
             const nextPosts = {};
-            const cards = t.posts.map((post, idx) => {
+            const rows = t.posts.map((post, idx) => {
               const id = post.id || `post-${idx + 1}`;
               nextPosts[id] = post;
 
-              const card = el('article', 'blog-card glass-panel');
-              const top = el('div', 'mission-top');
-              top.appendChild(el('span', 'mission-id', post.date || 'FIELD LOG'));
-              top.appendChild(el('span', 'mission-metric', post.location || 'EVENT'));
-              card.appendChild(top);
+              const row = el('article', 'feed-row');
 
-              card.appendChild(el('h3', 'mission-title', post.title || ''));
-              card.appendChild(el('p', 'mission-desc', post.summary || ''));
+              const meta = el('div', 'feed-meta');
+              meta.appendChild(el('span', 'feed-kicker', post.date || 'FIELD LOG'));
+              if (post.location) meta.appendChild(el('span', 'feed-submeta', post.location));
+              row.appendChild(meta);
 
-              const foot = el('div', 'mission-footer');
-              foot.appendChild(el('span', 'mission-tags', post.tags || ''));
-              const btn = el('button', 'mission-btn', 'Read Entry →');
+              const body = el('div', 'feed-body');
+              body.appendChild(el('h3', 'feed-title', post.title || ''));
+              body.appendChild(el('p', 'feed-desc', post.summary || ''));
+              if (post.tags) body.appendChild(el('span', 'feed-tags', post.tags));
+              row.appendChild(body);
+
+              const btn = el('button', 'feed-action', 'Read Entry →');
               btn.type = 'button';
               btn.addEventListener('click', () => openBlogDialog(id));
-              foot.appendChild(btn);
-              card.appendChild(foot);
+              row.appendChild(btn);
 
-              return card;
+              return row;
             });
             blogPostsMap = nextPosts;
-            grid.replaceChildren(...cards);
+            grid.replaceChildren(...rows);
           }
         }
       }
@@ -992,6 +1000,21 @@
       orbitalLoader.classList.add('is-ready');
       setTimeout(() => orbitalLoader.remove(), 480);
     }, delay);
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Subtle Pointer-Tracking Specular Highlight on Liquid Glass Sheets
+     ------------------------------------------------------------------------ */
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.liquid-sheet').forEach((sheet) => {
+      sheet.addEventListener('pointermove', (e) => {
+        const rect = sheet.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        sheet.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        sheet.style.setProperty('--my', `${y.toFixed(1)}%`);
+      }, { passive: true });
+    });
   }
 
   // Safety ceiling so the loader can never stall even on slow/offline connections
