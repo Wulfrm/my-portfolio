@@ -994,17 +994,49 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Subtle Pointer-Tracking Specular Highlight on Liquid Glass Sheets
+     8. Global Proximity Specular Glow on Liquid Glass Capsules & Sheets
+        Tracks the cursor continuously across the viewport; only illuminates
+        a capsule when the cursor is close enough for its glow radius to reach.
      ------------------------------------------------------------------------ */
   if (!prefersReducedMotion) {
-    document.querySelectorAll('.liquid-sheet').forEach((sheet) => {
-      sheet.addEventListener('pointermove', (e) => {
-        const rect = sheet.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        sheet.style.setProperty('--mx', `${x.toFixed(1)}%`);
-        sheet.style.setProperty('--my', `${y.toFixed(1)}%`);
-      }, { passive: true });
+    const glassSurfaces = Array.from(document.querySelectorAll('.liquid-sheet, .liquid-pill'));
+    const PROXIMITY_PAD = 240;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let glowRaf = null;
+
+    function updateProximityGlow() {
+      glowRaf = null;
+      for (const elSurface of glassSurfaces) {
+        const rect = elSurface.getBoundingClientRect();
+        const nearX = pointerX >= rect.left - PROXIMITY_PAD && pointerX <= rect.right + PROXIMITY_PAD;
+        const nearY = pointerY >= rect.top - PROXIMITY_PAD && pointerY <= rect.bottom + PROXIMITY_PAD;
+        if (nearX && nearY) {
+          elSurface.style.setProperty('--mx', `${(pointerX - rect.left).toFixed(1)}px`);
+          elSurface.style.setProperty('--my', `${(pointerY - rect.top).toFixed(1)}px`);
+        } else if (elSurface.style.getPropertyValue('--mx') !== '-9999px') {
+          elSurface.style.setProperty('--mx', '-9999px');
+          elSurface.style.setProperty('--my', '-9999px');
+        }
+      }
+    }
+
+    function scheduleGlow() {
+      if (!glowRaf) glowRaf = window.requestAnimationFrame(updateProximityGlow);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      scheduleGlow();
+    }, { passive: true });
+
+    window.addEventListener('scroll', scheduleGlow, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+      scheduleGlow();
     });
   }
 

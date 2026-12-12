@@ -664,12 +664,21 @@ a {
   gap: 16px;
 }
 
-/* WWDC25 Borderless Liquid Glass Capsule (Pill Variant) */
+/* WWDC25 Borderless Liquid Glass Capsule (Pill Variant + Global Proximity Specular Glow) */
 .liquid-pill {
+  position: relative;
+  overflow: hidden;
   pointer-events: auto;
   border-radius: var(--radius-pill);
   border: none;
+  --mx: -9999px;
+  --my: -9999px;
   background:
+    radial-gradient(
+      170px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.22),
+      transparent 70%
+    ),
     linear-gradient(
       142deg,
       rgba(255, 255, 255, 0.24) 0%,
@@ -689,6 +698,11 @@ a {
 
 .site-header.is-orbital .liquid-pill {
   background:
+    radial-gradient(
+      170px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.18),
+      transparent 70%
+    ),
     linear-gradient(
       142deg,
       rgba(255, 255, 255, 0.13) 0%,
@@ -1033,6 +1047,8 @@ main {
   border-radius: 28px;
   border: none;
   overflow: hidden;
+  --mx: -9999px;
+  --my: -9999px;
   --lg-tint: rgba(11, 42, 79, 0.18);
   --lg-sheen-top: rgba(255, 255, 255, 0.28);
   --lg-sheen-mid: rgba(255, 255, 255, 0.08);
@@ -1041,9 +1057,9 @@ main {
   --lg-caustic-halo: rgba(255, 255, 255, 0.2);
   background:
     radial-gradient(
-      520px circle at var(--mx, 22%) var(--my, 12%),
-      rgba(255, 255, 255, 0.14),
-      transparent 55%
+      220px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.16),
+      transparent 70%
     ),
     linear-gradient(
       142deg,
