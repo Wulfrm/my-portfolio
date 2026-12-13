@@ -12,7 +12,7 @@
   const header = document.getElementById('site-header');
   const progressBar = document.getElementById('ascent-progress');
   const hudAltitude = document.getElementById('hud-altitude');
-  const heroAltReadout = document.getElementById('hero-alt-readout');
+  const ascentCue = document.getElementById('ascent-cue');
 
   const skyGradient = document.getElementById('sky-gradient');
   const layerMeadow = document.getElementById('layer-meadow');
@@ -74,7 +74,13 @@
     const altKm = computeAltitudeKm(progress);
     const formattedAlt = formatAltitude(altKm);
     if (hudAltitude) hudAltitude.textContent = formattedAlt;
-    if (heroAltReadout) heroAltReadout.textContent = formattedAlt;
+
+    // Fallback fade for "Initiate Ascent" cue when CSS scroll-timeline is unsupported
+    if (!supportsScrollTimeline && ascentCue) {
+      const cueOp = Math.max(0, 1 - progress / 0.045);
+      ascentCue.style.opacity = cueOp.toFixed(3);
+      ascentCue.style.pointerEvents = cueOp < 0.05 ? 'none' : 'auto';
+    }
 
     if (header) {
       header.classList.toggle('is-orbital', progress > 0.55);
@@ -582,26 +588,8 @@
       const subEl = document.querySelector('.hero-subtitle');
       if (subEl && h.subtitle) subEl.textContent = h.subtitle;
 
-      const primaryBtnText = document.querySelector('.hero-actions .btn-primary span');
-      if (primaryBtnText && h.primaryCta) primaryBtnText.textContent = h.primaryCta;
-
-      const secondaryBtnText = document.querySelector('.hero-actions .btn-glass span');
-      if (secondaryBtnText && h.secondaryCta) secondaryBtnText.textContent = h.secondaryCta;
-
-      const bar = document.querySelector('.hero-telemetry-bar');
-      if (bar && Array.isArray(h.telemetry) && h.telemetry.length) {
-        bar.style.gridTemplateColumns = `repeat(${Math.min(4, Math.max(1, h.telemetry.length))}, 1fr)`;
-        bar.replaceChildren(
-          ...h.telemetry.map((item) => {
-            const wrap = el('div', 'telemetry-item');
-            wrap.appendChild(el('span', 't-label', item.label || ''));
-            const valEl = el('span', item.accent ? 't-val t-accent' : 't-val', item.value || '');
-            if (item.isLiveAltitude) valEl.id = 'hero-alt-readout';
-            wrap.appendChild(valEl);
-            return wrap;
-          })
-        );
-      }
+      const cueLabel = document.querySelector('.ascent-cue-label');
+      if (cueLabel && h.primaryCta) cueLabel.textContent = h.primaryCta;
     }
 
     // 02 · Profile

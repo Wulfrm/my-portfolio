@@ -414,47 +414,9 @@
       )
     );
     grid.appendChild(makeField('Subtitle', h.subtitle, (v) => { h.subtitle = v; }, { multiline: true, span2: true }));
-    grid.appendChild(makeField('Primary Button Label', h.primaryCta, (v) => { h.primaryCta = v; }));
-    grid.appendChild(makeField('Secondary Button Label', h.secondaryCta, (v) => { h.secondaryCta = v; }));
+    grid.appendChild(makeField('Scroll Cue Label (Above Grass)', h.primaryCta, (v) => { h.primaryCta = v; }, { span2: true }));
     core.appendChild(grid);
     editorStage.appendChild(core);
-
-    const telCard = el('div', 'editor-card');
-    const telHead = el('div', 'card-head');
-    telHead.appendChild(el('h3', 'card-title', 'Bottom Telemetry Strip'));
-    const addTel = el('button', 'btn btn-add', '+ Add Telemetry Item');
-    addTel.type = 'button';
-    addTel.addEventListener('click', () => {
-      h.telemetry.push({ label: 'NEW METRIC', value: 'NOMINAL' });
-      markDirty();
-      renderSector();
-    });
-    telHead.appendChild(addTel);
-    telCard.appendChild(telHead);
-
-    const list = el('div', 'item-list');
-    (h.telemetry || []).forEach((item, idx) => {
-      const row = el('div', 'item-row');
-      const rHead = el('div', 'item-row-head');
-      rHead.appendChild(el('span', 'item-tag', `TELEMETRY 0${idx + 1}`));
-      const rm = el('button', 'btn btn-danger', 'Remove');
-      rm.type = 'button';
-      rm.addEventListener('click', () => {
-        h.telemetry.splice(idx, 1);
-        markDirty();
-        renderSector();
-      });
-      rHead.appendChild(rm);
-      row.appendChild(rHead);
-
-      const fg = el('div', 'field-grid');
-      fg.appendChild(makeField('Label', item.label, (v) => { item.label = v; }));
-      fg.appendChild(makeField('Value', item.value, (v) => { item.value = v; }));
-      row.appendChild(fg);
-      list.appendChild(row);
-    });
-    telCard.appendChild(list);
-    editorStage.appendChild(telCard);
   }
 
   /* 02 · PROFILE */
