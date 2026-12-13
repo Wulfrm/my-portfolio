@@ -574,9 +574,6 @@
     // 01 · Hero
     if (data.hero) {
       const h = data.hero;
-      const kickerSpan = document.querySelector('.hero-kicker span:last-child');
-      if (kickerSpan && h.kicker) kickerSpan.textContent = h.kicker;
-
       const titleEl = document.querySelector('.hero-title');
       if (titleEl && Array.isArray(h.titleLines) && h.titleLines.length) {
         titleEl.replaceChildren(...h.titleLines.map((line) => el('span', 'title-line', line)));

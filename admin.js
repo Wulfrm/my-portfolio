@@ -405,7 +405,6 @@
     const core = el('div', 'editor-card');
     core.appendChild(el('h3', 'card-title', 'Headline & Launch Copy'));
     const grid = el('div', 'field-grid');
-    grid.appendChild(makeField('Kicker Banner', h.kicker, (v) => { h.kicker = v; }, { span2: true }));
     grid.appendChild(
       makeField(
         'Display Title Lines (one per line)',
