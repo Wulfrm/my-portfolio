@@ -352,4 +352,164 @@
       window.__spawnMeteor(e.clientX, e.clientY);
     }
   });
+
+  /* ------------------------------------------------------------------------
+     #11 · Realistic Launchpad Cow → Fast-Forward Nightfall & UFO Abduction
+     Locked to exact grassy hillside on #layer-meadow img
+     ------------------------------------------------------------------------ */
+  const cowBtn = document.getElementById('ee-cow-btn');
+  const ufoRig = document.getElementById('ee-ufo-rig');
+  const layerMeadow = document.getElementById('layer-meadow');
+  const meadowImg = layerMeadow?.querySelector('img');
+  let cowRaf = false;
+  let abductionRunning = false;
+  let abductionTimers = [];
+  let cowScreenPos = { x: 0, y: 0 };
+
+  function clearAbductionTimers() {
+    abductionTimers.forEach((t) => clearTimeout(t));
+    abductionTimers = [];
+  }
+
+  function resetAbductionImmediate() {
+    clearAbductionTimers();
+    abductionRunning = false;
+    document.body.classList.remove('ee-abduction-night', 'ee-abduction-sunset');
+    cowBtn?.classList.remove('is-beamed');
+    if (ufoRig) {
+      ufoRig.hidden = true;
+      ufoRig.classList.remove('is-entering', 'is-hovering', 'is-beaming', 'is-departing');
+    }
+    if (hudAltitude && hudAltitude.dataset.override === 'abduction') {
+      delete hudAltitude.dataset.override;
+      window.dispatchEvent(new Event('scroll'));
+    }
+  }
+
+  function syncCowPin() {
+    cowRaf = false;
+    if (!cowBtn || !layerMeadow || !meadowImg) return;
+
+    const p = window.__takeoffState?.progress || 0;
+    if (p > 0.16) {
+      if (abductionRunning) resetAbductionImmediate();
+      if (cowBtn.style.opacity !== '0') {
+        cowBtn.style.opacity = '0';
+        cowBtn.style.pointerEvents = 'none';
+      }
+      return;
+    }
+
+    const meadowOp = parseFloat(window.getComputedStyle(layerMeadow).opacity) || 0;
+    if (meadowOp < 0.06) {
+      cowBtn.style.opacity = '0';
+      cowBtn.style.pointerEvents = 'none';
+      return;
+    }
+
+    const rect = meadowImg.getBoundingClientRect();
+    const natW = meadowImg.naturalWidth || 1920;
+    const natH = meadowImg.naturalHeight || 1080;
+    // Matches .layer-meadow img { object-fit: cover; object-position: center 72%; }
+    const scale = Math.max(rect.width / natW, rect.height / natH);
+    const renderedW = natW * scale;
+    const renderedH = natH * scale;
+    const offsetX = (rect.width - renderedW) * 0.5;
+    const offsetY = (rect.height - renderedH) * 0.72;
+
+    const isNarrow = window.innerWidth <= 720;
+    const cowU = isNarrow ? 0.56 : 0.74;
+    const cowV = isNarrow ? 0.80 : 0.77;
+
+    const x = rect.left + offsetX + cowU * renderedW;
+    const y = rect.top + offsetY + cowV * renderedH;
+    cowScreenPos = { x, y };
+
+    cowBtn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -88%)`;
+    cowBtn.style.opacity = meadowOp.toFixed(3);
+    cowBtn.style.pointerEvents = meadowOp > 0.35 && !abductionRunning ? 'auto' : 'none';
+  }
+
+  function scheduleCowPin() {
+    if (cowRaf) return;
+    cowRaf = true;
+    window.requestAnimationFrame(syncCowPin);
+  }
+
+  function startUfoAbduction() {
+    if (abductionRunning || !cowBtn || !ufoRig) return;
+    abductionRunning = true;
+    cowBtn.style.pointerEvents = 'none';
+    clearAbductionTimers();
+
+    // Position UFO directly above the cow on the hillside
+    const isNarrow = window.innerWidth <= 720;
+    const ufoOffsetY = isNarrow ? 215 : 265;
+    const ufoW = isNarrow ? 168 : Math.min(270, Math.max(180, window.innerWidth * 0.19));
+    const ufoLeft = Math.max(16, Math.min(window.innerWidth - ufoW - 16, cowScreenPos.x - ufoW / 2));
+    const ufoTop = Math.max(82, cowScreenPos.y - ufoOffsetY);
+    ufoRig.style.left = `${ufoLeft.toFixed(1)}px`;
+    ufoRig.style.top = `${ufoTop.toFixed(1)}px`;
+
+    // Phase 1 (0.0s): Fast-forward sunset -> starry nightfall
+    document.body.classList.add('ee-abduction-sunset', 'ee-abduction-night');
+    if (hudAltitude) {
+      hudAltitude.dataset.override = 'abduction';
+      hudAltitude.textContent = 'TIME-LAPSE · 23:42';
+    }
+    window.__announceA11y?.('Nightfall triggered. Unidentified craft approaching launchpad.');
+
+    // Phase 2 (1.2s): UFO descends & hovers above cow
+    abductionTimers.push(setTimeout(() => {
+      ufoRig.hidden = false;
+      ufoRig.classList.remove('is-entering', 'is-hovering', 'is-beaming', 'is-departing');
+      void ufoRig.offsetWidth;
+      ufoRig.classList.add('is-entering');
+      if (hudAltitude) hudAltitude.textContent = 'UAP DETECTED';
+    }, 1200));
+
+    // Phase 3 (2.45s): Tractor beam ignites & cow lifts off into saucer
+    abductionTimers.push(setTimeout(() => {
+      ufoRig.classList.remove('is-entering');
+      ufoRig.classList.add('is-hovering', 'is-beaming');
+      cowBtn.classList.add('is-beamed');
+      if (hudAltitude) hudAltitude.textContent = 'TRACTOR BEAM';
+    }, 2450));
+
+    // Phase 4 (5.7s): Beam snaps off & UFO rockets away
+    abductionTimers.push(setTimeout(() => {
+      ufoRig.classList.remove('is-beaming', 'is-hovering');
+      ufoRig.classList.add('is-departing');
+      if (hudAltitude) hudAltitude.textContent = 'SIGNAL LOST';
+    }, 5700));
+
+    // Phase 5 (7.0s): Fast-forward back to sunlit meadow
+    abductionTimers.push(setTimeout(() => {
+      ufoRig.hidden = true;
+      ufoRig.classList.remove('is-departing');
+      document.body.classList.remove('ee-abduction-night', 'ee-abduction-sunset');
+      if (hudAltitude && hudAltitude.dataset.override === 'abduction') {
+        delete hudAltitude.dataset.override;
+        window.dispatchEvent(new Event('scroll'));
+      }
+    }, 7000));
+
+    // Phase 6 (8.4s): Cow returns to meadow, ready to be abducted again
+    abductionTimers.push(setTimeout(() => {
+      cowBtn.classList.remove('is-beamed');
+      abductionRunning = false;
+      scheduleCowPin();
+    }, 8400));
+  }
+
+  if (cowBtn && layerMeadow) {
+    window.addEventListener('scroll', scheduleCowPin, { passive: true });
+    window.addEventListener('resize', scheduleCowPin, { passive: true });
+    meadowImg?.addEventListener('load', scheduleCowPin);
+    scheduleCowPin();
+    cowBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startUfoAbduction();
+    });
+  }
 })();
