@@ -97,12 +97,60 @@
 
   /* ------------------------------------------------------------------------
      #5 · GEO Earth Brisbane / QUT Ground-Track Radar Ping
+     Locked to exact normalized (u, v) of Gardens Point on #layer-geo img
      ------------------------------------------------------------------------ */
   const brisbaneBtn = document.getElementById('ee-brisbane-ping');
   const brisbaneToast = document.getElementById('ee-brisbane-toast');
+  const layerGeo = document.getElementById('layer-geo');
+  const geoImg = layerGeo?.querySelector('img');
   let brisbaneTimer = null;
 
+  // Normalized coordinates of Brisbane / Gardens Point (27.477° S, 153.028° E) on earth-geo.jpg
+  const BRISBANE_U = 0.758;
+  const BRISBANE_V = 0.706;
+  let brisbaneRaf = false;
+
+  function syncBrisbanePin() {
+    brisbaneRaf = false;
+    if (!brisbaneBtn || !layerGeo || !geoImg) return;
+
+    const geoOp = parseFloat(window.getComputedStyle(layerGeo).opacity) || 0;
+    if (geoOp < 0.08) {
+      brisbaneBtn.style.opacity = '0';
+      brisbaneBtn.style.pointerEvents = 'none';
+      return;
+    }
+
+    const rect = geoImg.getBoundingClientRect();
+    const natW = geoImg.naturalWidth || 1920;
+    const natH = geoImg.naturalHeight || 1080;
+    // Matches .layer-geo img { object-fit: cover; object-position: 68% center; }
+    const scale = Math.max(rect.width / natW, rect.height / natH);
+    const renderedW = natW * scale;
+    const renderedH = natH * scale;
+    const offsetX = (rect.width - renderedW) * 0.68;
+    const offsetY = (rect.height - renderedH) * 0.5;
+
+    const x = rect.left + offsetX + BRISBANE_U * renderedW;
+    const y = rect.top + offsetY + BRISBANE_V * renderedH;
+
+    brisbaneBtn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    brisbaneBtn.style.opacity = geoOp.toFixed(3);
+    brisbaneBtn.style.pointerEvents = geoOp > 0.35 ? 'auto' : 'none';
+  }
+
+  function scheduleBrisbanePin() {
+    if (brisbaneRaf) return;
+    brisbaneRaf = true;
+    window.requestAnimationFrame(syncBrisbanePin);
+  }
+
   if (brisbaneBtn && brisbaneToast) {
+    window.addEventListener('scroll', scheduleBrisbanePin, { passive: true });
+    window.addEventListener('resize', scheduleBrisbanePin, { passive: true });
+    geoImg?.addEventListener('load', scheduleBrisbanePin);
+    scheduleBrisbanePin();
+
     brisbaneBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       brisbaneBtn.classList.remove('is-pinging');

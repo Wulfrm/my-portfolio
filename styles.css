@@ -1692,15 +1692,11 @@ main {
   100% { filter: brightness(1) saturate(1); }
 }
 
-/* #5 · GEO Earth Hidden Brisbane / QUT Ground-Track Ping */
-.section-temp {
-  position: relative;
-}
-
+/* #5 · GEO Earth Hidden Brisbane / QUT Ground-Track Ping (Viewport-locked to earth-geo.jpg) */
 .ee-brisbane-ping {
-  position: absolute;
-  right: 22.5%;
-  bottom: 14%;
+  position: fixed;
+  left: 0;
+  top: 0;
   z-index: 15;
   width: 34px;
   height: 34px;
@@ -1710,6 +1706,9 @@ main {
   cursor: crosshair;
   display: grid;
   place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .ee-ping-core {
