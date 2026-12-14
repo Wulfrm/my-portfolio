@@ -891,5 +891,37 @@
     }
   });
 
+  /* Desktop-only WWDC25 Liquid Glass proximity specular glow (matches main site) */
+  if (
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    const PROXIMITY_PAD = 240;
+    let px = -9999;
+    let py = -9999;
+    let glowRaf = null;
+
+    function updateGlassGlow() {
+      glowRaf = null;
+      const surfaces = document.querySelectorAll('.auth-card, .gc-brand, .console-sidebar, .editor-card');
+      for (const s of surfaces) {
+        const r = s.getBoundingClientRect();
+        if (px >= r.left - PROXIMITY_PAD && px <= r.right + PROXIMITY_PAD && py >= r.top - PROXIMITY_PAD && py <= r.bottom + PROXIMITY_PAD) {
+          s.style.setProperty('--mx', `${(px - r.left).toFixed(1)}px`);
+          s.style.setProperty('--my', `${(py - r.top).toFixed(1)}px`);
+        } else if (s.style.getPropertyValue('--mx') !== '-9999px') {
+          s.style.setProperty('--mx', '-9999px');
+          s.style.setProperty('--my', '-9999px');
+        }
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      px = e.clientX;
+      py = e.clientY;
+      if (!glowRaf) glowRaf = window.requestAnimationFrame(updateGlassGlow);
+    }, { passive: true });
+  }
+
   checkSession();
 })();
