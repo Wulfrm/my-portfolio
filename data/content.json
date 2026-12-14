@@ -198,19 +198,19 @@
     },
     "profile": {
       "alt": "12 km",
-      "name": "Troposphere Profile"
+      "name": "Profile"
     },
     "missions": {
       "alt": "48 km",
-      "name": "Mission Manifest"
+      "name": "Projects"
     },
     "envelope": {
       "alt": "100 km",
-      "name": "Thermosphere"
+      "name": "Skills"
     },
     "temp": {
       "alt": "GEO",
-      "name": "Temp (Blog)"
+      "name": "Blog"
     },
     "downlink": {
       "alt": "384k",
