@@ -89,30 +89,56 @@
     "lead": "Selected mechanical builds and aerodynamic studies. Select any mission to inspect its technical brief.\n",
     "items": [
       {
-        "id": "mission-mxkdk91i",
-        "code": "",
+        "id": "mission-mxnc383s",
+        "code": "SEM 1 (UQ)",
         "kicker": "",
-        "metric": "",
-        "title": "Nothing here yet...",
-        "desc": "",
-        "tags": "",
+        "metric": "PROTOTYPE/REPORT",
+        "title": "Autonomously Anchoring and Stablising Floating Recreational Centre",
+        "desc": "Designed and prototyped a flotation structure for high flood risk areas.",
+        "tags": "Autodesk Inventor",
         "summary": "",
         "metrics": [
           {
-            "label": "",
+            "label": "METRIC 01",
             "value": "—"
           },
           {
-            "label": "",
+            "label": "METRIC 02",
             "value": "—"
           },
           {
-            "label": "",
+            "label": "METRIC 03",
             "value": "—"
           }
         ],
-        "approach": "",
-        "stack": ""
+        "approach": "Describe the engineering design, testing, and validation approach.",
+        "stack": "SolidWorks · MATLAB · Fabrication"
+      },
+      {
+        "id": "mission-mxnc6lzx",
+        "code": "MISSION 02 · AEROSPACE",
+        "kicker": "MISSION 02 · TECHNICAL BRIEF",
+        "metric": "PROTOTYPE",
+        "title": "New Engineering Project",
+        "desc": "Short overview displayed on the mission card.",
+        "tags": "SolidWorks · MATLAB",
+        "summary": "Detailed summary displayed inside the mission dossier modal.",
+        "metrics": [
+          {
+            "label": "METRIC 01",
+            "value": "—"
+          },
+          {
+            "label": "METRIC 02",
+            "value": "—"
+          },
+          {
+            "label": "METRIC 03",
+            "value": "—"
+          }
+        ],
+        "approach": "Describe the engineering design, testing, and validation approach.",
+        "stack": "SolidWorks · MATLAB · Fabrication"
       }
     ]
   },
