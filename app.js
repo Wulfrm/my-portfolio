@@ -1025,6 +1025,36 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. Hidden 5-Click Ground Control Trigger on Top-Left Name Capsule
+     ------------------------------------------------------------------------ */
+  const brandMark = document.getElementById('brand-mark');
+  if (brandMark) {
+    let brandClicks = 0;
+    let brandClickTimer = null;
+
+    brandMark.addEventListener('click', (event) => {
+      brandClicks += 1;
+      clearTimeout(brandClickTimer);
+
+      if (brandClicks >= 5) {
+        event.preventDefault();
+        brandClicks = 0;
+        window.location.href = '/admin';
+        return;
+      }
+
+      // Prevent repeated hash-scroll jumps while tapping toward 5
+      if (brandClicks > 1) {
+        event.preventDefault();
+      }
+
+      brandClickTimer = setTimeout(() => {
+        brandClicks = 0;
+      }, 2500);
+    });
+  }
+
   // Safety ceiling so the loader can never stall even on slow/offline connections
   setTimeout(dismissLoader, 1800);
 
