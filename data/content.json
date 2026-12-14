@@ -113,32 +113,6 @@
         ],
         "approach": "Describe the engineering design, testing, and validation approach.",
         "stack": "SolidWorks · MATLAB · Fabrication"
-      },
-      {
-        "id": "mission-mxnc6lzx",
-        "code": "MISSION 02 · AEROSPACE",
-        "kicker": "MISSION 02 · TECHNICAL BRIEF",
-        "metric": "PROTOTYPE",
-        "title": "New Engineering Project",
-        "desc": "Short overview displayed on the mission card.",
-        "tags": "SolidWorks · MATLAB",
-        "summary": "Detailed summary displayed inside the mission dossier modal.",
-        "metrics": [
-          {
-            "label": "METRIC 01",
-            "value": "—"
-          },
-          {
-            "label": "METRIC 02",
-            "value": "—"
-          },
-          {
-            "label": "METRIC 03",
-            "value": "—"
-          }
-        ],
-        "approach": "Describe the engineering design, testing, and validation approach.",
-        "stack": "SolidWorks · MATLAB · Fabrication"
       }
     ]
   },
