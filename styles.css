@@ -1913,35 +1913,274 @@ body.cad-xray-mode .section-inner {
 }
 
 @media (max-width: 720px) {
+  /* Header: single crisp row, zero wrapping or right-edge clipping */
+  .site-header {
+    height: calc(var(--header-h) + 2px);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .header-inner {
+    padding: 0 14px;
+    gap: 8px;
+  }
+
   .primary-nav {
     display: none;
   }
 
-  .header-inner {
-    padding: 0 16px;
+  .brand-mark {
+    padding: 8px 14px;
+    gap: 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
+  .brand-logo {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-divider,
+  .brand-sub {
+    display: none;
+  }
+
+  .hud-pill {
+    padding: 8px 13px;
+    gap: 6px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hud-value {
+    min-width: auto;
+  }
+
+  /* Section Rhythm & Typography */
   .altitude-section {
-    padding: calc(var(--header-h) + 36px) 16px 56px;
+    padding: calc(var(--header-h) + 32px) 18px 64px;
   }
 
-  .profile-sheet,
-  .reports-sheet {
-    padding: 28px 22px;
+  .section-header {
+    margin-bottom: 26px;
   }
 
-  .feed-sheet {
-    padding: 12px;
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    line-height: 1.45;
   }
 
-  .feed-row {
-    padding: 20px 16px;
+  .section-title {
+    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+
+  .section-lead {
+    font-size: 0.96rem;
+    line-height: 1.56;
+  }
+
+  /* 01 · Hero / Launchpad: keep copy in open sky, clear of grass & ascent cue */
+  .section-hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 64px);
+    padding-bottom: 42svh;
+  }
+
+  .hero-inner {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 12.5vw, 3.6rem);
+    margin-bottom: 18px;
+    line-height: 0.96;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 34ch;
+  }
+
+  .ascent-cue {
+    bottom: 31svh;
+    gap: 5px;
+    padding: 6px 12px;
+  }
+
+  .ascent-cue-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* 02 · Profile Liquid Glass Sheet */
+  .liquid-sheet {
+    border-radius: 24px;
+  }
+
+  .profile-sheet {
+    padding: 26px 22px;
+    gap: 26px;
+  }
+
+  .profile-narrative {
+    gap: 16px;
+  }
+
+  .lead-copy {
+    font-size: 1.24rem;
+    line-height: 1.32;
+  }
+
+  .body-copy {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .profile-highlights {
+    padding-top: 18px;
     gap: 14px;
+  }
+
+  .stat-num {
+    font-size: 1.65rem;
+  }
+
+  .telemetry-dossier {
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .spec-row {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 3px;
+    padding: 11px 0;
+  }
+
+  .spec-row dd {
+    font-size: 0.91rem;
+  }
+
+  /* 03 & 05 · Missions & Field Log Feeds */
+  .feed-sheet {
+    padding: 10px;
+  }
+
+  .feed-row {
+    padding: 20px 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .feed-row + .feed-row::before {
+    left: 16px;
+    right: 16px;
+  }
+
+  .feed-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding-top: 0;
+  }
+
+  .feed-title {
+    font-size: 1.2rem;
+    line-height: 1.26;
+  }
+
+  .feed-desc {
+    font-size: 0.92rem;
+    line-height: 1.54;
+  }
+
+  .feed-action {
+    justify-self: start;
+    text-align: left;
+    padding: 6px 0 2px;
+    margin-top: 2px;
+    color: #ffffff;
+  }
+
+  /* 04 · Thermosphere Reports & Stack Sheet */
+  .reports-sheet {
+    padding: 26px 22px;
+    gap: 26px;
+  }
+
+  .envelope-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .trajectory-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stack-title {
+    font-size: 1.2rem;
+    padding-bottom: 10px;
+  }
+
+  /* 06 · Beyond Downlink & Footer */
+  .section-downlink {
+    justify-content: flex-end;
+    padding-top: calc(var(--header-h) + 40px);
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+
+  .downlink-title {
+    font-size: clamp(2.4rem, 10.5vw, 3.2rem);
+    margin-bottom: 14px;
+  }
+
+  .downlink-sub {
+    font-size: 0.98rem;
+    line-height: 1.56;
+    margin-bottom: 26px;
+  }
+
+  .downlink-actions {
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions .btn,
+  .downlink-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .orbital-footer {
+    padding-top: 20px;
+    gap: 12px;
+  }
+
+  .footer-meta {
+    font-size: 0.68rem;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+  }
+
+  /* Dialogs & Easter Egg Overlays */
+  .dialog-shell {
+    padding: 24px 20px;
+    gap: 14px;
+  }
+
+  .dialog-title {
+    font-size: 1.4rem;
   }
 
   .dialog-metrics {
@@ -1953,8 +2192,26 @@ body.cad-xray-mode .section-inner {
     gap: 12px;
   }
 
-  .hero-actions .btn,
-  .downlink-actions .btn {
-    width: 100%;
+  .ee-brisbane-toast {
+    left: 16px;
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: 0.66rem;
+    padding: 10px 14px;
+  }
+
+  .ee-cad-badge {
+    left: 16px;
+    right: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+    font-size: 0.64rem;
+  }
+
+  .ee-hud-bar {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 12px 16px;
+    padding: 10px 14px;
   }
 }
