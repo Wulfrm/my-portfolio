@@ -42,7 +42,7 @@
   let contrailTimer = null;
 
   function triggerContrail() {
-    if (!contrailLayer || prefersReducedMotion) return;
+    if (!contrailLayer || prefersReducedMotion || window.__isMotionReduced?.()) return;
     contrailLayer.classList.remove('is-active');
     void contrailLayer.offsetWidth; // restart animation cleanly
     contrailLayer.classList.add('is-active');
@@ -344,9 +344,10 @@
      #10 · Click Empty Deep Space to Spawn a Shooting Star
      ------------------------------------------------------------------------ */
   document.addEventListener('click', (e) => {
+    if (window.__isMotionReduced?.()) return;
     const { progress = 0 } = window.__takeoffState || {};
     if (progress < 0.45) return;
-    if (e.target.closest('a, button, dialog, .liquid-sheet, .liquid-pill, .ee-hud-bar')) return;
+    if (e.target.closest('a, button, dialog, .liquid-sheet, .liquid-pill, .ee-hud-bar, #a11y-panel')) return;
     if (typeof window.__spawnMeteor === 'function') {
       window.__spawnMeteor(e.clientX, e.clientY);
     }

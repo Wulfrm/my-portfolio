@@ -2248,3 +2248,393 @@ body.cad-xray-mode .section-inner {
     padding: 10px 14px;
   }
 }
+
+/* ==========================================================================
+   Accessibility System (Zero Default Visual Footprint + Right-Hand Dropdown)
+   ========================================================================== */
+
+/* Visually hidden utility (Modern Web Guidance standard) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Global keyboard-only high-contrast focus ring (invisible to mouse users) */
+:where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--aurora-emerald);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Right-hand header cluster (ALT pill + Accessibility trigger) */
+.header-right-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.a11y-trigger {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: rgba(244, 247, 251, 0.92);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, color 0.18s ease, background-color 0.25s ease;
+}
+
+.a11y-trigger:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.a11y-trigger.has-active-prefs::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aurora-emerald);
+  box-shadow: 0 0 8px rgba(44, 230, 165, 0.9);
+}
+
+/* Right-Hand Borderless Liquid Glass Accessibility Dropdown */
+.a11y-panel {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  right: 28px;
+  z-index: 165;
+  width: min(332px, calc(100vw - 28px));
+  padding: 20px;
+  border-radius: 24px;
+  --lg-tint: rgba(5, 13, 26, 0.72);
+  --lg-sheen-top: rgba(255, 255, 255, 0.16);
+  --lg-sheen-mid: rgba(255, 255, 255, 0.04);
+  --lg-spill: rgba(86, 204, 242, 0.18);
+  --lg-caustic-top: rgba(255, 255, 255, 0.44);
+  --lg-caustic-halo: rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a11y-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.a11y-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--aurora-emerald);
+  margin-bottom: 3px;
+}
+
+.a11y-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.a11y-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.16s ease;
+}
+
+.a11y-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.a11y-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a11y-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.a11y-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.a11y-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.a11y-row-label {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.a11y-row-desc {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: rgba(208, 226, 244, 0.76);
+  line-height: 1.32;
+}
+
+/* Apple-style toggle switch */
+.a11y-switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.a11y-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.a11y-row[aria-checked="true"] .a11y-switch {
+  background: var(--aurora-emerald);
+}
+
+.a11y-row[aria-checked="true"] .a11y-switch::after {
+  transform: translateX(16px);
+}
+
+.a11y-panel-foot {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.a11y-reset {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.a11y-reset:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.a11y-reset:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Opt-In Accessibility Modes (Zero Effect Until Toggled On)
+   ========================================================================== */
+
+/* 1. High Contrast Mode (also respects OS prefers-contrast: more) */
+html.a11y-high-contrast .atmosphere-stage .atmo-photo-layer,
+html.a11y-high-contrast .solar-glare-rig {
+  filter: brightness(0.32) contrast(1.25);
+}
+
+html.a11y-high-contrast .liquid-sheet,
+html.a11y-high-contrast .liquid-pill,
+html.a11y-high-contrast .mission-dialog {
+  background: #04070d !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.a11y-high-contrast .eyebrow,
+html.a11y-high-contrast .a11y-kicker,
+html.a11y-high-contrast .stack-index,
+html.a11y-high-contrast .lvl,
+html.a11y-high-contrast .traj-year {
+  color: #5efce8 !important;
+}
+
+html.a11y-high-contrast .section-lead,
+html.a11y-high-contrast .body-copy,
+html.a11y-high-contrast .feed-desc,
+html.a11y-high-contrast .feed-tags,
+html.a11y-high-contrast .feed-submeta,
+html.a11y-high-contrast .downlink-sub,
+html.a11y-high-contrast .footer-meta,
+html.a11y-high-contrast .a11y-row-desc,
+html.a11y-high-contrast .spec-row dt {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast .btn-glass {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast .nav-link.is-active {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+@media (prefers-contrast: more) {
+  .liquid-sheet,
+  .liquid-pill {
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: rgba(4, 10, 20, 0.92);
+  }
+}
+
+/* 2. Reduce Motion Mode (user toggle) */
+html.a11y-reduced-motion {
+  scroll-behavior: auto !important;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* 3. Larger Text Mode */
+html.a11y-large-text {
+  font-size: 118%;
+}
+
+/* 4. Readable Spacing Mode */
+html.a11y-readable-spacing body {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.72;
+}
+
+html.a11y-readable-spacing p,
+html.a11y-readable-spacing li,
+html.a11y-readable-spacing dd {
+  line-height: 1.75;
+}
+
+/* 5. Underline Links Mode */
+html.a11y-underline-links a,
+html.a11y-underline-links .feed-action {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* 6. Reduce Transparency (Solid Matte Surfaces) */
+html.a11y-solid-surfaces .liquid-sheet,
+html.a11y-solid-surfaces .liquid-pill,
+html.a11y-solid-surfaces .mission-dialog {
+  background: #081222 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 20px 44px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Windows Forced Colors Mode */
+@media (forced-colors: active) {
+  .liquid-sheet,
+  .liquid-pill,
+  .btn,
+  .mission-dialog {
+    border: 1px solid CanvasText !important;
+  }
+
+  :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-right-cluster {
+    gap: 6px;
+  }
+
+  .a11y-trigger {
+    width: 34px;
+    height: 34px;
+  }
+
+  .a11y-trigger svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .a11y-panel {
+    right: 14px;
+    top: calc(var(--header-h) + 6px);
+    width: calc(100vw - 28px);
+    padding: 16px;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+}

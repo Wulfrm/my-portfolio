@@ -194,7 +194,10 @@
       if (!entry.isIntersecting) return;
       const id = entry.target.id;
       navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.dataset.nav === id);
+        const isCurrent = link.dataset.nav === id;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     });
   }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
@@ -319,7 +322,7 @@
         return;
       }
       const p = window.__takeoffState?.progress || 0;
-      if (p >= 0.36) {
+      if (p >= 0.36 && !window.__isMotionReduced?.()) {
         const minInterval = isMobilePerf && meteors.length === 0 ? 40 : 0;
         if (time - lastStarDraw >= minInterval) {
           lastStarDraw = time;
@@ -531,7 +534,7 @@
         return;
       }
       const p = window.__takeoffState?.progress || 0;
-      if (p >= minP && p <= maxP) {
+      if (p >= minP && p <= maxP && !window.__isMotionReduced?.()) {
         const minInterval = isMobilePerf ? 42 : 0;
         if (now - lastCloudDraw >= minInterval) {
           lastCloudDraw = now;
@@ -757,6 +760,7 @@
               const btn = el('button', 'feed-action', 'Inspect Brief →');
               btn.type = 'button';
               btn.dataset.openMission = id;
+              if (item.title) btn.setAttribute('aria-label', `Inspect Brief: ${item.title}`);
               btn.addEventListener('click', () => openMissionDialog(id));
               row.appendChild(btn);
 
@@ -789,6 +793,7 @@
               card.appendChild(el('span', 'stack-index', group.index || ''));
               card.appendChild(el('h3', 'stack-title', group.title || ''));
               const ul = el('ul', 'stack-list');
+              ul.setAttribute('role', 'list');
               (group.items || []).forEach((sk) => {
                 const li = el('li');
                 li.appendChild(el('span', '', sk.name || ''));
@@ -855,6 +860,7 @@
 
               const btn = el('button', 'feed-action', 'Read Entry →');
               btn.type = 'button';
+              if (post.title) btn.setAttribute('aria-label', `Read Entry: ${post.title}`);
               btn.addEventListener('click', () => openBlogDialog(id));
               row.appendChild(btn);
 
