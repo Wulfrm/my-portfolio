@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404, page gone dark — Oscar Beckett | Takeoff</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#020408">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/logo-favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/brand/logo-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #020408;
+      --ink: #f4f7fb;
+      --ink-muted: #b8cbe0;
+      --ink-dim: rgba(185, 210, 236, 0.64);
+      --cyan: #56ccf2;
+      --emerald: #2ce6a5;
+      --amber: #f5b942;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg-void);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2.5px solid var(--emerald);
+      outline-offset: 3px;
+    }
+
+    /* Fixed Deep-Space Eclipse Backdrop */
+    .void-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 65% 45%, #071224 0%, #020408 70%);
+    }
+
+    .void-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      opacity: 0.44;
+      filter: brightness(0.68) contrast(1.12);
+      transform: scale(1.03);
+    }
+
+    .void-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(86, 204, 242, 0.08), transparent 44%),
+        radial-gradient(circle at 78% 82%, rgba(245, 185, 66, 0.07), transparent 46%),
+        linear-gradient(to bottom, rgba(2, 4, 8, 0.56) 0%, rgba(2, 4, 8, 0.34) 48%, rgba(2, 4, 8, 0.82) 100%);
+    }
+
+    /* Floating Header Capsule */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: max(18px, env(safe-area-inset-top)) 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .liquid-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      background:
+        linear-gradient(142deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(165, 230, 255, 0.09) 100%),
+        rgba(5, 11, 22, 0.52);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow:
+        inset 1px 1.5px 2.5px rgba(255, 255, 255, 0.36),
+        inset 0 0 10px rgba(255, 255, 255, 0.08),
+        0 14px 34px -6px rgba(0, 0, 0, 0.52);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-logo {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-div {
+      opacity: 0.32;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(215, 242, 255, 0.84);
+      letter-spacing: 0.1em;
+    }
+
+    /* Main Centered Stage */
+    main {
+      position: relative;
+      z-index: 10;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 96px 20px 48px;
+    }
+
+    .loss-sheet {
+      position: relative;
+      overflow: hidden;
+      width: min(640px, 100%);
+      padding: 44px 46px;
+      border-radius: 28px;
+      --mx: -9999px;
+      --my: -9999px;
+      background:
+        radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.15), transparent 70%),
+        linear-gradient(142deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(86, 204, 242, 0.12) 100%),
+        rgba(4, 10, 20, 0.58);
+      backdrop-filter: blur(40px) saturate(185%);
+      -webkit-backdrop-filter: blur(40px) saturate(185%);
+      box-shadow:
+        inset 1px 2px 4px rgba(255, 255, 255, 0.38),
+        inset 0 0 22px rgba(255, 255, 255, 0.08),
+        inset -1px -2.5px 10px rgba(86, 204, 242, 0.14),
+        0 32px 72px -12px rgba(0, 0, 0, 0.68);
+    }
+
+    .signal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.14);
+      box-shadow: inset 0 1px 2px rgba(255, 224, 148, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      margin-bottom: 22px;
+    }
+
+    .signal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px rgba(245, 185, 66, 0.9);
+      animation: signal-pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes signal-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5.4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 0 0 26px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    /* Telemetry Diagnostic Strip */
+    .diag-list {
+      margin: 0 0 28px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .diag-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .diag-item dt {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .diag-item dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #04101e;
+      box-shadow: 0 10px 28px -4px rgba(2, 10, 24, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: #e4f4ff;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .quick-nav a {
+      color: #b7e9ff;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .quick-nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .signal-dot {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar {
+        padding: max(14px, env(safe-area-inset-top)) 14px 0;
+      }
+
+      .liquid-pill {
+        padding: 8px 14px;
+        font-size: 0.78rem;
+      }
+
+      .brand-div, .brand-sub {
+        display: none;
+      }
+
+      .loss-sheet {
+        padding: 28px 22px;
+        border-radius: 24px;
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+      }
+
+      .diag-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="void-backdrop" aria-hidden="true">
+    <img class="void-img" src="/assets/images/earth-moon.jpg" alt="" width="1920" height="1080" decoding="async">
+    <div class="void-scrim"></div>
+  </div>
+
+  <header class="top-bar">
+    <a href="/" class="liquid-pill" aria-label="Return to Oscar Beckett portfolio">
+      <img class="brand-logo" src="/assets/brand/logo-favicon.svg" alt="" width="20" height="20" aria-hidden="true">
+      <span>OSCAR BECKETT</span>
+      <span class="brand-div" aria-hidden="true">/</span>
+      <span class="brand-sub">QUT AERO</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="loss-sheet" id="loss-sheet" aria-labelledby="error-title">
+      <div class="signal-badge">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span>LOSS OF SIGNAL · HTTP 404</span>
+      </div>
+
+      <h1 id="error-title">404, page gone dark.</h1>
+
+      <p class="lead">
+        The coordinates you requested aren&rsquo;t in this flight plan. The page may have moved,
+        been decommissioned, or never existed in orbit.
+      </p>
+
+      <dl class="diag-list">
+        <div class="diag-item">
+          <dt>Requested Path</dt>
+          <dd id="diag-path">/unknown</dd>
+        </div>
+        <div class="diag-item">
+          <dt>Status</dt>
+          <dd>404 · Not Found</dd>
+        </div>
+        <div class="diag-item">
+          <dt>Downlink</dt>
+          <dd>No Carrier</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Return to Launchpad</a>
+        <button type="button" class="btn btn-glass" id="go-back-btn">Go Back</button>
+      </div>
+
+      <nav class="quick-nav" aria-label="Jump to portfolio sections">
+        <span>OR JUMP TO:</span>
+        <a href="/#profile">Profile</a>
+        <a href="/#missions">Missions</a>
+        <a href="/#envelope">Reports</a>
+        <a href="/#temp">Logs</a>
+        <a href="/#downlink">Beyond</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const pathEl = document.getElementById('diag-path');
+      if (pathEl) {
+        pathEl.textContent = window.location.pathname || '/';
+        pathEl.title = window.location.pathname || '/';
+      }
+
+      document.getElementById('go-back-btn')?.addEventListener('click', () => {
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = '/';
+      });
+
+      const sheet = document.getElementById('loss-sheet');
+      if (sheet && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener('pointermove', (e) => {
+          const r = sheet.getBoundingClientRect();
+          sheet.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          sheet.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
