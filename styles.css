@@ -1623,6 +1623,251 @@ main {
 }
 
 /* ==========================================================================
+   Easter Eggs Visuals (#2 Contrail, #4 Aurora Storm, #5 Brisbane Ping,
+   #7 SpaceX Telemetry HUD, #8 CAD Blueprint X-Ray Mode)
+   ========================================================================== */
+
+/* #2 · High-Altitude Troposphere Contrail Flyby */
+.ee-contrail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.ee-contrail-beam {
+  position: absolute;
+  top: 26%;
+  left: -30%;
+  width: 62vw;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 25%,
+    rgba(235, 248, 255, 0.72) 82%,
+    rgba(255, 255, 255, 0.98) 98%,
+    transparent 100%
+  );
+  filter: blur(0.8px);
+  transform: rotate(-14deg) translate3d(-40vw, 0, 0);
+}
+
+.ee-contrail.is-active {
+  opacity: 1;
+}
+
+.ee-contrail.is-active .ee-contrail-beam {
+  animation: contrail-flyby 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes contrail-flyby {
+  0% {
+    transform: rotate(-14deg) translate3d(-35vw, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: rotate(-14deg) translate3d(145vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* #4 · Thermosphere Aurora Geomagnetic Storm */
+.layer-aurora.is-storm img {
+  animation: aurora-storm-pulse 5.5s ease-in-out forwards;
+}
+
+@keyframes aurora-storm-pulse {
+  0% { filter: brightness(1) saturate(1); }
+  25% { filter: brightness(1.48) saturate(1.65) hue-rotate(-8deg); }
+  55% { filter: brightness(1.32) saturate(1.45) hue-rotate(8deg); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+/* #5 · GEO Earth Hidden Brisbane / QUT Ground-Track Ping */
+.section-temp {
+  position: relative;
+}
+
+.ee-brisbane-ping {
+  position: absolute;
+  right: 22.5%;
+  bottom: 14%;
+  z-index: 15;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: crosshair;
+  display: grid;
+  place-items: center;
+}
+
+.ee-ping-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(86, 204, 242, 0.45);
+  box-shadow: 0 0 10px rgba(86, 204, 242, 0.6);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ee-brisbane-ping:hover .ee-ping-core {
+  transform: scale(1.5);
+  background: var(--aurora-emerald);
+}
+
+.ee-ping-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--telemetry-cyan);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+.ee-brisbane-ping.is-pinging .ee-ping-ring {
+  animation: radar-ping 1.4s ease-out 3;
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+
+.ee-brisbane-toast {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 140;
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--aurora-emerald);
+}
+
+/* #7 · Konami Code SpaceX Webcast Live Telemetry HUD */
+.ee-hud-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 22px;
+  max-width: calc(100vw - 32px);
+}
+
+.ee-hud-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ee-hud-k {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(205, 232, 255, 0.68);
+}
+
+.ee-hud-v {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ee-hud-accent {
+  color: var(--aurora-emerald);
+}
+
+.ee-hud-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ee-hud-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* #8 · CAD Blueprint / Onshape Wireframe X-Ray Mode */
+.ee-cad-badge {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 155;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: #7fe6ff;
+}
+
+body.cad-xray-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(86, 204, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 204, 242, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+body.cad-xray-mode .liquid-sheet,
+body.cad-xray-mode .liquid-pill {
+  background: rgba(4, 18, 38, 0.78) !important;
+  outline: 1px dashed rgba(86, 204, 242, 0.72);
+  outline-offset: 4px;
+  box-shadow: inset 0 0 0 1px rgba(86, 204, 242, 0.4) !important;
+}
+
+body.cad-xray-mode .section-inner {
+  outline: 1px dotted rgba(86, 204, 242, 0.32);
+  outline-offset: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .ee-hud-bar {
+    gap: 14px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    Reduced Motion Safety (Modern Web Guidance Mandatory Rule)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

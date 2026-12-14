@@ -1,0 +1,297 @@
+/* ==========================================================================
+   TAKEOFF — Aerospace Easter Eggs Suite (#2, #4, #5, #7, #8, #9, #10)
+   Zero visual clutter when inactive · Respects prefers-reduced-motion
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hudPill = document.getElementById('hud-pill');
+  const hudAltitude = document.getElementById('hud-altitude');
+  const layerAurora = document.getElementById('layer-aurora');
+
+  /* ------------------------------------------------------------------------
+     #9 · DevTools Console Engineer's Signature (F12)
+     ------------------------------------------------------------------------ */
+  console.log(
+    '%c        ▲\n       / \\\n      /   \\   TAKEOFF // OSCAR BECKETT\n     /  ●  \\  BEng (Hons.) Mechanical · Astrophysics Minor · QUT\n    /_______\\ 27.477° S · 153.028° E\n',
+    'color: #2ce6a5; font-family: monospace; font-size: 12px; font-weight: bold;'
+  );
+  console.log(
+    '%cHidden Flight Systems Detected:\n' +
+      '  • Press [B] or type "cad"       → CAD Blueprint X-Ray Mode\n' +
+      '  • Press [A] (or dbl-click ALT)  → Thermosphere Aurora Storm\n' +
+      '  • Click ALT pill in Troposphere → High-Altitude Contrail Flyby\n' +
+      '  • Konami Code (↑↑↓↓←→←→BA)      → SpaceX Live Telemetry HUD\n' +
+      '  • Click Brisbane on GEO Earth   → QUT Ground-Track Uplink Ping\n' +
+      '  • Click empty deep space        → Spawn Shooting Star',
+    'color: #9eb3cc; font-family: monospace; font-size: 11px; line-height: 1.6;'
+  );
+
+  function isTypingInField(target) {
+    if (!target) return false;
+    const tag = target.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+  }
+
+  /* ------------------------------------------------------------------------
+     #2 · Troposphere Secret Contrail Flyby (Click ALT pill in Troposphere)
+     ------------------------------------------------------------------------ */
+  const contrailLayer = document.getElementById('ee-contrail');
+  let contrailTimer = null;
+
+  function triggerContrail() {
+    if (!contrailLayer || prefersReducedMotion) return;
+    contrailLayer.classList.remove('is-active');
+    void contrailLayer.offsetWidth; // restart animation cleanly
+    contrailLayer.classList.add('is-active');
+    clearTimeout(contrailTimer);
+    contrailTimer = setTimeout(() => {
+      contrailLayer.classList.remove('is-active');
+    }, 5200);
+  }
+
+  /* ------------------------------------------------------------------------
+     #4 · Thermosphere Aurora Geomagnetic Storm (Dbl-click ALT or press A)
+     ------------------------------------------------------------------------ */
+  let stormTimer = null;
+
+  function triggerAuroraStorm() {
+    if (!layerAurora) return;
+    layerAurora.classList.remove('is-storm');
+    void layerAurora.offsetWidth;
+    layerAurora.classList.add('is-storm');
+
+    if (hudAltitude) {
+      hudAltitude.dataset.override = '1';
+      hudAltitude.textContent = 'KP 7.4 · STORM';
+    }
+
+    clearTimeout(stormTimer);
+    stormTimer = setTimeout(() => {
+      layerAurora.classList.remove('is-storm');
+      if (hudAltitude) {
+        delete hudAltitude.dataset.override;
+        window.dispatchEvent(new Event('scroll'));
+      }
+    }, 5500);
+  }
+
+  if (hudPill) {
+    hudPill.style.cursor = 'pointer';
+    hudPill.addEventListener('click', () => {
+      const { altKm = 0 } = window.__takeoffState || {};
+      if (altKm >= 4 && altKm <= 36) {
+        triggerContrail();
+      }
+    });
+
+    hudPill.addEventListener('dblclick', () => {
+      const { altKm = 0 } = window.__takeoffState || {};
+      if (altKm >= 55 && altKm <= 2500) {
+        triggerAuroraStorm();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     #5 · GEO Earth Brisbane / QUT Ground-Track Radar Ping
+     ------------------------------------------------------------------------ */
+  const brisbaneBtn = document.getElementById('ee-brisbane-ping');
+  const brisbaneToast = document.getElementById('ee-brisbane-toast');
+  let brisbaneTimer = null;
+
+  if (brisbaneBtn && brisbaneToast) {
+    brisbaneBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      brisbaneBtn.classList.remove('is-pinging');
+      void brisbaneBtn.offsetWidth;
+      brisbaneBtn.classList.add('is-pinging');
+      brisbaneToast.hidden = false;
+
+      clearTimeout(brisbaneTimer);
+      brisbaneTimer = setTimeout(() => {
+        brisbaneBtn.classList.remove('is-pinging');
+        brisbaneToast.hidden = true;
+      }, 4200);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     #7 · Konami Code (↑↑↓↓←→←→BA) → SpaceX Live Telemetry Overlay
+     ------------------------------------------------------------------------ */
+  const KONAMI = [
+    'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+    'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+    'b', 'a',
+  ];
+  let konamiIdx = 0;
+  let typedBuffer = '';
+
+  const telemBar = document.getElementById('ee-telemetry-hud');
+  const telemClose = document.getElementById('ee-telem-close');
+  const elVel = document.getElementById('ee-t-vel');
+  const elPres = document.getElementById('ee-t-pres');
+  const elTemp = document.getElementById('ee-t-temp');
+  const elStage = document.getElementById('ee-t-stage');
+
+  let telemActive = false;
+  let lastScrollY = window.scrollY;
+  let lastScrollT = performance.now();
+  let smoothSpeedPx = 0;
+  let telemRaf = null;
+
+  function computeAtmosphere(altKm) {
+    // Simplified ISA atmospheric pressure (kPa) & temperature (°C) curve
+    let pressure = 0;
+    if (altKm < 80) {
+      pressure = 101.325 * Math.exp(-altKm / 7.4);
+    }
+    let tempC = -270;
+    if (altKm <= 11) tempC = 15 - altKm * 6.5;
+    else if (altKm <= 20) tempC = -56.5;
+    else if (altKm <= 48) tempC = -56.5 + (altKm - 20) * 1.9;
+    else if (altKm <= 85) tempC = -3 - (altKm - 48) * 2.2;
+    else if (altKm <= 200) tempC = -85 + (altKm - 85) * 0.4;
+    else tempC = -270;
+
+    let stage = 'LAUNCHPAD';
+    if (altKm >= 300000) stage = 'LUNAR ORBIT';
+    else if (altKm >= 10000) stage = 'GEO · 35,786 KM';
+    else if (altKm >= 80) stage = 'THERMOSPHERE';
+    else if (altKm >= 32) stage = 'STRATOSPHERE';
+    else if (altKm >= 4) stage = 'TROPOSPHERE';
+
+    return { pressure, tempC, stage };
+  }
+
+  function updateTelemetryLoop() {
+    if (!telemActive) {
+      telemRaf = null;
+      return;
+    }
+    const now = performance.now();
+    const dt = Math.max(16, now - lastScrollT);
+    const dy = Math.abs(window.scrollY - lastScrollY);
+    const instPxPerSec = (dy / dt) * 1000;
+    smoothSpeedPx = smoothSpeedPx * 0.82 + instPxPerSec * 0.18;
+    lastScrollY = window.scrollY;
+    lastScrollT = now;
+
+    const { altKm = 0 } = window.__takeoffState || {};
+    const { pressure, tempC, stage } = computeAtmosphere(altKm);
+
+    if (elVel) {
+      if (altKm > 120) {
+        const kms = 7.66 + Math.min(3.5, smoothSpeedPx / 1800);
+        elVel.textContent = `${kms.toFixed(2)} km/s`;
+      } else {
+        const mach = Math.min(6.4, smoothSpeedPx / 520);
+        elVel.textContent = `MACH ${mach.toFixed(2)}`;
+      }
+    }
+    if (elPres) {
+      elPres.textContent = pressure >= 0.05 ? `${pressure.toFixed(1)} kPa` : '0.000 kPa · VAC';
+    }
+    if (elTemp) {
+      elTemp.textContent = `${tempC > 0 ? '+' : ''}${Math.round(tempC)} °C`;
+    }
+    if (elStage) {
+      elStage.textContent = stage;
+    }
+
+    telemRaf = window.requestAnimationFrame(updateTelemetryLoop);
+  }
+
+  function toggleTelemetryHud(force) {
+    if (!telemBar) return;
+    telemActive = typeof force === 'boolean' ? force : !telemActive;
+    telemBar.hidden = !telemActive;
+    if (telemActive && !telemRaf) {
+      lastScrollY = window.scrollY;
+      lastScrollT = performance.now();
+      telemRaf = window.requestAnimationFrame(updateTelemetryLoop);
+    }
+  }
+
+  telemClose?.addEventListener('click', () => toggleTelemetryHud(false));
+
+  /* ------------------------------------------------------------------------
+     #8 · CAD Blueprint / Onshape Wireframe X-Ray Mode (Press B or type "cad")
+     ------------------------------------------------------------------------ */
+  const cadBadge = document.getElementById('ee-cad-badge');
+  const cadExitBtn = document.getElementById('ee-cad-exit');
+
+  function toggleCadMode(force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('cad-xray-mode');
+    document.body.classList.toggle('cad-xray-mode', next);
+    if (cadBadge) cadBadge.hidden = !next;
+  }
+
+  cadExitBtn?.addEventListener('click', () => toggleCadMode(false));
+
+  /* ------------------------------------------------------------------------
+     Global Keyboard Listener (Konami, B / "cad", A for Aurora, Escape)
+     ------------------------------------------------------------------------ */
+  window.addEventListener('keydown', (e) => {
+    if (isTypingInField(e.target)) return;
+    if (document.querySelector('dialog[open]')) return;
+
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+
+    // Escape exits active Easter egg overlays
+    if (key === 'Escape') {
+      if (document.body.classList.contains('cad-xray-mode')) toggleCadMode(false);
+      if (telemActive) toggleTelemetryHud(false);
+      return;
+    }
+
+    // Konami Code check
+    if (key === KONAMI[konamiIdx]) {
+      konamiIdx += 1;
+      if (konamiIdx === KONAMI.length) {
+        konamiIdx = 0;
+        toggleTelemetryHud();
+        return;
+      }
+      // Don't trigger single-key B while completing the end of the Konami code
+      if (konamiIdx >= 8) return;
+    } else {
+      konamiIdx = key === KONAMI[0] ? 1 : 0;
+    }
+
+    // Single-key shortcuts (no Ctrl/Meta/Alt modifiers)
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (key === 'b') {
+      toggleCadMode();
+      return;
+    }
+
+    if (key === 'a') {
+      triggerAuroraStorm();
+      return;
+    }
+
+    if (key.length === 1 && /[a-z]/.test(key)) {
+      typedBuffer = (typedBuffer + key).slice(-6);
+      if (typedBuffer.endsWith('cad')) {
+        typedBuffer = '';
+        toggleCadMode();
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     #10 · Click Empty Deep Space to Spawn a Shooting Star
+     ------------------------------------------------------------------------ */
+  document.addEventListener('click', (e) => {
+    const { progress = 0 } = window.__takeoffState || {};
+    if (progress < 0.45) return;
+    if (e.target.closest('a, button, dialog, .liquid-sheet, .liquid-pill, .ee-hud-bar')) return;
+    if (typeof window.__spawnMeteor === 'function') {
+      window.__spawnMeteor(e.clientX, e.clientY);
+    }
+  });
+})();

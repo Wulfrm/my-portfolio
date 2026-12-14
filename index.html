@@ -130,6 +130,11 @@
       </div>
     </div>
 
+    <!-- Easter Egg #2: High-Altitude Troposphere Contrail Flyby -->
+    <div class="ee-contrail" id="ee-contrail" aria-hidden="true">
+      <div class="ee-contrail-beam"></div>
+    </div>
+
     <!-- Subtle Atmospheric Vignette for Text Legibility -->
     <div class="atmo-scrim" id="atmo-scrim"></div>
   </div>
@@ -292,6 +297,21 @@
          05 · 35,786 KM — TEMP / ENGINEERING EVENTS BLOG (Unified Liquid Glass Field Log)
          ================================================================ -->
     <section class="altitude-section section-temp" id="temp" data-altitude="35786" data-layer="TEMP · GEOSYNCHRONOUS ORBIT">
+      <!-- Easter Egg #5: Hidden Brisbane / QUT Ground-Track Radar Ping on GEO Earth -->
+      <button
+        type="button"
+        class="ee-brisbane-ping"
+        id="ee-brisbane-ping"
+        aria-label="Brisbane QUT Ground-Track Ping"
+        title="27.477° S, 153.028° E"
+      >
+        <span class="ee-ping-core"></span>
+        <span class="ee-ping-ring"></span>
+      </button>
+      <div class="ee-brisbane-toast liquid-pill" id="ee-brisbane-toast" hidden>
+        QUT GARDENS POINT · 27.477° S 153.028° E · UPLINK LOCKED
+      </div>
+
       <div class="section-inner">
         <div class="section-header">
           <p class="eyebrow eyebrow-aurora">ALT 35,786 KM · GEOSYNCHRONOUS ORBIT · FIELD LOG</p>
@@ -383,6 +403,34 @@
     </div>
   </dialog>
 
+  <!-- Easter Egg #7: Konami Code SpaceX Webcast Live Telemetry HUD -->
+  <div class="ee-hud-bar liquid-pill" id="ee-telemetry-hud" hidden aria-live="off">
+    <div class="ee-hud-metric">
+      <span class="ee-hud-k">VELOCITY</span>
+      <span class="ee-hud-v" id="ee-t-vel">MACH 0.00</span>
+    </div>
+    <div class="ee-hud-metric">
+      <span class="ee-hud-k">PRESSURE</span>
+      <span class="ee-hud-v" id="ee-t-pres">101.3 kPa</span>
+    </div>
+    <div class="ee-hud-metric">
+      <span class="ee-hud-k">EXT TEMP</span>
+      <span class="ee-hud-v" id="ee-t-temp">+15 °C</span>
+    </div>
+    <div class="ee-hud-metric">
+      <span class="ee-hud-k">STAGE</span>
+      <span class="ee-hud-v ee-hud-accent" id="ee-t-stage">LAUNCHPAD</span>
+    </div>
+    <button type="button" class="ee-hud-close" id="ee-telem-close" aria-label="Close telemetry HUD">✕</button>
+  </div>
+
+  <!-- Easter Egg #8: CAD Blueprint Wireframe Mode Indicator -->
+  <div class="ee-cad-badge liquid-pill" id="ee-cad-badge" hidden>
+    <span>CAD X-RAY // SCALE 1:1 · ONSHAPE GRID</span>
+    <button type="button" class="ee-hud-close" id="ee-cad-exit" aria-label="Exit CAD Blueprint mode">✕</button>
+  </div>
+
   <script src="app.js" defer></script>
+  <script src="easter-eggs.js" defer></script>
 </body>
 </html>

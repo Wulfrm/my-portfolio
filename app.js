@@ -73,7 +73,8 @@
 
     const altKm = computeAltitudeKm(progress);
     const formattedAlt = formatAltitude(altKm);
-    if (hudAltitude) hudAltitude.textContent = formattedAlt;
+    window.__takeoffState = { progress, altKm };
+    if (hudAltitude && !hudAltitude.dataset.override) hudAltitude.textContent = formattedAlt;
 
     // Fallback fade for "Initiate Ascent" cue when CSS scroll-timeline is unsupported
     if (!supportsScrollTimeline && ascentCue) {
@@ -210,6 +211,28 @@
     let animId = null;
     let isSkipped = false;
     let stars = [];
+    let meteors = [];
+    let nextAutoMeteorAt = performance.now() + 26000;
+
+    function spawnMeteor(startX, startY) {
+      if (prefersReducedMotion) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const x = typeof startX === 'number' ? startX : w * (0.18 + Math.random() * 0.65);
+      const y = typeof startY === 'number' ? startY : h * (0.08 + Math.random() * 0.42);
+      const angle = (22 + Math.random() * 24) * (Math.PI / 180);
+      const speed = 13 + Math.random() * 7;
+      meteors.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 95 + Math.random() * 85,
+        life: 0,
+        maxLife: 42 + Math.random() * 22,
+      });
+    }
+    window.__spawnMeteor = spawnMeteor;
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -245,6 +268,43 @@
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // Easter Egg #10: Periodic & on-demand deep-space shooting stars
+      if (!prefersReducedMotion) {
+        const state = window.__takeoffState || { progress: 0 };
+        if (state.progress > 0.48 && time > nextAutoMeteorAt) {
+          spawnMeteor();
+          nextAutoMeteorAt = time + 24000 + Math.random() * 14000;
+        }
+
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life += 1;
+          const t = m.life / m.maxLife;
+          const alpha = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+          const mag = Math.hypot(m.vx, m.vy) || 1;
+          const tailX = m.x - (m.vx / mag) * m.len;
+          const tailY = m.y - (m.vy / mag) * m.len;
+
+          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.95).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(145, 228, 255, ${(alpha * 0.55).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(145, 228, 255, 0)');
+
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          if (m.life >= m.maxLife) meteors.splice(i, 1);
+        }
       }
       ctx.globalAlpha = 1;
     }
