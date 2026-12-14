@@ -114,6 +114,15 @@
     brisbaneRaf = false;
     if (!brisbaneBtn || !layerGeo || !geoImg) return;
 
+    const p = window.__takeoffState?.progress || 0;
+    if (p < 0.66 || p > 0.98) {
+      if (brisbaneBtn.style.opacity !== '0') {
+        brisbaneBtn.style.opacity = '0';
+        brisbaneBtn.style.pointerEvents = 'none';
+      }
+      return;
+    }
+
     const geoOp = parseFloat(window.getComputedStyle(layerGeo).opacity) || 0;
     if (geoOp < 0.08) {
       brisbaneBtn.style.opacity = '0';

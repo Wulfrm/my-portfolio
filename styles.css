@@ -2021,9 +2021,42 @@ body.cad-xray-mode .section-inner {
     letter-spacing: 0.18em;
   }
 
+  /* Mobile GPU Performance: lighter backdrop blur & single wind sheen (desktop untouched) */
+  .liquid-pill {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .meadow-wind-sheen-2 {
+    display: none;
+  }
+
   /* 02 · Profile Liquid Glass Sheet */
   .liquid-sheet {
     border-radius: 24px;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+      inset 1px 1.5px 3px var(--lg-caustic-top),
+      inset 0 0 14px var(--lg-caustic-halo),
+      inset -1px -1.5px 6px var(--lg-spill),
+      0 14px 32px -8px rgba(2, 8, 24, 0.3);
+  }
+
+  .liquid-sheet-daylight {
+    --lg-tint: rgba(11, 42, 79, 0.3);
+  }
+
+  .liquid-sheet-stratosphere {
+    --lg-tint: rgba(7, 24, 54, 0.5);
+  }
+
+  .liquid-sheet-thermosphere {
+    --lg-tint: rgba(5, 12, 23, 0.58);
+  }
+
+  .liquid-sheet-geo {
+    --lg-tint: rgba(4, 10, 20, 0.6);
   }
 
   .profile-sheet {

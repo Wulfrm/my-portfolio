@@ -234,15 +234,19 @@
     }
     window.__spawnMeteor = spawnMeteor;
 
+    const isMobilePerf = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
+    let lastStarDraw = 0;
+
     function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isMobilePerf ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
       const h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(220, Math.floor((w * h) / 7000));
+      const maxStars = isMobilePerf ? 85 : 220;
+      const count = Math.min(maxStars, Math.floor((w * h) / (isMobilePerf ? 4200 : 7000)));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -271,7 +275,7 @@
       }
 
       // Easter Egg #10: Periodic & on-demand deep-space shooting stars
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const state = window.__takeoffState || { progress: 0 };
         if (state.progress > 0.48 && time > nextAutoMeteorAt) {
           spawnMeteor();
@@ -314,7 +318,14 @@
         animId = null;
         return;
       }
-      drawFrame(time);
+      const p = window.__takeoffState?.progress || 0;
+      if (p >= 0.36) {
+        const minInterval = isMobilePerf && meteors.length === 0 ? 40 : 0;
+        if (time - lastStarDraw >= minInterval) {
+          lastStarDraw = time;
+          drawFrame(time);
+        }
+      }
       animId = window.requestAnimationFrame(loop);
     }
 
@@ -359,10 +370,12 @@
          Distorts cloud UVs smoothly in place with zero image-edge translation,
          eliminating any possible border seams on any viewport aspect ratio.
      ------------------------------------------------------------------------ */
-  function mountCloudShader(canvasId, imgId, { amp = 0.011, speed = 0.32, freq = 3.2 } = {}) {
+  function mountCloudShader(canvasId, imgId, { amp = 0.011, speed = 0.32, freq = 3.2, minP = 0.05, maxP = 0.65 } = {}) {
     const glCanvas = document.getElementById(canvasId);
     const imgEl = document.getElementById(imgId);
     if (!glCanvas || !imgEl || prefersReducedMotion) return;
+
+    const isMobilePerf = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
 
     const gl = glCanvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
     if (!gl) return;
@@ -503,22 +516,28 @@
     function resize() {
       const rect = glCanvas.parentElement?.getBoundingClientRect();
       if (!rect || rect.width === 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = isMobilePerf ? 0.7 : Math.min(window.devicePixelRatio || 1, 1.5);
       glCanvas.width = Math.floor(rect.width * dpr);
       glCanvas.height = Math.floor(rect.height * dpr);
       gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
     }
 
+    let lastCloudDraw = 0;
+
     function tick(now) {
       if (!ready || document.hidden) {
         rafId = null;
         return;
       }
-      const parentOp = parseFloat(getComputedStyle(glCanvas.parentElement).opacity || '0');
-      if (parentOp > 0.01) {
-        gl.uniform1f(uTime, ((now - startMs) * 0.001) * speed);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const p = window.__takeoffState?.progress || 0;
+      if (p >= minP && p <= maxP) {
+        const minInterval = isMobilePerf ? 42 : 0;
+        if (now - lastCloudDraw >= minInterval) {
+          lastCloudDraw = now;
+          gl.uniform1f(uTime, ((now - startMs) * 0.001) * speed);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
       }
       rafId = window.requestAnimationFrame(tick);
     }
@@ -543,8 +562,8 @@
     else imgEl.addEventListener('load', uploadTexture, { once: true });
   }
 
-  mountCloudShader('shader-troposphere', 'img-troposphere', { amp: 0.014, speed: 0.34, freq: 3.4 });
-  mountCloudShader('shader-stratosphere', 'img-stratosphere', { amp: 0.009, speed: 0.24, freq: 2.6 });
+  mountCloudShader('shader-troposphere', 'img-troposphere', { amp: 0.014, speed: 0.34, freq: 3.4, minP: 0.07, maxP: 0.42 });
+  mountCloudShader('shader-stratosphere', 'img-stratosphere', { amp: 0.009, speed: 0.24, freq: 2.6, minP: 0.26, maxP: 0.62 });
 
   /* ------------------------------------------------------------------------
      5. Dynamic Content Hydration from /api/content (or data/content.json)
@@ -1043,7 +1062,7 @@
         Tracks the cursor continuously across the viewport; only illuminates
         a capsule when the cursor is close enough for its glow radius to reach.
      ------------------------------------------------------------------------ */
-  if (!prefersReducedMotion) {
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const glassSurfaces = Array.from(document.querySelectorAll('.liquid-sheet, .liquid-pill'));
     const PROXIMITY_PAD = 240;
     let pointerX = -9999;
