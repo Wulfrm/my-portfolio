@@ -11,6 +11,7 @@
     highContrast: 'a11y-high-contrast',
     reduceMotion: 'a11y-reduced-motion',
     largeText: 'a11y-large-text',
+    dyslexicFont: 'a11y-dyslexic-font',
     readableSpacing: 'a11y-readable-spacing',
     underlineLinks: 'a11y-underline-links',
     solidSurfaces: 'a11y-solid-surfaces',
@@ -20,6 +21,7 @@
     highContrast: 'High Contrast',
     reduceMotion: 'Reduce Motion',
     largeText: 'Larger Text',
+    dyslexicFont: 'Dyslexia-Friendly Font',
     readableSpacing: 'Readable Spacing',
     underlineLinks: 'Underline Links',
     solidSurfaces: 'Reduce Transparency',
@@ -38,6 +40,7 @@
     highContrast: false,
     reduceMotion: false,
     largeText: false,
+    dyslexicFont: false,
     readableSpacing: false,
     underlineLinks: false,
     solidSurfaces: false,
@@ -79,6 +82,15 @@
     }
   }
 
+  function ensureDyslexicFontLoaded() {
+    if (document.getElementById('opendyslexic-font')) return;
+    const link = document.createElement('link');
+    link.id = 'opendyslexic-font';
+    link.rel = 'stylesheet';
+    link.href = 'https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.min.css';
+    document.head.appendChild(link);
+  }
+
   function applyPrefs() {
     let activeCount = 0;
     for (const [key, cls] of Object.entries(CLASS_MAP)) {
@@ -86,6 +98,8 @@
       root.classList.toggle(cls, on);
       if (on) activeCount += 1;
     }
+
+    if (prefs.dyslexicFont) ensureDyslexicFontLoaded();
 
     switches.forEach((btn) => {
       const key = btn.dataset.a11yPref;

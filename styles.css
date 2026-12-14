@@ -2566,9 +2566,26 @@ html.a11y-large-text {
   font-size: 118%;
 }
 
+/* 3b. Dyslexia-Friendly Font (OpenDyslexic — lazy-loaded on demand) */
+html.a11y-dyslexic-font,
+html.a11y-dyslexic-font body,
+html.a11y-dyslexic-font h1,
+html.a11y-dyslexic-font h2,
+html.a11y-dyslexic-font h3,
+html.a11y-dyslexic-font h4,
+html.a11y-dyslexic-font p,
+html.a11y-dyslexic-font a,
+html.a11y-dyslexic-font button,
+html.a11y-dyslexic-font span,
+html.a11y-dyslexic-font dt,
+html.a11y-dyslexic-font dd,
+html.a11y-dyslexic-font li {
+  font-family: "OpenDyslexicRegular", "OpenDyslexic", "Comic Sans MS", sans-serif !important;
+  letter-spacing: 0.02em;
+}
+
 /* 4. Readable Spacing Mode */
 html.a11y-readable-spacing body {
-  font-family: var(--font-sans) !important;
   letter-spacing: 0.04em;
   word-spacing: 0.12em;
   line-height: 1.72;
