@@ -429,8 +429,8 @@ body {
 }
 
 .gc-brand-logo {
-  width: 20px;
-  height: 20px;
+  height: 18px;
+  width: auto;
   display: block;
   flex-shrink: 0;
 }

@@ -1,43 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
-  <defs>
-    <linearGradient id="trajDark" x1="96" y1="416" x2="416" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#56ccf2"/>
-      <stop offset="55%" stop-color="#f4f7fb"/>
-      <stop offset="100%" stop-color="#2ce6a5"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Planetary Orbital Ring -->
-  <path
-    d="M 412 210 A 164 164 0 1 1 302 100"
-    stroke="#f4f7fb"
-    stroke-width="28"
-    stroke-linecap="round"
-  />
-
-  <!-- Inner Atmospheric Limb -->
-  <path
-    d="M 154 348 A 132 132 0 0 0 348 348"
-    stroke="#56ccf2"
-    stroke-opacity="0.5"
-    stroke-width="10"
-    stroke-linecap="round"
-  />
-
-  <!-- Takeoff Trajectory Vector -->
-  <path
-    d="M 98 412 C 184 364 276 268 380 132"
-    stroke="url(#trajDark)"
-    stroke-width="30"
-    stroke-linecap="round"
-  />
-
-  <!-- Delta Escape Tip -->
-  <path
-    d="M 326 122 L 398 112 L 384 184"
-    stroke="#2ce6a5"
-    stroke-width="24"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 114" fill="none" role="img" aria-label="Portfolio Logo - Dark">
+  <g fill="#FFFFFF">
+    <path d="M 4,35.56 A 1.8 1.8 0 0 1 6.53,33.92 L 14.13,37.28 A 1.8 1.8 0 0 1 15.2,38.93 L 15.2,69.7 A 2 2 0 0 0 17.64,71.65 L 27.8,69.35 A 1.8 1.8 0 0 1 30,71.11 L 30,78.9 A 1.8 1.8 0 0 1 28.6,80.66 L 6.93,85.55 A 2.4 2.4 0 0 1 4,83.21 Z"/>
+    <path d="M 46,66.69 A 1.8 1.8 0 0 1 47.4,64.93 L 71.36,59.53 A 2 2 0 0 1 72.61,59.65 L 85.88,65.51 A 1.2 1.2 0 0 1 85.66,67.78 L 48.2,76.23 A 1.8 1.8 0 0 1 46,74.48 Z"/>
+    <path d="M 170,47.31 A 1.8 1.8 0 0 1 168.6,49.07 L 144.64,54.47 A 2 2 0 0 1 143.39,54.35 L 130.12,48.49 A 1.2 1.2 0 0 1 130.34,46.22 L 167.8,37.77 A 1.8 1.8 0 0 1 170,39.52 Z"/>
+    <path d="M 212,78.44 A 1.8 1.8 0 0 1 209.47,80.08 L 201.87,76.72 A 1.8 1.8 0 0 1 200.8,75.07 L 200.8,44.3 A 2 2 0 0 0 198.36,42.35 L 188.2,44.65 A 1.8 1.8 0 0 1 186,42.89 L 186,35.1 A 1.8 1.8 0 0 1 187.4,33.34 L 209.07,28.45 A 2.4 2.4 0 0 1 212,30.79 Z"/>
+    <path d="M 4,7.27 A 2 2 0 0 1 6.81,5.44 L 210.81,95.67 A 2 2 0 0 1 212,97.5 L 212,106.73 A 2 2 0 0 1 209.19,108.56 L 5.19,18.33 A 2 2 0 0 1 4,16.5 Z"/>
+  </g>
 </svg>
