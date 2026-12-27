@@ -46,32 +46,7 @@
       "cycleSeconds": 6,
       "transitionMs": 450,
       "autoCycle": true,
-      "items": [
-        {
-          "id": "hl-my5szgkl",
-          "type": "image",
-          "src": "/assets/uploads/my5t04wj-gato-dunking.png",
-          "title": "Test Image",
-          "caption": "Test Caption",
-          "durationOverrideSec": null,
-          "fit": "cover",
-          "cropX": 89.2,
-          "cropY": 21.4,
-          "cropZoom": 1
-        },
-        {
-          "id": "hl-my6ch3xx",
-          "type": "image",
-          "src": "assets/images/clouds-troposphere.jpg",
-          "title": "New Project Image",
-          "caption": "Project snapshot",
-          "durationOverrideSec": null,
-          "fit": "cover",
-          "cropX": 50,
-          "cropY": 50,
-          "cropZoom": 1
-        }
-      ]
+      "items": []
     }
   },
   "profile": {
