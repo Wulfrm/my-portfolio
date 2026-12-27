@@ -510,6 +510,7 @@
     slides.forEach((slide, idx) => {
       const active = idx === currentIndex;
       slide.classList.toggle('is-active', active);
+      if (!active) slide.classList.remove('is-full-preview');
       slide.setAttribute('aria-hidden', String(!active));
     });
 
@@ -675,14 +676,38 @@
         mv.addEventListener('pointercancel', () => { isDraggingModel = false; });
         slide.appendChild(mv);
       } else {
-        const img = document.createElement('img');
-        img.className = 'hl-media-img';
-        img.src = src || 'assets/images/clouds-troposphere.jpg';
-        img.alt = item.title || 'Project highlight image';
-        img.loading = 'eager';
-        img.decoding = 'async';
-        img.style.objectFit = item.fit === 'contain' ? 'contain' : 'cover';
-        slide.appendChild(img);
+        slide.classList.add('hl-slide-image');
+        const cropX = clamp(item.cropX, 0, 100, 50);
+        const cropY = clamp(item.cropY, 0, 100, 50);
+        const cropZoom = clamp(item.cropZoom, 1, 3, 1);
+        slide.style.setProperty('--crop-x', `${cropX}%`);
+        slide.style.setProperty('--crop-y', `${cropY}%`);
+        slide.style.setProperty('--crop-zoom', String(cropZoom));
+
+        const imgSrc = src || 'assets/images/clouds-troposphere.jpg';
+
+        const croppedImg = document.createElement('img');
+        croppedImg.className = 'hl-media-img hl-media-cropped';
+        croppedImg.src = imgSrc;
+        croppedImg.alt = item.title || 'Project highlight image';
+        croppedImg.loading = 'eager';
+        croppedImg.decoding = 'async';
+
+        const fullImg = document.createElement('img');
+        fullImg.className = 'hl-media-img hl-media-full';
+        fullImg.src = imgSrc;
+        fullImg.alt = '';
+        fullImg.setAttribute('aria-hidden', 'true');
+        fullImg.loading = 'eager';
+        fullImg.decoding = 'async';
+
+        slide.appendChild(croppedImg);
+        slide.appendChild(fullImg);
+
+        // Tap-to-toggle full image on touch devices where hover isn't persistent
+        slide.addEventListener('click', () => {
+          slide.classList.toggle('is-full-preview');
+        });
       }
 
       stageEl.appendChild(slide);

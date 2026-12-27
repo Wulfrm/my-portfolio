@@ -1046,6 +1046,57 @@ main {
   object-fit: cover;
 }
 
+.hl-slide-image {
+  cursor: zoom-in;
+}
+
+.hl-media-cropped {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform: scale(var(--crop-zoom, 1));
+  transition: filter 260ms ease;
+}
+
+.hl-media-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 6px;
+  background: rgba(4, 14, 28, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .hl-slide-image:hover .hl-media-full {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hl-slide-image.is-full-preview .hl-media-full {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.a11y-high-contrast .hl-media-full,
+html.a11y-solid-surfaces .hl-media-full {
+  background: #050a14;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .hl-bottom {
   display: flex;
   align-items: flex-end;

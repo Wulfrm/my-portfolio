@@ -564,13 +564,28 @@
     paramHead.appendChild(toggleRow);
     paramCard.appendChild(paramHead);
 
+    // Keep crop preview aspect ratios synchronized with live stage dimensions
+    function syncAdminStageRatios() {
+      const stageW = Math.max(180, (Number(hl.widthPx) || 460) - 32);
+      const stageH = Math.max(110, (Number(hl.heightPx) || 320) - 112);
+      editorStage.querySelectorAll('.crop-preview-frame').forEach((frame) => {
+        frame.style.aspectRatio = `${stageW} / ${stageH}`;
+      });
+    }
+
     const pGrid = el('div', 'field-grid');
     pGrid.appendChild(makeField('Header Label', hl.label ?? 'HIGHLIGHTS', (v) => { hl.label = v; }, { span2: true }));
     pGrid.appendChild(
-      makeRangeField('Container Width', Number(hl.widthPx) || 460, { min: 280, max: 640, step: 10, unit: 'px' }, (v) => { hl.widthPx = v; })
+      makeRangeField('Container Width', Number(hl.widthPx) || 460, { min: 280, max: 640, step: 10, unit: 'px' }, (v) => {
+        hl.widthPx = v;
+        syncAdminStageRatios();
+      })
     );
     pGrid.appendChild(
-      makeRangeField('Container Height', Number(hl.heightPx) || 320, { min: 220, max: 480, step: 10, unit: 'px' }, (v) => { hl.heightPx = v; })
+      makeRangeField('Container Height', Number(hl.heightPx) || 320, { min: 220, max: 480, step: 10, unit: 'px' }, (v) => {
+        hl.heightPx = v;
+        syncAdminStageRatios();
+      })
     );
     pGrid.appendChild(
       makeRangeField('Default Cycle Speed', Number(hl.cycleSeconds) || 6, { min: 2, max: 30, step: 0.5, unit: 's' }, (v) => { hl.cycleSeconds = v; })
@@ -614,6 +629,9 @@
         caption: 'Project snapshot',
         durationOverrideSec: null,
         fit: 'cover',
+        cropX: 50,
+        cropY: 50,
+        cropZoom: 1,
       });
       markDirty();
       renderSector();
@@ -712,12 +730,17 @@
       const srcWrap = el('div', 'field span-2');
       srcWrap.appendChild(el('label', '', 'Asset Source (URL, repo path, or preset:payload / nozzle / airframe)'));
       const srcRow = el('div', 'upload-row');
+      let cropPreviewImg = null;
+      let cropPreviewFull = null;
+
       const srcInput = document.createElement('input');
       srcInput.type = 'text';
       srcInput.value = item.src || '';
       srcInput.placeholder = item.type === 'model' ? 'preset:payload or /assets/uploads/model.glb' : '/assets/uploads/photo.jpg';
       srcInput.addEventListener('input', () => {
         item.src = srcInput.value.trim();
+        if (cropPreviewImg) cropPreviewImg.src = item.src || 'assets/images/clouds-troposphere.jpg';
+        if (cropPreviewFull) cropPreviewFull.src = item.src || 'assets/images/clouds-troposphere.jpg';
         markDirty();
       });
 
@@ -792,17 +815,156 @@
       fg.appendChild(makeField('Caption', item.caption || '', (v) => { item.caption = v; }));
 
       if (item.type === 'image') {
-        fg.appendChild(
-          makeSelectField(
-            'Image Fit',
-            item.fit === 'contain' ? 'contain' : 'cover',
-            [
-              ['cover', 'Cover (fill frame)'],
-              ['contain', 'Contain (show entire image)'],
-            ],
-            (v) => { item.fit = v; }
-          )
-        );
+        if (!Number.isFinite(Number(item.cropX))) item.cropX = 50;
+        if (!Number.isFinite(Number(item.cropY))) item.cropY = 50;
+        if (!Number.isFinite(Number(item.cropZoom)) || Number(item.cropZoom) < 1) item.cropZoom = 1;
+
+        const cropEditor = el('div', 'crop-editor span-2');
+
+        const cropHead = el('div', 'crop-preview-head');
+        cropHead.appendChild(el('label', '', 'Crop Preview (Drag to pan · Matches live stage ratio)'));
+        const cropActions = el('div', 'card-actions');
+
+        const hoverToggleBtn = el('button', 'preset-chip', 'Preview Hover');
+        hoverToggleBtn.type = 'button';
+
+        const resetCropBtn = el('button', 'preset-chip', 'Reset Crop');
+        resetCropBtn.type = 'button';
+
+        cropActions.appendChild(hoverToggleBtn);
+        cropActions.appendChild(resetCropBtn);
+        cropHead.appendChild(cropActions);
+        cropEditor.appendChild(cropHead);
+
+        const frame = el('div', 'crop-preview-frame');
+        const stageW = Math.max(180, (Number(hl.widthPx) || 460) - 32);
+        const stageH = Math.max(110, (Number(hl.heightPx) || 320) - 112);
+        frame.style.aspectRatio = `${stageW} / ${stageH}`;
+
+        const imgUrl = item.src || 'assets/images/clouds-troposphere.jpg';
+        cropPreviewImg = document.createElement('img');
+        cropPreviewImg.className = 'crop-preview-img';
+        cropPreviewImg.src = imgUrl;
+        cropPreviewImg.alt = 'Crop preview';
+        cropPreviewImg.draggable = false;
+
+        cropPreviewFull = document.createElement('img');
+        cropPreviewFull.className = 'crop-preview-full';
+        cropPreviewFull.src = imgUrl;
+        cropPreviewFull.alt = '';
+        cropPreviewFull.setAttribute('aria-hidden', 'true');
+        cropPreviewFull.draggable = false;
+
+        const thirdsGrid = el('div', 'crop-thirds-grid');
+        thirdsGrid.setAttribute('aria-hidden', 'true');
+        thirdsGrid.appendChild(el('span', 'thirds-v thirds-v1'));
+        thirdsGrid.appendChild(el('span', 'thirds-v thirds-v2'));
+        thirdsGrid.appendChild(el('span', 'thirds-h thirds-h1'));
+        thirdsGrid.appendChild(el('span', 'thirds-h thirds-h2'));
+        thirdsGrid.appendChild(el('span', 'thirds-pt thirds-pt-1'));
+        thirdsGrid.appendChild(el('span', 'thirds-pt thirds-pt-2'));
+        thirdsGrid.appendChild(el('span', 'thirds-pt thirds-pt-3'));
+        thirdsGrid.appendChild(el('span', 'thirds-pt thirds-pt-4'));
+
+        frame.appendChild(cropPreviewImg);
+        frame.appendChild(cropPreviewFull);
+        frame.appendChild(thirdsGrid);
+        cropEditor.appendChild(frame);
+
+        function applyCropVisuals() {
+          const cx = Math.min(100, Math.max(0, Number(item.cropX) || 0));
+          const cy = Math.min(100, Math.max(0, Number(item.cropY) || 0));
+          const cz = Math.min(3, Math.max(1, Number(item.cropZoom) || 1));
+          cropPreviewImg.style.objectPosition = `${cx}% ${cy}%`;
+          cropPreviewImg.style.transformOrigin = `${cx}% ${cy}%`;
+          cropPreviewImg.style.transform = `scale(${cz})`;
+        }
+
+        const ctrlGrid = el('div', 'crop-controls-grid');
+        const xField = makeRangeField('Position X', Math.round(item.cropX), { min: 0, max: 100, step: 1, unit: '%' }, (v) => {
+          item.cropX = v;
+          applyCropVisuals();
+        });
+        const yField = makeRangeField('Position Y', Math.round(item.cropY), { min: 0, max: 100, step: 1, unit: '%' }, (v) => {
+          item.cropY = v;
+          applyCropVisuals();
+        });
+        const zField = makeRangeField('Zoom', Number(Number(item.cropZoom).toFixed(2)), { min: 1, max: 3, step: 0.05, unit: '×' }, (v) => {
+          item.cropZoom = v;
+          applyCropVisuals();
+        });
+        ctrlGrid.appendChild(xField);
+        ctrlGrid.appendChild(yField);
+        ctrlGrid.appendChild(zField);
+        cropEditor.appendChild(ctrlGrid);
+
+        function syncFieldControl(fieldEl, val, unit) {
+          const slider = fieldEl.querySelector('input[type="range"]');
+          const num = fieldEl.querySelector('input[type="number"]');
+          const badge = fieldEl.querySelector('.range-val');
+          if (slider) slider.value = String(val);
+          if (num) num.value = String(val);
+          if (badge) badge.textContent = `${val}${unit}`;
+        }
+
+        hoverToggleBtn.addEventListener('click', () => {
+          const isHover = frame.classList.toggle('is-hover-preview');
+          hoverToggleBtn.classList.toggle('is-active', isHover);
+          hoverToggleBtn.textContent = isHover ? 'Hide Hover' : 'Preview Hover';
+        });
+
+        resetCropBtn.addEventListener('click', () => {
+          item.cropX = 50;
+          item.cropY = 50;
+          item.cropZoom = 1;
+          syncFieldControl(xField, 50, '%');
+          syncFieldControl(yField, 50, '%');
+          syncFieldControl(zField, 1, '×');
+          applyCropVisuals();
+          markDirty();
+        });
+
+        // Direct drag-to-pan on preview frame
+        let draggingCrop = false;
+        let lastPx = 0;
+        let lastPy = 0;
+
+        frame.addEventListener('pointerdown', (e) => {
+          if (frame.classList.contains('is-hover-preview')) return;
+          draggingCrop = true;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          frame.classList.add('is-dragging');
+          frame.setPointerCapture?.(e.pointerId);
+        });
+
+        frame.addEventListener('pointermove', (e) => {
+          if (!draggingCrop) return;
+          const rect = frame.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dx = e.clientX - lastPx;
+          const dy = e.clientY - lastPy;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          const z = Math.max(1, Number(item.cropZoom) || 1);
+          item.cropX = Math.min(100, Math.max(0, Math.round(((Number(item.cropX) || 50) - (dx / rect.width) * (100 / z)) * 10) / 10));
+          item.cropY = Math.min(100, Math.max(0, Math.round(((Number(item.cropY) || 50) - (dy / rect.height) * (100 / z)) * 10) / 10));
+          syncFieldControl(xField, Math.round(item.cropX), '%');
+          syncFieldControl(yField, Math.round(item.cropY), '%');
+          applyCropVisuals();
+          markDirty();
+        });
+
+        const endCropDrag = () => {
+          if (!draggingCrop) return;
+          draggingCrop = false;
+          frame.classList.remove('is-dragging');
+        };
+        frame.addEventListener('pointerup', endCropDrag);
+        frame.addEventListener('pointercancel', endCropDrag);
+
+        applyCropVisuals();
+        fg.appendChild(cropEditor);
       }
 
       row.appendChild(fg);
