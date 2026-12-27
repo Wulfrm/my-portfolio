@@ -58,6 +58,18 @@
           "cropX": 89.2,
           "cropY": 21.4,
           "cropZoom": 1
+        },
+        {
+          "id": "hl-my6ch3xx",
+          "type": "image",
+          "src": "assets/images/clouds-troposphere.jpg",
+          "title": "New Project Image",
+          "caption": "Project snapshot",
+          "durationOverrideSec": null,
+          "fit": "cover",
+          "cropX": 50,
+          "cropY": 50,
+          "cropZoom": 1
         }
       ]
     }
