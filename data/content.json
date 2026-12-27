@@ -54,7 +54,10 @@
           "title": "Test Image",
           "caption": "Test Caption",
           "durationOverrideSec": null,
-          "fit": "cover"
+          "fit": "cover",
+          "cropX": 89.2,
+          "cropY": 21.4,
+          "cropZoom": 1
         }
       ]
     }
