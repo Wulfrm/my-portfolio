@@ -37,7 +37,45 @@
         "value": "READY FOR LIFTOFF",
         "accent": true
       }
-    ]
+    ],
+    "highlights": {
+      "enabled": true,
+      "label": "HIGHLIGHTS",
+      "widthPx": 460,
+      "heightPx": 320,
+      "cycleSeconds": 6,
+      "transitionMs": 450,
+      "autoCycle": true,
+      "items": [
+        {
+          "id": "hl-payload",
+          "type": "model",
+          "src": "preset:payload",
+          "title": "Project Ninox — Payload Bay",
+          "caption": "Interactive 3D CAD concept · Drag to orbit",
+          "durationOverrideSec": 9,
+          "fit": "contain"
+        },
+        {
+          "id": "hl-nozzle",
+          "type": "model",
+          "src": "preset:nozzle",
+          "title": "De Laval Bell Nozzle",
+          "caption": "Supersonic expansion contour · Drag to orbit",
+          "durationOverrideSec": null,
+          "fit": "contain"
+        },
+        {
+          "id": "hl-airframe",
+          "type": "model",
+          "src": "preset:airframe",
+          "title": "Dual-Deploy Airframe",
+          "caption": "Fin-can & coupler study · Drag to orbit",
+          "durationOverrideSec": null,
+          "fit": "contain"
+        }
+      ]
+    }
   },
   "profile": {
     "eyebrow": "ALT 12.4 KM · TROPOSPHERE · BREAKING THE CLOUD DECK",

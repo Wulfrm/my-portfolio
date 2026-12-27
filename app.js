@@ -672,6 +672,8 @@
 
       const cueLabel = document.querySelector('.ascent-cue-label');
       if (cueLabel && h.primaryCta) cueLabel.textContent = h.primaryCta;
+
+      window.__mountHeroHighlights?.(h.highlights);
     }
 
     // 02 · Profile

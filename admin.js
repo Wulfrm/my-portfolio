@@ -398,8 +398,144 @@
   }
 
   /* 01 · HERO */
+  function ensureHeroHighlights(h) {
+    if (!h.highlights || typeof h.highlights !== 'object') {
+      h.highlights = {
+        enabled: true,
+        label: 'HIGHLIGHTS',
+        widthPx: 460,
+        heightPx: 320,
+        cycleSeconds: 6,
+        transitionMs: 450,
+        autoCycle: true,
+        items: [
+          {
+            id: 'hl-payload',
+            type: 'model',
+            src: 'preset:payload',
+            title: 'Project Ninox — Payload Bay',
+            caption: 'Interactive 3D CAD concept · Drag to orbit',
+            durationOverrideSec: 9,
+            fit: 'contain',
+          },
+          {
+            id: 'hl-nozzle',
+            type: 'model',
+            src: 'preset:nozzle',
+            title: 'De Laval Bell Nozzle',
+            caption: 'Supersonic expansion contour · Drag to orbit',
+            durationOverrideSec: null,
+            fit: 'contain',
+          },
+          {
+            id: 'hl-airframe',
+            type: 'model',
+            src: 'preset:airframe',
+            title: 'Dual-Deploy Airframe',
+            caption: 'Fin-can & coupler study · Drag to orbit',
+            durationOverrideSec: null,
+            fit: 'contain',
+          },
+        ],
+      };
+    }
+    if (!Array.isArray(h.highlights.items)) h.highlights.items = [];
+    return h.highlights;
+  }
+
+  function makeRangeField(label, value, { min, max, step = 1, unit = '' }, onChange) {
+    const wrap = el('div', 'field range-field');
+    const top = el('div', 'range-top');
+    top.appendChild(el('label', '', label));
+    const badge = el('span', 'range-val', `${value}${unit}`);
+    top.appendChild(badge);
+    wrap.appendChild(top);
+
+    const row = el('div', 'range-control');
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.min = String(min);
+    slider.max = String(max);
+    slider.step = String(step);
+    slider.value = String(value);
+
+    const num = document.createElement('input');
+    num.type = 'number';
+    num.min = String(min);
+    num.max = String(max);
+    num.step = String(step);
+    num.value = String(value);
+    num.className = 'range-num';
+
+    const sync = (raw) => {
+      const parsed = Number(raw);
+      if (!Number.isFinite(parsed)) return;
+      const clamped = Math.min(max, Math.max(min, parsed));
+      slider.value = String(clamped);
+      num.value = String(clamped);
+      badge.textContent = `${clamped}${unit}`;
+      onChange(clamped);
+      markDirty();
+    };
+
+    slider.addEventListener('input', () => sync(slider.value));
+    num.addEventListener('change', () => sync(num.value));
+
+    row.appendChild(slider);
+    row.appendChild(num);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  function makeTogglePill(label, checked, onChange) {
+    const wrap = el('label', 'check-pill');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = Boolean(checked);
+    input.addEventListener('change', () => {
+      onChange(input.checked);
+      markDirty();
+    });
+    wrap.appendChild(input);
+    wrap.appendChild(el('span', '', label));
+    return wrap;
+  }
+
+  function makeSelectField(label, value, options, onChange) {
+    const wrap = el('div', 'field');
+    const id = `sel-${Math.random().toString(36).slice(2, 9)}`;
+    const lbl = el('label', '', label);
+    lbl.htmlFor = id;
+    const sel = document.createElement('select');
+    sel.id = id;
+    options.forEach(([optVal, optText]) => {
+      const o = document.createElement('option');
+      o.value = optVal;
+      o.textContent = optText;
+      if (optVal === value) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', () => {
+      onChange(sel.value);
+      markDirty();
+    });
+    wrap.appendChild(lbl);
+    wrap.appendChild(sel);
+    return wrap;
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Failed to read selected file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
   function renderHeroEditor() {
     const h = state.hero;
+    const hl = ensureHeroHighlights(h);
     editorStage.appendChild(makeStageHead('SECTOR 01 // 0.00 KM', 'Launchpad Hero'));
 
     const core = el('div', 'editor-card');
@@ -417,6 +553,264 @@
     grid.appendChild(makeField('Scroll Cue Label (Above Grass)', h.primaryCta, (v) => { h.primaryCta = v; }, { span2: true }));
     core.appendChild(grid);
     editorStage.appendChild(core);
+
+    // Hero Highlights — Parametric Controls
+    const paramCard = el('div', 'editor-card');
+    const paramHead = el('div', 'card-head');
+    paramHead.appendChild(el('h3', 'card-title', 'Hero Highlights — Parametric Controls'));
+    const toggleRow = el('div', 'card-actions');
+    toggleRow.appendChild(makeTogglePill('Enable Highlights', hl.enabled !== false, (v) => { hl.enabled = v; }));
+    toggleRow.appendChild(makeTogglePill('Auto-Cycle', hl.autoCycle !== false, (v) => { hl.autoCycle = v; }));
+    paramHead.appendChild(toggleRow);
+    paramCard.appendChild(paramHead);
+
+    const pGrid = el('div', 'field-grid');
+    pGrid.appendChild(makeField('Header Label', hl.label ?? 'HIGHLIGHTS', (v) => { hl.label = v; }, { span2: true }));
+    pGrid.appendChild(
+      makeRangeField('Container Width', Number(hl.widthPx) || 460, { min: 280, max: 640, step: 10, unit: 'px' }, (v) => { hl.widthPx = v; })
+    );
+    pGrid.appendChild(
+      makeRangeField('Container Height', Number(hl.heightPx) || 320, { min: 220, max: 480, step: 10, unit: 'px' }, (v) => { hl.heightPx = v; })
+    );
+    pGrid.appendChild(
+      makeRangeField('Default Cycle Speed', Number(hl.cycleSeconds) || 6, { min: 2, max: 30, step: 0.5, unit: 's' }, (v) => { hl.cycleSeconds = v; })
+    );
+    pGrid.appendChild(
+      makeRangeField('Transition Speed', Number(hl.transitionMs) || 450, { min: 200, max: 1200, step: 50, unit: 'ms' }, (v) => { hl.transitionMs = v; })
+    );
+    paramCard.appendChild(pGrid);
+    editorStage.appendChild(paramCard);
+
+    // Highlight Items (Interactive 3D Models & Images)
+    const itemsCard = el('div', 'editor-card');
+    const itemsHead = el('div', 'card-head');
+    itemsHead.appendChild(el('h3', 'card-title', 'Highlight Items (3D Models & Images)'));
+    const addBtns = el('div', 'card-actions');
+
+    const addModelBtn = el('button', 'btn btn-add', '+ Add 3D Model');
+    addModelBtn.type = 'button';
+    addModelBtn.addEventListener('click', () => {
+      hl.items.push({
+        id: `hl-${Date.now().toString(36)}`,
+        type: 'model',
+        src: 'preset:payload',
+        title: 'New 3D Model',
+        caption: 'Interactive 3D CAD concept · Drag to orbit',
+        durationOverrideSec: null,
+        fit: 'contain',
+      });
+      markDirty();
+      renderSector();
+    });
+
+    const addImgBtn = el('button', 'btn btn-add', '+ Add Image');
+    addImgBtn.type = 'button';
+    addImgBtn.addEventListener('click', () => {
+      hl.items.push({
+        id: `hl-${Date.now().toString(36)}`,
+        type: 'image',
+        src: 'assets/images/clouds-troposphere.jpg',
+        title: 'New Project Image',
+        caption: 'Project snapshot',
+        durationOverrideSec: null,
+        fit: 'cover',
+      });
+      markDirty();
+      renderSector();
+    });
+
+    addBtns.appendChild(addModelBtn);
+    addBtns.appendChild(addImgBtn);
+    itemsHead.appendChild(addBtns);
+    itemsCard.appendChild(itemsHead);
+
+    const list = el('div', 'item-list');
+    if (hl.items.length === 0) {
+      list.appendChild(el('p', 'mono-dim', 'No highlight items configured. Add a 3D model or image above.'));
+    }
+
+    hl.items.forEach((item, idx) => {
+      const row = el('div', 'item-row');
+      const rh = el('div', 'item-row-head');
+      rh.appendChild(el('span', 'item-tag', `SLIDE ${String(idx + 1).padStart(2, '0')} · ${item.type === 'model' ? '3D MODEL' : 'IMAGE'}`));
+
+      const acts = el('div', 'card-actions');
+      const upBtn = el('button', 'btn btn-icon', '↑');
+      upBtn.type = 'button';
+      upBtn.title = 'Move up';
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', () => {
+        [hl.items[idx - 1], hl.items[idx]] = [hl.items[idx], hl.items[idx - 1]];
+        markDirty();
+        renderSector();
+      });
+
+      const downBtn = el('button', 'btn btn-icon', '↓');
+      downBtn.type = 'button';
+      downBtn.title = 'Move down';
+      downBtn.disabled = idx === hl.items.length - 1;
+      downBtn.addEventListener('click', () => {
+        [hl.items[idx + 1], hl.items[idx]] = [hl.items[idx], hl.items[idx + 1]];
+        markDirty();
+        renderSector();
+      });
+
+      const rmBtn = el('button', 'btn btn-danger', 'Remove');
+      rmBtn.type = 'button';
+      rmBtn.addEventListener('click', () => {
+        hl.items.splice(idx, 1);
+        markDirty();
+        renderSector();
+      });
+
+      acts.appendChild(upBtn);
+      acts.appendChild(downBtn);
+      acts.appendChild(rmBtn);
+      rh.appendChild(acts);
+      row.appendChild(rh);
+
+      const fg = el('div', 'field-grid');
+      fg.appendChild(
+        makeSelectField(
+          'Media Type',
+          item.type === 'image' ? 'image' : 'model',
+          [
+            ['model', 'Interactive 3D Model (.glb / preset)'],
+            ['image', 'Project Image'],
+          ],
+          (v) => {
+            item.type = v;
+            if (v === 'model' && !item.src) item.src = 'preset:payload';
+            renderSector();
+          }
+        )
+      );
+
+      // Focus duration override input (blank/0 = inherit default)
+      const ovWrap = el('div', 'field');
+      const ovId = `ov-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+      const ovLbl = el('label', '', 'Focus Duration Override (sec)');
+      ovLbl.htmlFor = ovId;
+      const ovInput = document.createElement('input');
+      ovInput.id = ovId;
+      ovInput.type = 'number';
+      ovInput.min = '1';
+      ovInput.max = '120';
+      ovInput.step = '0.5';
+      ovInput.placeholder = `Inherit default (${hl.cycleSeconds || 6}s)`;
+      ovInput.value = item.durationOverrideSec && Number(item.durationOverrideSec) > 0 ? String(item.durationOverrideSec) : '';
+      ovInput.addEventListener('input', () => {
+        const val = parseFloat(ovInput.value);
+        item.durationOverrideSec = Number.isFinite(val) && val > 0 ? val : null;
+        markDirty();
+      });
+      ovWrap.appendChild(ovLbl);
+      ovWrap.appendChild(ovInput);
+      fg.appendChild(ovWrap);
+
+      // Asset source + Upload button
+      const srcWrap = el('div', 'field span-2');
+      srcWrap.appendChild(el('label', '', 'Asset Source (URL, repo path, or preset:payload / nozzle / airframe)'));
+      const srcRow = el('div', 'upload-row');
+      const srcInput = document.createElement('input');
+      srcInput.type = 'text';
+      srcInput.value = item.src || '';
+      srcInput.placeholder = item.type === 'model' ? 'preset:payload or /assets/uploads/model.glb' : '/assets/uploads/photo.jpg';
+      srcInput.addEventListener('input', () => {
+        item.src = srcInput.value.trim();
+        markDirty();
+      });
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = '.glb,.gltf,.png,.jpg,.jpeg,.webp';
+      fileInput.hidden = true;
+
+      const uploadBtn = el('button', 'btn btn-ghost upload-btn', 'Upload .GLB / Image');
+      uploadBtn.type = 'button';
+      uploadBtn.addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'Uploading...';
+        try {
+          const dataUrl = await readFileAsBase64(file);
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: file.name, contentBase64: dataUrl }),
+          });
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(result.error || 'Upload failed.');
+          item.src = result.url || result.path;
+          if (/\.(glb|gltf)$/i.test(file.name)) item.type = 'model';
+          else item.type = 'image';
+          srcInput.value = item.src;
+          markDirty();
+          showToast(`Uploaded ${file.name}. Click Transmit to GitHub to save content.json.`);
+          renderSector();
+        } catch (err) {
+          showToast(err.message || 'Upload failed.', { isError: true });
+        } finally {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = 'Upload .GLB / Image';
+          fileInput.value = '';
+        }
+      });
+
+      srcRow.appendChild(srcInput);
+      srcRow.appendChild(uploadBtn);
+      srcRow.appendChild(fileInput);
+      srcWrap.appendChild(srcRow);
+
+      if (item.type === 'model') {
+        const presetRow = el('div', 'preset-row');
+        presetRow.appendChild(el('span', 'mono-dim', 'QUICK 3D PRESETS:'));
+        [
+          ['preset:payload', 'Payload 3D'],
+          ['preset:nozzle', 'Nozzle 3D'],
+          ['preset:airframe', 'Airframe 3D'],
+        ].forEach(([val, text]) => {
+          const chip = el('button', 'preset-chip', text);
+          chip.type = 'button';
+          if (item.src === val) chip.classList.add('is-active');
+          chip.addEventListener('click', () => {
+            item.src = val;
+            srcInput.value = val;
+            markDirty();
+            renderSector();
+          });
+          presetRow.appendChild(chip);
+        });
+        srcWrap.appendChild(presetRow);
+      }
+
+      fg.appendChild(srcWrap);
+      fg.appendChild(makeField('Title', item.title || '', (v) => { item.title = v; }));
+      fg.appendChild(makeField('Caption', item.caption || '', (v) => { item.caption = v; }));
+
+      if (item.type === 'image') {
+        fg.appendChild(
+          makeSelectField(
+            'Image Fit',
+            item.fit === 'contain' ? 'contain' : 'cover',
+            [
+              ['cover', 'Cover (fill frame)'],
+              ['contain', 'Contain (show entire image)'],
+            ],
+            (v) => { item.fit = v; }
+          )
+        );
+      }
+
+      row.appendChild(fg);
+      list.appendChild(row);
+    });
+
+    itemsCard.appendChild(list);
+    editorStage.appendChild(itemsCard);
   }
 
   /* 02 · PROFILE */

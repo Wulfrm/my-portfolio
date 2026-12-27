@@ -281,15 +281,52 @@
          ================================================================ -->
     <section class="altitude-section section-hero" id="launchpad" data-altitude="0" data-layer="SEA LEVEL · LAUNCHPAD">
       <div class="section-inner hero-inner">
-        <h1 class="hero-title">
-          <span class="title-line">OSCAR</span>
-          <span class="title-line">BECKETT</span>
-        </h1>
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="title-line">OSCAR</span>
+            <span class="title-line">BECKETT</span>
+          </h1>
 
-        <p class="hero-subtitle">
-          First-year Mechanical Engineering student at Queensland University of Technology.
-          Designing flight structures, aerodynamic test rigs, and Payload Housing.
-        </p>
+          <p class="hero-subtitle">
+            First-year Mechanical Engineering student at Queensland University of Technology.
+            Designing flight structures, aerodynamic test rigs, and Payload Housing.
+          </p>
+        </div>
+
+        <aside
+          class="hero-highlights liquid-sheet liquid-sheet-daylight"
+          id="hero-highlights"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Project highlights"
+        >
+          <div class="hl-top">
+            <div class="hl-top-meta">
+              <span class="hl-kicker" id="hl-kicker">HIGHLIGHTS</span>
+              <span class="hl-counter" id="hl-counter">01 / 03</span>
+              <span class="hl-mode-tag" id="hl-mode-tag">3D CAD · 9s</span>
+            </div>
+            <div class="hl-controls">
+              <button type="button" class="hl-btn" id="hl-prev" aria-label="Previous highlight">‹</button>
+              <button type="button" class="hl-btn" id="hl-pause" aria-label="Pause highlights cycle" aria-pressed="false">❚❚</button>
+              <button type="button" class="hl-btn" id="hl-next" aria-label="Next highlight">›</button>
+            </div>
+          </div>
+
+          <div class="hl-stage" id="hl-stage"></div>
+
+          <div class="hl-bottom">
+            <div class="hl-copy">
+              <p class="hl-title" id="hl-title">Project Ninox — Payload Bay</p>
+              <p class="hl-caption" id="hl-caption">Interactive 3D CAD concept · Drag to orbit</p>
+            </div>
+            <nav class="hl-markers" id="hl-markers" aria-label="Choose a highlight"></nav>
+          </div>
+
+          <div class="hl-progress-track" aria-hidden="true">
+            <div class="hl-progress-fill" id="hl-progress-fill"></div>
+          </div>
+        </aside>
       </div>
 
       <a href="#profile" class="ascent-cue" id="ascent-cue">
@@ -556,6 +593,7 @@
   </div>
 
   <script src="a11y.js" defer></script>
+  <script src="highlights.js" defer></script>
   <script src="app.js" defer></script>
   <script src="easter-eggs.js" defer></script>
 </body>
