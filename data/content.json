@@ -46,7 +46,17 @@
       "cycleSeconds": 6,
       "transitionMs": 450,
       "autoCycle": true,
-      "items": []
+      "items": [
+        {
+          "id": "hl-my5szgkl",
+          "type": "image",
+          "src": "/assets/uploads/my5t04wj-gato-dunking.png",
+          "title": "Test Image",
+          "caption": "Test Caption",
+          "durationOverrideSec": null,
+          "fit": "cover"
+        }
+      ]
     }
   },
   "profile": {
